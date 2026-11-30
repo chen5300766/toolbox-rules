@@ -1,0 +1,303 @@
+{
+  "schema": "favorites/v1",
+  "version": "2026.11.30",
+  "date": "2026-11-30",
+  "note": "常用网址全量清单（云端下发，客户端打开页面即拉取）",
+  "groups": [
+    {
+      "name": "看视频/追剧/电影",
+      "items": [
+        {
+          "name": "爱奇艺",
+          "url": "https://www.iqiyi.com",
+          "desc": ""
+        },
+        {
+          "name": "腾讯视频",
+          "url": "https://v.qq.com",
+          "desc": ""
+        },
+        {
+          "name": "优酷",
+          "url": "https://www.youku.com",
+          "desc": ""
+        },
+        {
+          "name": "芒果TV",
+          "url": "https://www.mgtv.com",
+          "desc": ""
+        },
+        {
+          "name": "哔哩哔哩",
+          "url": "https://www.bilibili.com",
+          "desc": ""
+        },
+        {
+          "name": "西瓜视频",
+          "url": "https://www.ixigua.com",
+          "desc": ""
+        },
+        {
+          "name": "咪咕视频",
+          "url": "https://www.miguvideo.com",
+          "desc": ""
+        },
+        {
+          "name": "央视网",
+          "url": "https://tv.cctv.com",
+          "desc": "影视与直播"
+        },
+        {
+          "name": "央视频",
+          "url": "https://www.yangshipin.cn",
+          "desc": ""
+        },
+        {
+          "name": "豆瓣电影",
+          "url": "https://movie.douban.com",
+          "desc": "找片与评分"
+        }
+      ]
+    },
+    {
+      "name": "听歌/听书",
+      "items": [
+        {
+          "name": "QQ音乐",
+          "url": "https://y.qq.com",
+          "desc": ""
+        },
+        {
+          "name": "网易云音乐",
+          "url": "https://music.163.com",
+          "desc": ""
+        },
+        {
+          "name": "酷狗音乐",
+          "url": "https://www.kugou.com",
+          "desc": ""
+        },
+        {
+          "name": "酷我音乐",
+          "url": "https://www.kuwo.cn",
+          "desc": ""
+        },
+        {
+          "name": "汽水音乐",
+          "url": "https://www.qishui.com",
+          "desc": ""
+        },
+        {
+          "name": "喜马拉雅",
+          "url": "https://www.ximalaya.com",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "游戏娱乐直播",
+      "items": [
+        {
+          "name": "斗鱼",
+          "url": "https://www.douyu.com",
+          "desc": ""
+        },
+        {
+          "name": "虎牙",
+          "url": "https://www.huya.com",
+          "desc": ""
+        },
+        {
+          "name": "哔哩哔哩直播",
+          "url": "https://live.bilibili.com",
+          "desc": ""
+        },
+        {
+          "name": "网易CC直播",
+          "url": "https://cc.163.com",
+          "desc": ""
+        },
+        {
+          "name": "快手",
+          "url": "https://www.kuaishou.com",
+          "desc": ""
+        },
+        {
+          "name": "抖音",
+          "url": "https://www.douyin.com",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "常用门户首页",
+      "items": [
+        {
+          "name": "360导航",
+          "url": "https://hao.360.com",
+          "desc": ""
+        },
+        {
+          "name": "腾讯网",
+          "url": "https://www.qq.com",
+          "desc": ""
+        },
+        {
+          "name": "腾讯新闻",
+          "url": "https://news.qq.com",
+          "desc": ""
+        },
+        {
+          "name": "搜狐",
+          "url": "https://www.sohu.com",
+          "desc": ""
+        },
+        {
+          "name": "新浪",
+          "url": "https://www.sina.com.cn",
+          "desc": ""
+        },
+        {
+          "name": "新浪新闻",
+          "url": "https://news.sina.com.cn",
+          "desc": ""
+        },
+        {
+          "name": "网易",
+          "url": "https://www.163.com",
+          "desc": ""
+        },
+        {
+          "name": "百度",
+          "url": "https://www.baidu.com",
+          "desc": ""
+        },
+        {
+          "name": "凤凰网",
+          "url": "https://www.ifeng.com",
+          "desc": ""
+        },
+        {
+          "name": "澎湃新闻",
+          "url": "https://www.thepaper.cn",
+          "desc": ""
+        },
+        {
+          "name": "知乎",
+          "url": "https://www.zhihu.com",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "驱动下载",
+      "items": [
+        {
+          "name": "NVIDIA 驱动下载",
+          "url": "https://www.nvidia.cn/Download/index.aspx",
+          "desc": "按显卡型号选"
+        },
+        {
+          "name": "AMD 驱动与支持",
+          "url": "https://www.amd.com/zh-cn/support/download/drivers.html",
+          "desc": ""
+        },
+        {
+          "name": "Intel 下载中心",
+          "url": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+          "desc": ""
+        },
+        {
+          "name": "Realtek 下载",
+          "url": "https://www.realtek.com/Download/List?cate_id=584",
+          "desc": "声卡/网卡芯片"
+        },
+        {
+          "name": "华硕支持与下载",
+          "url": "https://www.asus.com.cn/support/",
+          "desc": ""
+        },
+        {
+          "name": "微星下载",
+          "url": "https://www.msi.cn/support/download",
+          "desc": ""
+        },
+        {
+          "name": "技嘉支持",
+          "url": "https://www.gigabyte.cn/Support",
+          "desc": ""
+        },
+        {
+          "name": "联想驱动下载",
+          "url": "https://newsupport.lenovo.com.cn/",
+          "desc": ""
+        },
+        {
+          "name": "戴尔支持",
+          "url": "https://www.dell.com/support/home/zh-cn",
+          "desc": ""
+        },
+        {
+          "name": "惠普支持",
+          "url": "https://support.hp.com/cn-zh",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "生活常用",
+      "items": [
+        {
+          "name": "必应搜索",
+          "url": "https://www.bing.com",
+          "desc": ""
+        },
+        {
+          "name": "百度地图",
+          "url": "https://map.baidu.com",
+          "desc": ""
+        },
+        {
+          "name": "高德地图",
+          "url": "https://www.amap.com",
+          "desc": ""
+        },
+        {
+          "name": "中国天气网",
+          "url": "https://www.weather.com.cn",
+          "desc": ""
+        },
+        {
+          "name": "铁路12306",
+          "url": "https://www.12306.cn",
+          "desc": ""
+        },
+        {
+          "name": "携程旅行",
+          "url": "https://www.ctrip.com",
+          "desc": ""
+        },
+        {
+          "name": "美团",
+          "url": "https://www.meituan.com",
+          "desc": ""
+        },
+        {
+          "name": "淘宝",
+          "url": "https://www.taobao.com",
+          "desc": ""
+        },
+        {
+          "name": "京东",
+          "url": "https://www.jd.com",
+          "desc": ""
+        },
+        {
+          "name": "有道翻译",
+          "url": "https://fanyi.youdao.com",
+          "desc": ""
+        }
+      ]
+    }
+  ]
+}
