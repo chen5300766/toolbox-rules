@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-11-29-移除123加速浏览器缓存中的SafeBrowsing三条路径",
-  "note": "2026-11-25 补登：微信输入法日志、剪映专业版日志与临时文件；新增卸载残留-剪映专业版；修订卸载残留-微信输入法（补 ProgramData 目录与 Classes\\wetype 协议键）。 2026-11-25 第二批：①「Anaconda与Miniconda缓存」补入旧版 Just Me 安装位 %LOCALAPPDATA%\\Continuum\\anaconda3\\pkgs（含 C/D 用户目录镜像共 3 条，路径总数 10→13），内置同名条目「Anaconda缓存」随之撤除，Anaconda 的包缓存统一由本条覆盖；②「腾讯会议日志缓存」维持官方口径不变（2.15 及以下 WeMeet\\Logs、2.16 及以上 WeMeet\\Global\\Logs、国际版 VooVMeeting\\Global\\Logs、录制日志 liteav\\log），内置「腾讯会议缓存」登记的 Cache/Code Cache/GPUCache/WebkitCacheData/Service Worker 等 36 条路径，经 2026-11-24 本机实测（腾讯会议 3.48.0.443）确认均不存在，属模板臆造，已从内置整条撤除，不再由任何一侧下发。 2026-11-26 第三批：①「360安全浏览器缓存」补 C/D 盘 Program Files* 安装目录写法（此前 18 条全写 Roaming，本机实测落空）；②再补 14 条 UAC 虚拟化 VirtualStore 路径，覆盖 360 装 C 盘且普通权限写入的场景。 2026-11-26 第四批：新增「360压缩使用痕迹」(trace)，只清 HKCU\\Software\\360zip\\Recent Document List 最近文件清单；360压缩卸载残留仍由内置条目负责。 2026-11-27 第五批：新增「小鱼易连缓存」「小鱼易连日志缓存」「小鱼易连热更新资源残留」（本机实测 3.11.25.38002）。HKCU/HKLM 均无 XYLink 注册表历史键，本次不新增 trace 条目；LocalRecord 会议录制、WinQT.db 账号库、pseModel AI 降噪模型包未纳入清理。 2026-11-27 卸载复核：新增「卸载残留-小鱼易连」；本机卸载后仅 %LOCALAPPDATA%\\XYLink 残留约 9.26MB，安装目录、Roaming\\XYWinQT、注册表卸载项与 Software 键、Run/App Paths、快捷方式及 ProgramData/Documents/Temp 均已自清，本条不写 regs。 2026-11-28 第六批：新增「卸载残留-纳米AI工作台」（force_dirs: %USERPROFILE%\\.namiwork，即原「纳米AI/纳米Work」桌面端卸载后留下的用户级运行时目录，本机实测约 1.25GB）；新增「卸载残留-Kimi桌面桥与工具」（force_dirs: .kimi-webbridge、.kimi-work，为 Kimi 桌面桥 daemon 与内置剪辑引擎残留，本机实测合计约 22.8MB）；两条均走 force_dirs 整目录删除（目录内必然含 exe/dll，走 dirs 会被「存在 exe/dll」判据永久拦下）。同时修正「小鱼易连热更新资源残留」条目名不在后缀白名单、拉取时被整条丢弃的问题，改名「小鱼易连热更新资源缓存」（group/kind/cat/dprobe 不变）。 2026-11-29 复核：「卸载残留-迅雷影音」原条目只有 exes 与 regs，卸载后安装目录与用户数据目录扫不到、也清不掉；按独立实测补 dirs（%ProgramFiles%\\Thunder Network\\Xmp 安装位、%APPDATA%\\xmpclient 用户数据约 6MB）与 force_dirs（四个 Program Files 安装位整目录删，有 Xmp.exe 时判在用自动跳过），regs 增 HKCU\\Software\\Thunder Network\\Xmp。厂商父目录 Thunder Network 与 ProgramData\\DownloadLib、XLLiveUD 属迅雷下载组件，不纳入本条。 2026-11-29 复核：「123加速浏览器缓存」移除 Safe Browsing Network 三行（%LOCALAPPDATA% 与 C/D 用户目录镜像）——该目录是安全浏览专用独立网络上下文数据（含 cookie），不属缓存目录，清它只会让安全浏览本地状态重置；如需清安全浏览本地记录，另立使用痕迹条目。",
+  "version": "2026-11-30-新增UC网盘缓存与残留、豆包输入法日志缓存与残留",
+  "note": "2026-11-25 补登：微信输入法日志、剪映专业版日志与临时文件；新增卸载残留-剪映专业版；修订卸载残留-微信输入法（补 ProgramData 目录与 Classes\\wetype 协议键）。 2026-11-25 第二批：①「Anaconda与Miniconda缓存」补入旧版 Just Me 安装位 %LOCALAPPDATA%\\Continuum\\anaconda3\\pkgs（含 C/D 用户目录镜像共 3 条，路径总数 10→13），内置同名条目「Anaconda缓存」随之撤除，Anaconda 的包缓存统一由本条覆盖；②「腾讯会议日志缓存」维持官方口径不变（2.15 及以下 WeMeet\\Logs、2.16 及以上 WeMeet\\Global\\Logs、国际版 VooVMeeting\\Global\\Logs、录制日志 liteav\\log），内置「腾讯会议缓存」登记的 Cache/Code Cache/GPUCache/WebkitCacheData/Service Worker 等 36 条路径，经 2026-11-24 本机实测（腾讯会议 3.48.0.443）确认均不存在，属模板臆造，已从内置整条撤除，不再由任何一侧下发。 2026-11-26 第三批：①「360安全浏览器缓存」补 C/D 盘 Program Files* 安装目录写法（此前 18 条全写 Roaming，本机实测落空）；②再补 14 条 UAC 虚拟化 VirtualStore 路径，覆盖 360 装 C 盘且普通权限写入的场景。 2026-11-26 第四批：新增「360压缩使用痕迹」(trace)，只清 HKCU\\Software\\360zip\\Recent Document List 最近文件清单；360压缩卸载残留仍由内置条目负责。 2026-11-27 第五批：新增「小鱼易连缓存」「小鱼易连日志缓存」「小鱼易连热更新资源残留」（本机实测 3.11.25.38002）。HKCU/HKLM 均无 XYLink 注册表历史键，本次不新增 trace 条目；LocalRecord 会议录制、WinQT.db 账号库、pseModel AI 降噪模型包未纳入清理。 2026-11-27 卸载复核：新增「卸载残留-小鱼易连」；本机卸载后仅 %LOCALAPPDATA%\\XYLink 残留约 9.26MB，安装目录、Roaming\\XYWinQT、注册表卸载项与 Software 键、Run/App Paths、快捷方式及 ProgramData/Documents/Temp 均已自清，本条不写 regs。 2026-11-28 第六批：新增「卸载残留-纳米AI工作台」（force_dirs: %USERPROFILE%\\.namiwork，即原「纳米AI/纳米Work」桌面端卸载后留下的用户级运行时目录，本机实测约 1.25GB）；新增「卸载残留-Kimi桌面桥与工具」（force_dirs: .kimi-webbridge、.kimi-work，为 Kimi 桌面桥 daemon 与内置剪辑引擎残留，本机实测合计约 22.8MB）；两条均走 force_dirs 整目录删除（目录内必然含 exe/dll，走 dirs 会被「存在 exe/dll」判据永久拦下）。同时修正「小鱼易连热更新资源残留」条目名不在后缀白名单、拉取时被整条丢弃的问题，改名「小鱼易连热更新资源缓存」（group/kind/cat/dprobe 不变）。 2026-11-29 复核：「卸载残留-迅雷影音」原条目只有 exes 与 regs，卸载后安装目录与用户数据目录扫不到、也清不掉；按独立实测补 dirs（%ProgramFiles%\\Thunder Network\\Xmp 安装位、%APPDATA%\\xmpclient 用户数据约 6MB）与 force_dirs（四个 Program Files 安装位整目录删，有 Xmp.exe 时判在用自动跳过），regs 增 HKCU\\Software\\Thunder Network\\Xmp。厂商父目录 Thunder Network 与 ProgramData\\DownloadLib、XLLiveUD 属迅雷下载组件，不纳入本条。 2026-11-29 复核：「123加速浏览器缓存」移除 Safe Browsing Network 三行（%LOCALAPPDATA% 与 C/D 用户目录镜像）——该目录是安全浏览专用独立网络上下文数据（含 cookie），不属缓存目录，清它只会让安全浏览本地状态重置；如需清安全浏览本地记录，另立使用痕迹条目。 2026-11-30 第七批：新增「UC网盘缓存」「卸载残留-UC网盘」「豆包输入法日志缓存」「卸载残留-豆包输入法」（本机实测 UC网盘 1.8.8、豆包输入法 1.1.1.12）。UC 残留仅 4 个更新器/安装注册表键，用户数据目录由卸载程序自清；豆包输入法残留仅安装目录下 5 个被占用锁定的 DLL（约 11.69MB），重启后再整目录删。%LOCALAPPDATA%/%APPDATA%\\Doubao 属豆包主客户端，不在输入法条目范围。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -1667,6 +1667,126 @@
         "$env:USERPROFILE\\AppData\\LocalLow\\SogouWB.users"
       ],
       "note": "来源：2026-11-28 本机实测（搜狗五笔输入法 5.5.0.2594，D:\\Program Files (x86)\\SogouWBInput\\5.5.0.2594）。火绒应用商店卸载后程序本体 94.57MB/134 文件一个没删，火绒强清后仍剩 1.44MB 两个 ManualNewWord.dll 被输入法框架锁定；官方卸载器把文件登记进 PendingFileRenameOperations（本机 180 条），重启后安装目录、SysWOW64\\IME\\SogouWB、四个 .ime、LocalLow 用户数据与三个注册表键全部自动清掉。本条目覆盖不重启/其他卸载方式的情况；LocalLow 那 4.44MB 是用户词库与配置，整目录删等同放弃自造词。SysWOW64/System32\\SogouWB.ime、SogouWBTSF.ime 与 IME 加载器属系统目录，云端规则禁止写 Windows 路径，需卸载时由官方程序注销"
+    },
+    {
+      "name": "UC网盘缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理UC网盘客户端的网页组件缓存、崩溃报告与运行日志（账号、登录状态、下载文件一律不动）",
+      "cat": "网盘与下载",
+      "dprobe": "UCCloudDrive|udrive_pilot|uc-cloud-drive",
+      "paths": [
+        "$env:APPDATA\\uc-cloud-drive\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Cache",
+        "$env:APPDATA\\uc-cloud-drive\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Code Cache",
+        "$env:APPDATA\\uc-cloud-drive\\Crashpad",
+        "C:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Crashpad",
+        "D:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\Crashpad",
+        "$env:APPDATA\\uc-cloud-drive\\logs",
+        "C:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\logs",
+        "D:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive\\logs"
+      ],
+      "note": "来源：2026-11-30 本机实测（UC网盘 1.8.8，装 D:\\Program Files (x86)\\uc-cloud-drive）。用户数据在 %APPDATA%\\uc-cloud-drive，可清 Cache\\Cache_Data、Code Cache（js/wasm）、Crashpad\\reports、logs\\main.log。account-xxx、persistence（backup.db）、databases、IndexedDB、Local/Session Storage、Preferences、Local State、unet、Dictionaries、QuotaManager 为登录态与配置，不在本条范围；下载目录默认为 C:\\Users\\<用户>\\Downloads，不纳入。"
+    },
+    {
+      "name": "卸载残留-UC网盘",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理UC网盘卸载后残留的安装目录、用户数据目录与更新器注册表项；清理前先结束 UCCloudDrive、udrive_pilot 进程",
+      "exes": [
+        "C:\\Program Files*\\uc-cloud-drive\\*.exe",
+        "D:\\Program Files*\\uc-cloud-drive\\*.exe"
+      ],
+      "procs": [
+        "UCCloudDrive",
+        "udrive_pilot"
+      ],
+      "dirs": [
+        "C:\\Program Files*\\uc-cloud-drive",
+        "D:\\Program Files*\\uc-cloud-drive",
+        "$env:APPDATA\\uc-cloud-drive",
+        "C:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive",
+        "D:\\Users\\*\\AppData\\Roaming\\uc-cloud-drive"
+      ],
+      "regs": [
+        "HKLM:\\SOFTWARE\\UC",
+        "HKLM:\\SOFTWARE\\uc-cloud-drive",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\UCUpdater",
+        "HKCU:\\SOFTWARE\\UCUpdater"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\uc-cloud-drive",
+        "C:\\Program Files (x86)\\uc-cloud-drive",
+        "D:\\Program Files\\uc-cloud-drive",
+        "D:\\Program Files (x86)\\uc-cloud-drive",
+        "$env:APPDATA\\uc-cloud-drive"
+      ],
+      "note": "来源：2026-11-30 本机实测（UC网盘 1.8.8）。卸载后安装目录、服务 UCUpdate、进程、卸载登记项、快捷方式均由卸载程序自清，用户数据目录本次也被一并移除。残留仅 4 个注册表键：HKLM\\SOFTWARE\\UC（InstallTimes=1）、HKLM\\SOFTWARE\\uc-cloud-drive\\config\\pilot-service、HKLM\\SOFTWARE\\WOW6432Node\\UCUpdater\\Update\\Clients、HKCU\\SOFTWARE\\UCUpdater\\Update\\ClientState\\{EA3A6E38-AFD7-4538-A748-4B43425F42D5}。另 %APPDATA%\\Electron\\logs\\main.log（383 字节）为 Electron 通用默认目录内的 UC 遗留日志，目录名被其他 Electron 应用共用，本条不整目录删，仅作手动候选。"
+    },
+    {
+      "name": "豆包输入法日志缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理豆包输入法的运行日志与待安装更新包缓存（词库、账号配置、语音密钥与程序组件不动）",
+      "cat": "输入法",
+      "dprobe": "ImeWatchdog|parfait_crash_handler|DoubaoIme",
+      "paths": [
+        "$env:APPDATA\\DoubaoIme\\applog",
+        "C:\\Users\\*\\AppData\\Roaming\\DoubaoIme\\applog",
+        "D:\\Users\\*\\AppData\\Roaming\\DoubaoIme\\applog",
+        "$env:APPDATA\\DoubaoIme\\log",
+        "C:\\Users\\*\\AppData\\Roaming\\DoubaoIme\\log",
+        "D:\\Users\\*\\AppData\\Roaming\\DoubaoIme\\log",
+        "C:\\ProgramData\\DoubaoIME\\Update\\Inbox",
+        "C:\\ProgramData\\DoubaoIME\\Update\\InboxV2",
+        "C:\\ProgramData\\DoubaoIME\\Update\\Claimed"
+      ],
+      "note": "来源：2026-11-30 本机实测（豆包输入法 1.1.1.12，装 C:\\Program Files\\DoubaoIME）。Account、AccountDictionaries、conf、EngineSync、ttnet、parfait、parfait_settings、WebView2\\Account 为账号/配置/词库，不在本条范围；%LOCALAPPDATA%\\DoubaoIme\\Update\\ui_state.json 为界面状态，不纳入。"
+    },
+    {
+      "name": "卸载残留-豆包输入法",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理豆包输入法卸载后残留的安装目录、数据目录与注册表项；清理前先结束 ImeWatchdog、parfait_crash_handler 进程",
+      "exes": [
+        "C:\\Program Files*\\DoubaoIME\\*.exe",
+        "D:\\Program Files*\\DoubaoIME\\*.exe"
+      ],
+      "procs": [
+        "ImeWatchdog",
+        "parfait_crash_handler"
+      ],
+      "dirs": [
+        "C:\\Program Files*\\DoubaoIME",
+        "D:\\Program Files*\\DoubaoIME",
+        "$env:LOCALAPPDATA\\DoubaoIme",
+        "C:\\Users\\*\\AppData\\Local\\DoubaoIme",
+        "D:\\Users\\*\\AppData\\Local\\DoubaoIme",
+        "$env:APPDATA\\DoubaoIme",
+        "C:\\Users\\*\\AppData\\Roaming\\DoubaoIme",
+        "D:\\Users\\*\\AppData\\Roaming\\DoubaoIme",
+        "C:\\ProgramData\\DoubaoIME",
+        "D:\\ProgramData\\DoubaoIME"
+      ],
+      "regs": [
+        "HKLM:\\SOFTWARE\\DoubaoIme",
+        "HKCU:\\SOFTWARE\\DoubaoIme"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\DoubaoIME",
+        "D:\\Program Files\\DoubaoIME",
+        "$env:LOCALAPPDATA\\DoubaoIme",
+        "$env:APPDATA\\DoubaoIme",
+        "C:\\ProgramData\\DoubaoIME"
+      ],
+      "note": "来源：2026-11-30 本机实测（豆包输入法 1.1.1.12）。卸载后 Local/Roaming/ProgramData 三处数据目录、HKLM/HKCU 注册表、进程、卸载登记项与 CTF\\TIP 引用均已自清；仅安装目录 versions\\v1.1.1.12 下残留 5 个被占用锁定的 DLL（dbghelp.dll、doubaoime-rpc-new.dll、tsf-oime-core.dll 及 x86\\ 子目录两个，合计约 11.69MB），建议重启后再整目录删。安全隔离线：%LOCALAPPDATA%\\Doubao、%APPDATA%\\Doubao 属豆包主客户端，与本输入法无关，禁删。"
     }
   ]
 }
