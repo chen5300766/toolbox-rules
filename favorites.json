@@ -1,7 +1,7 @@
 {
   "schema": "favorites/v1",
-  "version": "2026.11.30",
-  "date": "2026-11-30",
+  "version": "2026.12.01",
+  "date": "2026-12-01",
   "note": "常用网址全量清单（云端下发，客户端打开页面即拉取）",
   "groups": [
     {
@@ -125,6 +125,16 @@
         {
           "name": "抖音",
           "url": "https://www.douyin.com",
+          "desc": ""
+        },
+        {
+          "name": "IPTVindex 想看就看",
+          "url": "https://www.iptvindex.com",
+          "desc": ""
+        },
+        {
+          "name": "IPTV Link Search",
+          "url": "https://tonkiang.us",
           "desc": ""
         }
       ]
@@ -295,6 +305,21 @@
         {
           "name": "有道翻译",
           "url": "https://fanyi.youdao.com",
+          "desc": ""
+        },
+        {
+          "name": "实时台风路径",
+          "url": "https://typhoon.slt.zj.gov.cn/#/",
+          "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "系统工具",
+      "items": [
+        {
+          "name": "一键激活 Windows / Office",
+          "url": "https://kms.cx",
           "desc": ""
         }
       ]
