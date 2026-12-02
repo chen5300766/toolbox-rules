@@ -1,8 +1,8 @@
 {
-    "date": "2026-12-02",
-    "file": "电脑工具箱.exe",
-    "note": "1.0.3（2026-12-02 重打，修复白天 1.0.3 实测发现的问题）：①升级后新包拉不起来修复：替换脚本启动新包前清空 PyInstaller 一次性解包的父进程环境变量（_PYI_PARENT_PROCESS_LEVEL、_PYI_APPLICATION_HOME_DIR、_PYI_ARCHIVE_FILE、_PYI_ARCHIVE_FILE_DIR、_MEIPASS2、_MEIPASS），消除「Security validation failure: invalid originating onefile parent process」。②深度清理卡死修复：清理脚本改为每项计时、逐项输出进度、单次清理上限 100 秒，超时读进度文件末行定位卡在哪一条；不再整体一次性输出结果。③深度清理提速：全局保护名单为空时跳过整轮递归、目录与文件改用 .NET 删除接口、第二轮判残留改为早停。④旧驱动不再误列：驱动类名与 INF 名兼容中文「类名/类名称/类别」，打印驱动 ntprint/prnms 一律跳过。⑤卸载残留真删：清除目录内容时卸载残留分支不再套用全局 .png 等保护名单，清空后连带删除空目录，QQ 浏览器残留 PNG 可真正清掉。⑥360 自保护拦截计数只在 360 安全卫士运行时统计，未安装不再误报。⑦微信电脑版缓存纳入清理：覆盖 4.x 的 AppData\\Roaming\\Tencent\\xwechat\\radium\\web、WeChat\\radium\\web、WeChat\\xweb 等纯缓存目录并豁免其中索引文件；扫描预筛不再把运行时探测的微信/QQ 数据条目判 0，微信缓存可正常扫出与清理。⑧结果口径统一：完成行固定「深度清理完成，已清理 N 项，已占用 M 项，释放 X，用时 Y 秒」；缓存类只报已清理/已占用，被占用只报项数与体积，原因与路径只进日志，权限不足归「需手动处理」。",
-    "sha256": "946CC7C38F5973D61A2AEC48BC7CEE22905E7B11E02F448DA95E303009866418",
-    "size": 24024542,
-    "version": "1.0.3"
+  "date": "2026-12-02",
+  "file": "电脑工具箱.exe",
+  "note": "1.0.3（2026-12-02 重打，修复白天 1.0.3 实测发现的问题；本次升级包内含引导壳，1.0.2 升级后由壳自动完成替换并启动，无需手动重开，首启约 5–10 秒无窗口属正常）：①升级后新包拉不起来修复：替换脚本启动新包前清空 PyInstaller 一次性解包的父进程环境变量（_PYI_PARENT_PROCESS_LEVEL、_PYI_APPLICATION_HOME_DIR、_PYI_ARCHIVE_FILE、_PYI_ARCHIVE_FILE_DIR、_MEIPASS2、_MEIPASS），消除「Security validation failure: invalid originating onefile parent process」。②深度清理卡死修复：清理脚本改为每项计时、逐项输出进度、单次清理上限 100 秒，超时读进度文件末行定位卡在哪一条；不再整体一次性输出结果。③深度清理提速：全局保护名单为空时跳过整轮递归、目录与文件改用 .NET 删除接口、第二轮判残留改为早停。④旧驱动不再误列：驱动类名与 INF 名兼容中文「类名/类名称/类别」，打印驱动 ntprint/prnms 一律跳过。⑤卸载残留真删：清除目录内容时卸载残留分支不再套用全局 .png 等保护名单，清空后连带删除空目录，QQ 浏览器残留 PNG 可真正清掉。⑥360 自保护拦截计数只在 360 安全卫士运行时统计，未安装不再误报。⑦微信电脑版缓存纳入清理：覆盖 4.x 的 AppData\\Roaming\\Tencent\\xwechat\\radium\\web、WeChat\\radium\\web、WeChat\\xweb 等纯缓存目录并豁免其中索引文件；扫描预筛不再把运行时探测的微信/QQ 数据条目判 0，微信缓存可正常扫出与清理。⑧结果口径统一：完成行固定「深度清理完成，已清理 N 项，已占用 M 项，释放 X，用时 Y 秒」；缓存类只报已清理/已占用，被占用只报项数与体积，原因与路径只进日志，权限不足归「需手动处理」。",
+  "sha256": "5302063DBA383C3EC84F777C5523B7B8647E38D2D6C84EF177EAD5413554E534",
+  "size": 24151040,
+  "version": "1.0.3"
 }
