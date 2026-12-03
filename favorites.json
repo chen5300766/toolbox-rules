@@ -1,8 +1,6 @@
 {
-  "schema": "favorites/v1",
-  "version": "2026.12.01",
-  "date": "2026-12-01",
-  "note": "常用网址全量清单（云端下发，客户端打开页面即拉取）",
+  "version": "2026.12.03",
+  "date": "2026-12-03",
   "groups": [
     {
       "name": "看视频/追剧/电影",
@@ -126,15 +124,25 @@
           "name": "抖音",
           "url": "https://www.douyin.com",
           "desc": ""
-        },
+        }
+      ]
+    },
+    {
+      "name": "电视直播",
+      "items": [
         {
-          "name": "IPTVindex 想看就看",
-          "url": "https://www.iptvindex.com",
-          "desc": ""
+          "name": "实时直播生成器",
+          "url": "https://live.yang-1989.eu.org/",
+          "desc": "直播源录入与生成"
         },
         {
           "name": "IPTV Link Search",
           "url": "https://tonkiang.us",
+          "desc": ""
+        },
+        {
+          "name": "IPTVindex 想看就看",
+          "url": "https://www.iptvindex.com",
           "desc": ""
         }
       ]
@@ -321,6 +329,16 @@
           "name": "一键激活 Windows / Office",
           "url": "https://kms.cx",
           "desc": ""
+        },
+        {
+          "name": "极刻云搜",
+          "url": "https://www.jikeyunsou.com/index.html",
+          "desc": "软件与网址搜索"
+        },
+        {
+          "name": "极简插件",
+          "url": "https://chrome.zzzmh.cn/#/search",
+          "desc": "Chrome 插件商店"
         }
       ]
     }
