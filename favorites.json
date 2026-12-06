@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03",
-  "date": "2026-12-03",
+  "version": "2026.12.06",
+  "date": "2026-12-06",
   "groups": [
     {
       "name": "看视频/追剧/电影",
@@ -319,6 +319,36 @@
           "name": "实时台风路径",
           "url": "https://typhoon.slt.zj.gov.cn/#/",
           "desc": ""
+        }
+      ]
+    },
+    {
+      "name": "软件下载",
+      "items": [
+        {
+          "name": "微软官方系统下载",
+          "url": "https://www.microsoft.com/zh-cn/software-download",
+          "desc": "Win11/10/8.1/7 镜像与安装助手"
+        },
+        {
+          "name": "MSDN 原版镜像站",
+          "url": "https://msdn.itellyou.cn",
+          "desc": "原版系统与 Office 镜像"
+        },
+        {
+          "name": "423下载站",
+          "url": "https://www.423down.com",
+          "desc": "绿色软件与便携版"
+        },
+        {
+          "name": "果核剥壳",
+          "url": "https://www.ghxi.com",
+          "desc": "绿色软件与精简版"
+        },
+        {
+          "name": "异次元",
+          "url": "https://www.iplaysoft.com",
+          "desc": "软件推荐与正版下载"
         }
       ]
     },
