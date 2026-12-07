@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-06-第二十三批-云端分组目录",
+  "version": "2026-12-07-第二十四批-云端分组目录",
   "note": "2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
   "items": [
     {
@@ -2277,9 +2277,116 @@
         "D:\\Users\\*\\AppData\\Local\\cn.wenyu.bodian"
       ],
       "note": "来源：2026-12-06 卸载后本机实测（波点音乐 1.1.7.0）。卸载程序已删 C:\\Program Files (x86)\\bodian、Uninstall 登记与 %APPDATA%\\cn.wenyu.bodian；残留 %LOCALAPPDATA%\\cn.wenyu.bodian 4.18MB（bodian_pc 下 cache、bdlog、database、stat）。无注册表软件键，卸载前后均无 Run/启动文件夹/计划任务/服务，故不写启动类与注册表条目。"
+    },
+    {
+      "name": "卸载残留-好压",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "谨慎",
+      "desc": "清理好压（2345 HaoZip）卸载后残留：安装目录、2345Preview 组件目录、Roaming 六个数据目录与注册表项",
+      "dprobe": "HaoZip",
+      "exes": [
+        "C:\\Program Files*\\2345Soft\\HaoZip\\*.exe",
+        "D:\\Program Files*\\2345Soft\\HaoZip\\*.exe"
+      ],
+      "procs": [
+        "HaoZip",
+        "HaoZipService",
+        "HaoZipWorker"
+      ],
+      "dirs": [
+        "C:\\Program Files*\\2345Soft\\HaoZip",
+        "D:\\Program Files*\\2345Soft\\HaoZip",
+        "C:\\Program Files*\\2345Soft\\2345Preview",
+        "D:\\Program Files*\\2345Soft\\2345Preview",
+        "$env:APPDATA\\HaoZip",
+        "C:\\Users\\*\\AppData\\Roaming\\HaoZip",
+        "D:\\Users\\*\\AppData\\Roaming\\HaoZip",
+        "$env:APPDATA\\2345Pdf",
+        "C:\\Users\\*\\AppData\\Roaming\\2345Pdf",
+        "D:\\Users\\*\\AppData\\Roaming\\2345Pdf",
+        "$env:APPDATA\\2345Ad",
+        "C:\\Users\\*\\AppData\\Roaming\\2345Ad",
+        "D:\\Users\\*\\AppData\\Roaming\\2345Ad",
+        "$env:APPDATA\\2345Pic",
+        "C:\\Users\\*\\AppData\\Roaming\\2345Pic",
+        "D:\\Users\\*\\AppData\\Roaming\\2345Pic",
+        "$env:APPDATA\\2345Preview",
+        "C:\\Users\\*\\AppData\\Roaming\\2345Preview",
+        "D:\\Users\\*\\AppData\\Roaming\\2345Preview",
+        "$env:APPDATA\\2345SafeCenter",
+        "C:\\Users\\*\\AppData\\Roaming\\2345SafeCenter",
+        "D:\\Users\\*\\AppData\\Roaming\\2345SafeCenter",
+        "$env:LOCALAPPDATA\\Temp\\HaoZip",
+        "C:\\Users\\*\\AppData\\Local\\Temp\\HaoZip",
+        "D:\\Users\\*\\AppData\\Local\\Temp\\HaoZip"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\2345Soft\\HaoZip",
+        "C:\\Program Files (x86)\\2345Soft\\HaoZip",
+        "D:\\Program Files\\2345Soft\\HaoZip",
+        "D:\\Program Files (x86)\\2345Soft\\HaoZip",
+        "C:\\Program Files\\2345Soft\\2345Preview",
+        "C:\\Program Files (x86)\\2345Soft\\2345Preview",
+        "D:\\Program Files\\2345Soft\\2345Preview",
+        "D:\\Program Files (x86)\\2345Soft\\2345Preview",
+        "$env:APPDATA\\HaoZip",
+        "$env:APPDATA\\2345Pdf",
+        "$env:APPDATA\\2345Ad",
+        "$env:APPDATA\\2345Pic",
+        "$env:APPDATA\\2345Preview",
+        "$env:APPDATA\\2345SafeCenter",
+        "$env:LOCALAPPDATA\\Temp\\HaoZip"
+      ],
+      "regs": [
+        "HKLM:\\SOFTWARE\\HaoZip",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\HaoZip",
+        "HKCU:\\SOFTWARE\\HaoZip",
+        "HKCU:\\SOFTWARE\\2345.com\\HaoZip",
+        "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HaoZip",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HaoZip"
+      ],
+      "note": "来源：2026-12-07 本机实测（好压 v6.6.0.11318，装 D:\\Program Files\\2345Soft\\HaoZip，202 文件/115.6MB）。常驻服务 2345HaoZip(Auto)；Roaming 六目录合计 461MB，其中 HaoZip 241.8MB 含程序副本、2345Pdf 178MB、2345Ad 41MB 为广告模块。卸载器把 202 个文件丢进回收站而非删除，且不恢复 .zip/.rar/.7z 关联，漏删 8 个 HaoZip.* 扩展类与 HKCU\\SOFTWARE\\2345.com\\HaoZip 统计键，需人工补清。2345HaoZip 不在服务白名单，故不声明 services"
+    },
+    {
+      "name": "卸载残留-好压万能压缩",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理好压万能压缩（2345 HaoCompressLX）卸载后残留：安装目录、Roaming 缓存目录、Temp 日志与注册表项",
+      "dprobe": "HaoCompressLX",
+      "exes": [
+        "C:\\Program Files*\\2345Soft\\HaoCompressLX\\*.exe",
+        "D:\\Program Files*\\2345Soft\\HaoCompressLX\\*.exe"
+      ],
+      "procs": [
+        "HaoCompressLX"
+      ],
+      "dirs": [
+        "C:\\Program Files*\\2345Soft\\HaoCompressLX",
+        "D:\\Program Files*\\2345Soft\\HaoCompressLX",
+        "$env:APPDATA\\2345Pic",
+        "C:\\Users\\*\\AppData\\Roaming\\2345Pic",
+        "D:\\Users\\*\\AppData\\Roaming\\2345Pic",
+        "$env:LOCALAPPDATA\\Temp\\HaoCompressLX",
+        "C:\\Users\\*\\AppData\\Local\\Temp\\HaoCompressLX",
+        "D:\\Users\\*\\AppData\\Local\\Temp\\HaoCompressLX"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\2345Soft\\HaoCompressLX",
+        "C:\\Program Files (x86)\\2345Soft\\HaoCompressLX",
+        "D:\\Program Files\\2345Soft\\HaoCompressLX",
+        "D:\\Program Files (x86)\\2345Soft\\HaoCompressLX"
+      ],
+      "regs": [
+        "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HaoCompressLX",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HaoCompressLX",
+        "HKCU:\\SOFTWARE\\2345.com\\HaoCompressLX"
+      ],
+      "note": "来源：2026-12-07 本机实测（好压万能压缩 v1.4，装 D:\\Program Files (x86)\\2345Soft\\HaoCompressLX，1575 文件/142.9MB）。卸载器清掉了安装目录与两处 Uninstall 键，残留 Roaming\\2345Pic 空目录、Temp\\HaoCompressLX 及其日志（HaoCompressLX.exe_lsf_lenovoid_win.log，内嵌联想 LSF SDK 报错）、HKCU\\SOFTWARE\\2345.com\\HaoCompressLX 广告统计键。安装时抢占 .zip/.rar/.7z 关联为 HaoCompressLX.*"
     }
   ],
-  "updated": "2026-12-06 16:21",
+  "updated": "2026-12-07 23:58",
   "groups": [
     {
       "name": "输入法",
