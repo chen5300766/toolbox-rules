@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-07-第二十四批-云端分组目录",
-  "note": "2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
+  "version": "2026-12-08-第二十五批-QQ游戏缓存与卸载残留",
+  "note": "2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -2384,9 +2384,120 @@
         "HKCU:\\SOFTWARE\\2345.com\\HaoCompressLX"
       ],
       "note": "来源：2026-12-07 本机实测（好压万能压缩 v1.4，装 D:\\Program Files (x86)\\2345Soft\\HaoCompressLX，1575 文件/142.9MB）。卸载器清掉了安装目录与两处 Uninstall 键，残留 Roaming\\2345Pic 空目录、Temp\\HaoCompressLX 及其日志（HaoCompressLX.exe_lsf_lenovoid_win.log，内嵌联想 LSF SDK 报错）、HKCU\\SOFTWARE\\2345.com\\HaoCompressLX 广告统计键。安装时抢占 .zip/.rar/.7z 关联为 HaoCompressLX.*"
+    },
+    {
+      "name": "QQ游戏缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理QQ游戏大厅内嵌浏览器缓存、运行日志、下载的游戏安装包，以及独立欢乐斗地主客户端的缓存与更新包；游戏本体、账号登录态、聊天记录与已安装游戏不动",
+      "cat": "游戏平台",
+      "dprobe": "QQGame",
+      "paths": [
+        "$env:APPDATA\\Tencent\\QQGame\\cache",
+        "C:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
+        "D:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
+        "E:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
+        "C:\\Program Files*\\Tencent\\QQGameTempest\\Download",
+        "D:\\Program Files*\\Tencent\\QQGameTempest\\Download",
+        "E:\\Program Files*\\Tencent\\QQGameTempest\\Download",
+        "F:\\Program Files*\\Tencent\\QQGameTempest\\Download",
+        "C:\\Tencent\\QQGame\\Download",
+        "D:\\Tencent\\QQGame\\Download",
+        "E:\\Tencent\\QQGame\\Download",
+        "F:\\Tencent\\QQGame\\Download",
+        "C:\\HappyDDZ\\Cache",
+        "D:\\HappyDDZ\\Cache",
+        "E:\\HappyDDZ\\Cache",
+        "F:\\HappyDDZ\\Cache",
+        "C:\\HappyDDZ\\DiffUpdate",
+        "D:\\HappyDDZ\\DiffUpdate",
+        "E:\\HappyDDZ\\DiffUpdate",
+        "F:\\HappyDDZ\\DiffUpdate"
+      ],
+      "note": "来源：2026-12-08 本机 WIN-0I0J7NAE7JB 实测（QQ游戏 5.98.59131.0，大厅装 C:\\Program Files (x86)\\Tencent\\QQGameTempest，508.5MB；服务 QQGameService 自动启动；global_settings.json 自证 SavePath=F:\\Tencent\\QQGame\\Download、InstallPath=F:\\Tencent\\QQGame\\Games）。可清：① %APPDATA%\\Tencent\\QQGame\\cache 大厅内嵌 CEF 浏览器缓存（实测 64.5MB，含 cef_cache、Code Cache、GPUCache、blob_storage）；② 大厅安装目录 Download 下 *.7z 资源/头像包（实测 5.9MB）；③ 各盘 Tencent\\QQGame\\Download 下 *.qgi 游戏安装包（实测 F:\\Tencent\\QQGame\\Download\\HLDDZ17700001-2025_10_14_11_29_23.qgi 8.08MB）；④ 独立欢乐斗地主客户端 X:\\HappyDDZ\\Cache（实测 3.17GB）与 DiffUpdate 更新包（506MB），游戏运行中占用文件自动跳过，建议关闭游戏后清理。明确不动：Tencent\\QQGame\\Games 已安装游戏本体、HappyDDZ\\GameNew 客户端程序、QQGameMini 自更新组件、账号登录态与配置；Documents\\Tencent Files 是 QQ 聊天数据、F:\\YunGameDownload\\leidian 是雷电模拟器，均不属本条目。"
+    },
+    {
+      "name": "卸载残留-QQ游戏",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理QQ游戏大厅卸载后残留的程序目录、QQGameService服务、用户数据、下载目录、独立欢乐斗地主孤儿目录与注册表项；在用期间由 exes/procs 判据保护，QQ聊天数据与雷电模拟器目录不动",
+      "exes": [
+        "C:\\Program Files*\\Tencent\\QQGameTempest\\*.exe",
+        "D:\\Program Files*\\Tencent\\QQGameTempest\\*.exe",
+        "E:\\Program Files*\\Tencent\\QQGameTempest\\*.exe",
+        "F:\\Program Files*\\Tencent\\QQGameTempest\\*.exe",
+        "C:\\Program Files*\\Common Files\\Tencent\\QQGame\\*.exe",
+        "D:\\Program Files*\\Common Files\\Tencent\\QQGame\\*.exe",
+        "E:\\Program Files*\\Common Files\\Tencent\\QQGame\\*.exe",
+        "F:\\Program Files*\\Common Files\\Tencent\\QQGame\\*.exe"
+      ],
+      "procs": [
+        "QQGame",
+        "QQGameService",
+        "QQGameMini",
+        "HLDDZ3D"
+      ],
+      "dirs": [
+        "C:\\Program Files*\\Tencent\\QQGameTempest",
+        "D:\\Program Files*\\Tencent\\QQGameTempest",
+        "E:\\Program Files*\\Tencent\\QQGameTempest",
+        "F:\\Program Files*\\Tencent\\QQGameTempest",
+        "C:\\Program Files*\\Common Files\\Tencent\\QQGame",
+        "D:\\Program Files*\\Common Files\\Tencent\\QQGame",
+        "E:\\Program Files*\\Common Files\\Tencent\\QQGame",
+        "F:\\Program Files*\\Common Files\\Tencent\\QQGame",
+        "$env:APPDATA\\Tencent\\QQGame",
+        "C:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame",
+        "D:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame",
+        "E:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame",
+        "$env:APPDATA\\Tencent\\QQGameMini",
+        "C:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGameMini",
+        "D:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGameMini",
+        "E:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGameMini",
+        "$env:APPDATA\\Tencent\\QQGAMETempest",
+        "C:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGAMETempest",
+        "D:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGAMETempest",
+        "E:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGAMETempest",
+        "$env:LOCALAPPDATA\\Tencent\\QQGameTempest",
+        "C:\\Users\\*\\AppData\\Local\\Tencent\\QQGameTempest",
+        "D:\\Users\\*\\AppData\\Local\\Tencent\\QQGameTempest",
+        "E:\\Users\\*\\AppData\\Local\\Tencent\\QQGameTempest",
+        "C:\\Tencent\\QQGame",
+        "D:\\Tencent\\QQGame",
+        "E:\\Tencent\\QQGame",
+        "F:\\Tencent\\QQGame",
+        "C:\\HappyDDZ",
+        "D:\\HappyDDZ",
+        "E:\\HappyDDZ",
+        "F:\\HappyDDZ"
+      ],
+      "regs": [
+        "HKCU:\\Software\\Tencent\\QQGame",
+        "HKCU:\\Software\\Tencent\\QQGAME",
+        "HKLM:\\SOFTWARE\\Tencent\\QQGame",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\Tencent\\QQGame"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\Tencent\\QQGameTempest",
+        "C:\\Program Files (x86)\\Tencent\\QQGameTempest",
+        "C:\\Program Files\\Common Files\\Tencent\\QQGame",
+        "C:\\Program Files (x86)\\Common Files\\Tencent\\QQGame",
+        "$env:APPDATA\\Tencent\\QQGame",
+        "$env:APPDATA\\Tencent\\QQGameMini",
+        "$env:APPDATA\\Tencent\\QQGAMETempest",
+        "$env:LOCALAPPDATA\\Tencent\\QQGameTempest",
+        "F:\\Tencent\\QQGame",
+        "F:\\HappyDDZ"
+      ],
+      "services": [
+        "QQGameService"
+      ],
+      "note": "来源：2026-12-08 本机 WIN-0I0J7NAE7JB 卸载实测（QQ游戏 5.98.59131.0，原装 C:\\Program Files (x86)\\Tencent\\QQGameTempest，508.5MB；服务 QQGameService Auto，程序 C:\\Program Files (x86)\\Common Files\\Tencent\\QQGame\\QQGameService.exe 0.23MB；无计划任务、无 Run 自启）。卸载器 Uninstall.EXE 已自清：卸载登记、全部进程、QQGameService 服务及 HKLM\\SYSTEM\\CurrentControlSet\\Services\\QQGame 服务键、安装目录 QQGameTempest、%APPDATA%\\Tencent\\QQGame（64.5MB）、4 个 Tencent\\QQGame 注册表键、桌面与开始菜单快捷方式。卸载后实测残留：① Common Files\\Tencent\\QQGame\\QQGameService.exe 239.5KB（需管理员权限删）；② %APPDATA%\\Tencent\\QQGameMini 1.55MB（自更新 7z 与 QQGameMini.exe）；③ %APPDATA%\\Tencent\\QQGAMETempest\\RepairTools\\ErrorChecker_*.exe 0.55MB；④ %LOCALAPPDATA%\\Tencent\\QQGameTempest\\integrity 两个小文件；⑤ 各盘 Tencent\\QQGame\\Download 下 *.qgi 安装包（实测 F:\\Tencent\\QQGame 共 8.1MB）；⑥ 独立欢乐斗地主客户端 X:\\HappyDDZ（实测 F:\\HappyDDZ 4.83GB/6013 文件，主程序 GameNew\\HLDDZ3D.exe，无卸载器、无卸载登记、无服务自启，大厅卸载后成孤儿，运行时 Cache 一度增至 3.17GB）；⑦ 开始菜单「腾讯游戏」空文件夹（卸载器未清，因目录名通用、可能含其他腾讯游戏快捷方式，本条不自动整目录删，确认无其他腾讯游戏后可手动删）。清理顺序：先停 QQGameService 服务（services 字段），再删 dirs/force_dirs 与 regs。在用保护：exes 命中 QQGameTempest 安装目录或 procs 命中 QQGame/QQGameService/QQGameMini/HLDDZ3D 时视为在用，不整目录删。明确排除：F:\\YunGameDownload\\leidian 为雷电模拟器、Documents\\Tencent Files 为 QQ 聊天数据，均不属 QQ游戏。"
     }
   ],
-  "updated": "2026-12-07 23:58",
+  "updated": "2026-12-08 11:14",
   "groups": [
     {
       "name": "输入法",
@@ -2565,7 +2676,8 @@
         "EA App缓存",
         "Origin缓存",
         "Ubisoft Connect缓存",
-        "迅游加速器缓存"
+        "迅游加速器缓存",
+        "QQ游戏缓存"
       ]
     },
     {
