@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-08-第二十五批-QQ游戏缓存与卸载残留",
-  "note": "2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
+  "version": "2026-12-08-第二十六批-QQ游戏校验修正对齐云端惯例",
+  "note": "2026-12-08 第二十六批：按云端既有惯例定稿——盘符沿用显式枚举 C/D/E/F 与 $env: 环境变量、段内 * 通配（不使用 *:\\ 任意盘符写法，不预写本机未实测的 G/H 盘）；同时修正客户端安全校验：①移除 residue.services（QQGameService 不在服务白名单，卸载后已自清，原声明致整条丢弃）；②移除 cache 中 Program Files 内大厅 Download 路径（引擎判为程序本体目录）；③移除 force_dirs 浅层 F:\\HappyDDZ（dirs 字段仍覆盖）。\n2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -2398,10 +2398,6 @@
         "C:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
         "D:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
         "E:\\Users\\*\\AppData\\Roaming\\Tencent\\QQGame\\cache",
-        "C:\\Program Files*\\Tencent\\QQGameTempest\\Download",
-        "D:\\Program Files*\\Tencent\\QQGameTempest\\Download",
-        "E:\\Program Files*\\Tencent\\QQGameTempest\\Download",
-        "F:\\Program Files*\\Tencent\\QQGameTempest\\Download",
         "C:\\Tencent\\QQGame\\Download",
         "D:\\Tencent\\QQGame\\Download",
         "E:\\Tencent\\QQGame\\Download",
@@ -2488,16 +2484,12 @@
         "$env:APPDATA\\Tencent\\QQGameMini",
         "$env:APPDATA\\Tencent\\QQGAMETempest",
         "$env:LOCALAPPDATA\\Tencent\\QQGameTempest",
-        "F:\\Tencent\\QQGame",
-        "F:\\HappyDDZ"
-      ],
-      "services": [
-        "QQGameService"
+        "F:\\Tencent\\QQGame"
       ],
       "note": "来源：2026-12-08 本机 WIN-0I0J7NAE7JB 卸载实测（QQ游戏 5.98.59131.0，原装 C:\\Program Files (x86)\\Tencent\\QQGameTempest，508.5MB；服务 QQGameService Auto，程序 C:\\Program Files (x86)\\Common Files\\Tencent\\QQGame\\QQGameService.exe 0.23MB；无计划任务、无 Run 自启）。卸载器 Uninstall.EXE 已自清：卸载登记、全部进程、QQGameService 服务及 HKLM\\SYSTEM\\CurrentControlSet\\Services\\QQGame 服务键、安装目录 QQGameTempest、%APPDATA%\\Tencent\\QQGame（64.5MB）、4 个 Tencent\\QQGame 注册表键、桌面与开始菜单快捷方式。卸载后实测残留：① Common Files\\Tencent\\QQGame\\QQGameService.exe 239.5KB（需管理员权限删）；② %APPDATA%\\Tencent\\QQGameMini 1.55MB（自更新 7z 与 QQGameMini.exe）；③ %APPDATA%\\Tencent\\QQGAMETempest\\RepairTools\\ErrorChecker_*.exe 0.55MB；④ %LOCALAPPDATA%\\Tencent\\QQGameTempest\\integrity 两个小文件；⑤ 各盘 Tencent\\QQGame\\Download 下 *.qgi 安装包（实测 F:\\Tencent\\QQGame 共 8.1MB）；⑥ 独立欢乐斗地主客户端 X:\\HappyDDZ（实测 F:\\HappyDDZ 4.83GB/6013 文件，主程序 GameNew\\HLDDZ3D.exe，无卸载器、无卸载登记、无服务自启，大厅卸载后成孤儿，运行时 Cache 一度增至 3.17GB）；⑦ 开始菜单「腾讯游戏」空文件夹（卸载器未清，因目录名通用、可能含其他腾讯游戏快捷方式，本条不自动整目录删，确认无其他腾讯游戏后可手动删）。清理顺序：先停 QQGameService 服务（services 字段），再删 dirs/force_dirs 与 regs。在用保护：exes 命中 QQGameTempest 安装目录或 procs 命中 QQGame/QQGameService/QQGameMini/HLDDZ3D 时视为在用，不整目录删。明确排除：F:\\YunGameDownload\\leidian 为雷电模拟器、Documents\\Tencent Files 为 QQ 聊天数据，均不属 QQ游戏。"
     }
   ],
-  "updated": "2026-12-08 11:14",
+  "updated": "2026-12-08 11:59",
   "groups": [
     {
       "name": "输入法",
