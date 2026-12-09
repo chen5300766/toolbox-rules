@@ -1,5 +1,5 @@
 {
- "version": "2026.12.10",
+ "version": "2026.12.10-2",
  "date": "2026-12-10",
  "groups": [
   {
@@ -161,11 +161,6 @@
      "desc": ""
     },
     {
-     "name": "腾讯新闻",
-     "url": "https://news.qq.com",
-     "desc": ""
-    },
-    {
      "name": "搜狐",
      "url": "https://www.sohu.com",
      "desc": ""
@@ -176,11 +171,6 @@
      "desc": ""
     },
     {
-     "name": "新浪新闻",
-     "url": "https://news.sina.com.cn",
-     "desc": ""
-    },
-    {
      "name": "网易",
      "url": "https://www.163.com",
      "desc": ""
@@ -188,16 +178,6 @@
     {
      "name": "百度",
      "url": "https://www.baidu.com",
-     "desc": ""
-    },
-    {
-     "name": "凤凰网",
-     "url": "https://www.ifeng.com",
-     "desc": ""
-    },
-    {
-     "name": "澎湃新闻",
-     "url": "https://www.thepaper.cn",
      "desc": ""
     },
     {
@@ -248,6 +228,26 @@
     {
      "name": "第一财经",
      "url": "https://www.yicai.com",
+     "desc": ""
+    },
+    {
+     "name": "腾讯新闻",
+     "url": "https://news.qq.com",
+     "desc": ""
+    },
+    {
+     "name": "新浪新闻",
+     "url": "https://news.sina.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "凤凰网",
+     "url": "https://www.ifeng.com",
+     "desc": ""
+    },
+    {
+     "name": "澎湃新闻",
+     "url": "https://www.thepaper.cn",
      "desc": ""
     }
    ]
