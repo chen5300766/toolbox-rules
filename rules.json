@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-09-第二十七批-猿编程AI缓存与卸载残留",
-  "note": "2026-12-09 第二十七批：新增「猿编程AI缓存」（cache，挂教育学习组）与「卸载残留-猿编程AI」（residue），来源 2026-12-09 本机猿编程 5.32.0 安装/卸载前后实测（含卸载后 14.08MB 用户数据、空壳 Program Files 目录与 CH341 驱动手工清除记录）；详见两条目 note。\n2026-12-08 第二十六批：按云端既有惯例定稿——盘符沿用显式枚举 C/D/E/F 与 $env: 环境变量、段内 * 通配（不使用 *:\\ 任意盘符写法，不预写本机未实测的 G/H 盘）；同时修正客户端安全校验：①移除 residue.services（QQGameService 不在服务白名单，卸载后已自清，原声明致整条丢弃）；②移除 cache 中 Program Files 内大厅 Download 路径（引擎判为程序本体目录）；③移除 force_dirs 浅层 F:\\HappyDDZ（dirs 字段仍覆盖）。\n2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
+  "version": "2026-12-09-第二十八批-WPS插件更新包与组件版本",
+  "note": "2026-12-09 第二十八批：深度清理新增两条 WPS 规则，挂「旧版与安装包残留」组。①「WPS插件更新包」（cache/files）清插件池每个目录里的 download.7z 原包；②「WPS插件组件版本」（cache/plugver）清同一插件的旧版本目录，保留版本号最大且写入最新那份。两条均来自本机 WPS 12.1.0.29690 插件池实测（原 161 目录 930.25MB，删 44 个旧版目录回收 383.69MB、141 个原包回收 126.37MB，功能正常）；极个别组件 WPS 会自行补回，属正常。注意：plugver 为新增 kind，旧客户端校验不认会整条忽略（不会误删），需配套新包。\n2026-12-09 第二十七批：新增「猿编程AI缓存」（cache，挂教育学习组）与「卸载残留-猿编程AI」（residue），来源 2026-12-09 本机猿编程 5.32.0 安装/卸载前后实测（含卸载后 14.08MB 用户数据、空壳 Program Files 目录与 CH341 驱动手工清除记录）；详见两条目 note。\n2026-12-08 第二十六批：按云端既有惯例定稿——盘符沿用显式枚举 C/D/E/F 与 $env: 环境变量、段内 * 通配（不使用 *:\\ 任意盘符写法，不预写本机未实测的 G/H 盘）；同时修正客户端安全校验：①移除 residue.services（QQGameService 不在服务白名单，卸载后已自清，原声明致整条丢弃）；②移除 cache 中 Program Files 内大厅 Download 路径（引擎判为程序本体目录）；③移除 force_dirs 浅层 F:\\HappyDDZ（dirs 字段仍覆盖）。\n2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -2576,9 +2576,41 @@
         "HKLM:\\SOFTWARE\\WOW6432Node\\hyperion"
       ],
       "note": "来源：2026-12-09 本机卸载实测（猿编程 5.32.0，北京贞观雨科技有限公司，安装位 C:\\Program Files\\YuanFuDao\\Hyperion，卸载器 uninst.exe，卸载登记键 Uninstall\\hyperion）。官方卸载器已自清程序本体、卸载登记、HKLM\\SOFTWARE\\WOW6432Node\\hyperion 配置键、开始菜单与桌面快捷方式；卸载后残留：%APPDATA%\\Hyperion-Student 78 文件 14.08MB（缓存与登录/课程数据全留）、%APPDATA%\\YuanFuDao\\yuanfudao-device-id-v3 49B、空壳 C:\\Program Files\\YuanFuDao（0 文件，需管理员删除）。卸载判据成立（卸载登记/安装目录/进程均不在）后执行；多账户镜像按 C:\\Users\\*、D:\\Users\\* 展开。另：安装时 DRVSETUP64 装入的 CH341 串口驱动包（oem1.inf，System32\\drivers\\CH341SER.SYS 与 DriverStore 包）卸载器未清，2026-12-09 已在本机用 pnputil /delete-driver oem1.inf /uninstall /force 手工清除；驱动包需 pnputil 特殊处理，未纳入本规则。"
+    },
+    {
+      "name": "WPS插件更新包",
+      "group": "cache",
+      "kind": "files",
+      "safe": "谨慎",
+      "desc": "清理 WPS 插件池里每个插件目录遗留的 download.7z 原始安装包（插件本体、在用版本与登录态都不动；删后插件照常运行，需要离线修复时 WPS 会重新下载）",
+      "cat": "旧版与安装包残留",
+      "paths": [
+        "$env:APPDATA\\kingsoft\\wps\\addons\\pool\\win-i386\\*\\download.7z",
+        "C:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386\\*\\download.7z",
+        "D:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386\\*\\download.7z",
+        "E:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386\\*\\download.7z",
+        "F:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386\\*\\download.7z"
+      ],
+      "note": "来源：2026-12-09 本机实测（WPS Office 12.1.0.29690，插件池 %APPDATA%\\kingsoft\\wps\\addons\\pool\\win-i386 当时 161 个插件目录）。每个插件目录里都留着一份 download.7z 原始安装包，合计 141 个、126.37MB；插件运行只用解压后的文件，删掉后 WPS 各功能实测正常。新装插件会带回自己的原始包，属正常现象。只按文件名 download.7z 精确匹配，不删插件目录本体与在用版本；插件登记表 listV3 为加密二进制、读不出每插件在用版本，因此本条目只清原包，不判断旧版本目录。"
+    },
+    {
+      "name": "WPS插件组件版本",
+      "group": "cache",
+      "kind": "plugver",
+      "safe": "谨慎",
+      "desc": "清理 WPS 插件池里同一插件升级后留下的旧版本目录（同插件多版本并存时只保留版本号最大且写入最新那份；运行中、24 小时内刚写入、正被加载的目录一律不动）",
+      "cat": "旧版与安装包残留",
+      "paths": [
+        "$env:APPDATA\\kingsoft\\wps\\addons\\pool\\win-i386",
+        "C:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386",
+        "D:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386",
+        "E:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386",
+        "F:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386"
+      ],
+      "note": "来源：2026-12-09 本机实测（WPS Office 12.1.0.29690，插件池 %APPDATA%\\kingsoft\\wps\\addons\\pool\\win-i386，原 161 个插件目录 / 930.25MB）。其中 41 个插件各存多版本，按「同插件保留版本号最大者」删 44 个旧版本目录、回收 383.69MB，之后 WPS 各功能正常。判据三层：①同前缀 ≥2 个版本目录才动手，单版本插件不碰；②只删版本更小且写入更早的（防回滚/预下载误删）；③24 小时内写过的目录视为正在更新，跳过。已知局限：极个别组件 WPS 会自行补回（实测 kwpsinco_3.1.0.38200 被重装，尽管 39012 也在），属正常现象，下次扫描会再次列为旧版本；插件登记表 listV3 为加密二进制，读不出每插件真正在用的版本，故只能按版本号与写入时间判定。本条依赖 kind=plugver，需 1.0.5 之后含该分支的客户端；旧客户端安全校验不认该 kind，会整条忽略（不会误删）。"
     }
   ],
-  "updated": "2026-12-09 08:58",
+  "updated": "2026-12-09 19:55",
   "groups": [
     {
       "name": "输入法",
@@ -2966,7 +2998,9 @@
       "names": [
         "360安全浏览器旧内核",
         "mphelper旧版组件",
-        "驱动安装包残留"
+        "驱动安装包残留",
+        "WPS插件更新包",
+        "WPS插件组件版本"
       ]
     }
   ]
