@@ -1,376 +1,421 @@
 {
-  "version": "2026.12.06",
-  "date": "2026-12-06",
-  "groups": [
+ "version": "2026.12.10",
+ "date": "2026-12-10",
+ "groups": [
+  {
+   "name": "看视频/追剧/电影",
+   "items": [
     {
-      "name": "看视频/追剧/电影",
-      "items": [
-        {
-          "name": "爱奇艺",
-          "url": "https://www.iqiyi.com",
-          "desc": ""
-        },
-        {
-          "name": "腾讯视频",
-          "url": "https://v.qq.com",
-          "desc": ""
-        },
-        {
-          "name": "优酷",
-          "url": "https://www.youku.com",
-          "desc": ""
-        },
-        {
-          "name": "芒果TV",
-          "url": "https://www.mgtv.com",
-          "desc": ""
-        },
-        {
-          "name": "哔哩哔哩",
-          "url": "https://www.bilibili.com",
-          "desc": ""
-        },
-        {
-          "name": "西瓜视频",
-          "url": "https://www.ixigua.com",
-          "desc": ""
-        },
-        {
-          "name": "咪咕视频",
-          "url": "https://www.miguvideo.com",
-          "desc": ""
-        },
-        {
-          "name": "央视网",
-          "url": "https://tv.cctv.com",
-          "desc": "影视与直播"
-        },
-        {
-          "name": "央视频",
-          "url": "https://www.yangshipin.cn",
-          "desc": ""
-        },
-        {
-          "name": "豆瓣电影",
-          "url": "https://movie.douban.com",
-          "desc": "找片与评分"
-        }
-      ]
+     "name": "爱奇艺",
+     "url": "https://www.iqiyi.com",
+     "desc": ""
     },
     {
-      "name": "听歌/听书",
-      "items": [
-        {
-          "name": "QQ音乐",
-          "url": "https://y.qq.com",
-          "desc": ""
-        },
-        {
-          "name": "网易云音乐",
-          "url": "https://music.163.com",
-          "desc": ""
-        },
-        {
-          "name": "酷狗音乐",
-          "url": "https://www.kugou.com",
-          "desc": ""
-        },
-        {
-          "name": "酷我音乐",
-          "url": "https://www.kuwo.cn",
-          "desc": ""
-        },
-        {
-          "name": "汽水音乐",
-          "url": "https://www.qishui.com",
-          "desc": ""
-        },
-        {
-          "name": "喜马拉雅",
-          "url": "https://www.ximalaya.com",
-          "desc": ""
-        }
-      ]
+     "name": "腾讯视频",
+     "url": "https://v.qq.com",
+     "desc": ""
     },
     {
-      "name": "游戏娱乐直播",
-      "items": [
-        {
-          "name": "斗鱼",
-          "url": "https://www.douyu.com",
-          "desc": ""
-        },
-        {
-          "name": "虎牙",
-          "url": "https://www.huya.com",
-          "desc": ""
-        },
-        {
-          "name": "哔哩哔哩直播",
-          "url": "https://live.bilibili.com",
-          "desc": ""
-        },
-        {
-          "name": "网易CC直播",
-          "url": "https://cc.163.com",
-          "desc": ""
-        },
-        {
-          "name": "快手",
-          "url": "https://www.kuaishou.com",
-          "desc": ""
-        },
-        {
-          "name": "抖音",
-          "url": "https://www.douyin.com",
-          "desc": ""
-        }
-      ]
+     "name": "优酷",
+     "url": "https://www.youku.com",
+     "desc": ""
     },
     {
-      "name": "电视直播",
-      "items": [
-        {
-          "name": "实时直播生成器",
-          "url": "https://live.yang-1989.eu.org/",
-          "desc": "直播源录入与生成"
-        },
-        {
-          "name": "IPTV Link Search",
-          "url": "https://tonkiang.us",
-          "desc": ""
-        },
-        {
-          "name": "IPTVindex 想看就看",
-          "url": "https://www.iptvindex.com",
-          "desc": ""
-        }
-      ]
+     "name": "芒果TV",
+     "url": "https://www.mgtv.com",
+     "desc": ""
     },
     {
-      "name": "常用门户首页",
-      "items": [
-        {
-          "name": "360导航",
-          "url": "https://hao.360.com",
-          "desc": ""
-        },
-        {
-          "name": "腾讯网",
-          "url": "https://www.qq.com",
-          "desc": ""
-        },
-        {
-          "name": "腾讯新闻",
-          "url": "https://news.qq.com",
-          "desc": ""
-        },
-        {
-          "name": "搜狐",
-          "url": "https://www.sohu.com",
-          "desc": ""
-        },
-        {
-          "name": "新浪",
-          "url": "https://www.sina.com.cn",
-          "desc": ""
-        },
-        {
-          "name": "新浪新闻",
-          "url": "https://news.sina.com.cn",
-          "desc": ""
-        },
-        {
-          "name": "网易",
-          "url": "https://www.163.com",
-          "desc": ""
-        },
-        {
-          "name": "百度",
-          "url": "https://www.baidu.com",
-          "desc": ""
-        },
-        {
-          "name": "凤凰网",
-          "url": "https://www.ifeng.com",
-          "desc": ""
-        },
-        {
-          "name": "澎湃新闻",
-          "url": "https://www.thepaper.cn",
-          "desc": ""
-        },
-        {
-          "name": "知乎",
-          "url": "https://www.zhihu.com",
-          "desc": ""
-        }
-      ]
+     "name": "哔哩哔哩",
+     "url": "https://www.bilibili.com",
+     "desc": ""
     },
     {
-      "name": "驱动下载",
-      "items": [
-        {
-          "name": "NVIDIA 驱动下载",
-          "url": "https://www.nvidia.cn/Download/index.aspx",
-          "desc": "按显卡型号选"
-        },
-        {
-          "name": "AMD 驱动与支持",
-          "url": "https://www.amd.com/zh-cn/support/download/drivers.html",
-          "desc": ""
-        },
-        {
-          "name": "Intel 下载中心",
-          "url": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
-          "desc": ""
-        },
-        {
-          "name": "Realtek 下载",
-          "url": "https://www.realtek.com/Download/List?cate_id=584",
-          "desc": "声卡/网卡芯片"
-        },
-        {
-          "name": "华硕支持与下载",
-          "url": "https://www.asus.com.cn/support/",
-          "desc": ""
-        },
-        {
-          "name": "微星下载",
-          "url": "https://www.msi.cn/support/download",
-          "desc": ""
-        },
-        {
-          "name": "技嘉支持",
-          "url": "https://www.gigabyte.cn/Support",
-          "desc": ""
-        },
-        {
-          "name": "联想驱动下载",
-          "url": "https://newsupport.lenovo.com.cn/",
-          "desc": ""
-        },
-        {
-          "name": "戴尔支持",
-          "url": "https://www.dell.com/support/home/zh-cn",
-          "desc": ""
-        },
-        {
-          "name": "惠普支持",
-          "url": "https://support.hp.com/cn-zh",
-          "desc": ""
-        }
-      ]
+     "name": "西瓜视频",
+     "url": "https://www.ixigua.com",
+     "desc": ""
     },
     {
-      "name": "生活常用",
-      "items": [
-        {
-          "name": "必应搜索",
-          "url": "https://www.bing.com",
-          "desc": ""
-        },
-        {
-          "name": "百度地图",
-          "url": "https://map.baidu.com",
-          "desc": ""
-        },
-        {
-          "name": "高德地图",
-          "url": "https://www.amap.com",
-          "desc": ""
-        },
-        {
-          "name": "中国天气网",
-          "url": "https://www.weather.com.cn",
-          "desc": ""
-        },
-        {
-          "name": "铁路12306",
-          "url": "https://www.12306.cn",
-          "desc": ""
-        },
-        {
-          "name": "携程旅行",
-          "url": "https://www.ctrip.com",
-          "desc": ""
-        },
-        {
-          "name": "美团",
-          "url": "https://www.meituan.com",
-          "desc": ""
-        },
-        {
-          "name": "淘宝",
-          "url": "https://www.taobao.com",
-          "desc": ""
-        },
-        {
-          "name": "京东",
-          "url": "https://www.jd.com",
-          "desc": ""
-        },
-        {
-          "name": "有道翻译",
-          "url": "https://fanyi.youdao.com",
-          "desc": ""
-        },
-        {
-          "name": "实时台风路径",
-          "url": "https://typhoon.slt.zj.gov.cn/#/",
-          "desc": ""
-        }
-      ]
+     "name": "咪咕视频",
+     "url": "https://www.miguvideo.com",
+     "desc": ""
     },
     {
-      "name": "软件下载",
-      "items": [
-        {
-          "name": "微软官方系统下载",
-          "url": "https://www.microsoft.com/zh-cn/software-download",
-          "desc": "Win11/10/8.1/7 镜像与安装助手"
-        },
-        {
-          "name": "MSDN 原版镜像站",
-          "url": "https://msdn.itellyou.cn",
-          "desc": "原版系统与 Office 镜像"
-        },
-        {
-          "name": "423下载站",
-          "url": "https://www.423down.com",
-          "desc": "绿色软件与便携版"
-        },
-        {
-          "name": "果核剥壳",
-          "url": "https://www.ghxi.com",
-          "desc": "绿色软件与精简版"
-        },
-        {
-          "name": "异次元",
-          "url": "https://www.iplaysoft.com",
-          "desc": "软件推荐与正版下载"
-        }
-      ]
+     "name": "央视网",
+     "url": "https://tv.cctv.com",
+     "desc": "影视与直播"
     },
     {
-      "name": "系统工具",
-      "items": [
-        {
-          "name": "一键激活 Windows / Office",
-          "url": "https://kms.cx",
-          "desc": ""
-        },
-        {
-          "name": "极刻云搜",
-          "url": "https://www.jikeyunsou.com/index.html",
-          "desc": "软件与网址搜索"
-        },
-        {
-          "name": "极简插件",
-          "url": "https://chrome.zzzmh.cn/#/search",
-          "desc": "Chrome 插件商店"
-        }
-      ]
+     "name": "央视频",
+     "url": "https://www.yangshipin.cn",
+     "desc": ""
+    },
+    {
+     "name": "豆瓣电影",
+     "url": "https://movie.douban.com",
+     "desc": "找片与评分"
     }
-  ]
+   ]
+  },
+  {
+   "name": "听歌/听书",
+   "items": [
+    {
+     "name": "QQ音乐",
+     "url": "https://y.qq.com",
+     "desc": ""
+    },
+    {
+     "name": "网易云音乐",
+     "url": "https://music.163.com",
+     "desc": ""
+    },
+    {
+     "name": "酷狗音乐",
+     "url": "https://www.kugou.com",
+     "desc": ""
+    },
+    {
+     "name": "酷我音乐",
+     "url": "https://www.kuwo.cn",
+     "desc": ""
+    },
+    {
+     "name": "汽水音乐",
+     "url": "https://www.qishui.com",
+     "desc": ""
+    },
+    {
+     "name": "喜马拉雅",
+     "url": "https://www.ximalaya.com",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "游戏娱乐直播",
+   "items": [
+    {
+     "name": "斗鱼",
+     "url": "https://www.douyu.com",
+     "desc": ""
+    },
+    {
+     "name": "虎牙",
+     "url": "https://www.huya.com",
+     "desc": ""
+    },
+    {
+     "name": "哔哩哔哩直播",
+     "url": "https://live.bilibili.com",
+     "desc": ""
+    },
+    {
+     "name": "网易CC直播",
+     "url": "https://cc.163.com",
+     "desc": ""
+    },
+    {
+     "name": "快手",
+     "url": "https://www.kuaishou.com",
+     "desc": ""
+    },
+    {
+     "name": "抖音",
+     "url": "https://www.douyin.com",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "电视直播",
+   "items": [
+    {
+     "name": "实时直播生成器",
+     "url": "https://live.yang-1989.eu.org/",
+     "desc": "直播源录入与生成"
+    },
+    {
+     "name": "IPTV Link Search",
+     "url": "https://tonkiang.us",
+     "desc": ""
+    },
+    {
+     "name": "IPTVindex 想看就看",
+     "url": "https://www.iptvindex.com",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "常用门户首页",
+   "items": [
+    {
+     "name": "360导航",
+     "url": "https://hao.360.com",
+     "desc": ""
+    },
+    {
+     "name": "腾讯网",
+     "url": "https://www.qq.com",
+     "desc": ""
+    },
+    {
+     "name": "腾讯新闻",
+     "url": "https://news.qq.com",
+     "desc": ""
+    },
+    {
+     "name": "搜狐",
+     "url": "https://www.sohu.com",
+     "desc": ""
+    },
+    {
+     "name": "新浪",
+     "url": "https://www.sina.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "新浪新闻",
+     "url": "https://news.sina.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "网易",
+     "url": "https://www.163.com",
+     "desc": ""
+    },
+    {
+     "name": "百度",
+     "url": "https://www.baidu.com",
+     "desc": ""
+    },
+    {
+     "name": "凤凰网",
+     "url": "https://www.ifeng.com",
+     "desc": ""
+    },
+    {
+     "name": "澎湃新闻",
+     "url": "https://www.thepaper.cn",
+     "desc": ""
+    },
+    {
+     "name": "知乎",
+     "url": "https://www.zhihu.com",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "新闻资讯",
+   "items": [
+    {
+     "name": "今日头条",
+     "url": "https://www.toutiao.com",
+     "desc": ""
+    },
+    {
+     "name": "央视新闻",
+     "url": "https://news.cctv.com",
+     "desc": ""
+    },
+    {
+     "name": "新华网",
+     "url": "https://www.news.cn",
+     "desc": ""
+    },
+    {
+     "name": "人民网",
+     "url": "https://www.people.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "中国新闻网",
+     "url": "https://www.chinanews.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "环球网",
+     "url": "https://www.huanqiu.com",
+     "desc": ""
+    },
+    {
+     "name": "界面新闻",
+     "url": "https://www.jiemian.com",
+     "desc": ""
+    },
+    {
+     "name": "第一财经",
+     "url": "https://www.yicai.com",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "驱动下载",
+   "items": [
+    {
+     "name": "NVIDIA 驱动下载",
+     "url": "https://www.nvidia.cn/Download/index.aspx",
+     "desc": "按显卡型号选"
+    },
+    {
+     "name": "AMD 驱动与支持",
+     "url": "https://www.amd.com/zh-cn/support/download/drivers.html",
+     "desc": ""
+    },
+    {
+     "name": "Intel 下载中心",
+     "url": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+     "desc": ""
+    },
+    {
+     "name": "Realtek 下载",
+     "url": "https://www.realtek.com/Download/List?cate_id=584",
+     "desc": "声卡/网卡芯片"
+    },
+    {
+     "name": "华硕支持与下载",
+     "url": "https://www.asus.com.cn/support/",
+     "desc": ""
+    },
+    {
+     "name": "微星下载",
+     "url": "https://www.msi.cn/support/download",
+     "desc": ""
+    },
+    {
+     "name": "技嘉支持",
+     "url": "https://www.gigabyte.cn/Support",
+     "desc": ""
+    },
+    {
+     "name": "联想驱动下载",
+     "url": "https://newsupport.lenovo.com.cn/",
+     "desc": ""
+    },
+    {
+     "name": "戴尔支持",
+     "url": "https://www.dell.com/support/home/zh-cn",
+     "desc": ""
+    },
+    {
+     "name": "惠普支持",
+     "url": "https://support.hp.com/cn-zh",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "生活常用",
+   "items": [
+    {
+     "name": "必应搜索",
+     "url": "https://www.bing.com",
+     "desc": ""
+    },
+    {
+     "name": "百度地图",
+     "url": "https://map.baidu.com",
+     "desc": ""
+    },
+    {
+     "name": "高德地图",
+     "url": "https://www.amap.com",
+     "desc": ""
+    },
+    {
+     "name": "中国天气网",
+     "url": "https://www.weather.com.cn",
+     "desc": ""
+    },
+    {
+     "name": "铁路12306",
+     "url": "https://www.12306.cn",
+     "desc": ""
+    },
+    {
+     "name": "携程旅行",
+     "url": "https://www.ctrip.com",
+     "desc": ""
+    },
+    {
+     "name": "美团",
+     "url": "https://www.meituan.com",
+     "desc": ""
+    },
+    {
+     "name": "淘宝",
+     "url": "https://www.taobao.com",
+     "desc": ""
+    },
+    {
+     "name": "京东",
+     "url": "https://www.jd.com",
+     "desc": ""
+    },
+    {
+     "name": "有道翻译",
+     "url": "https://fanyi.youdao.com",
+     "desc": ""
+    },
+    {
+     "name": "实时台风路径",
+     "url": "https://typhoon.slt.zj.gov.cn/#/",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "软件下载",
+   "items": [
+    {
+     "name": "微软官方系统下载",
+     "url": "https://www.microsoft.com/zh-cn/software-download",
+     "desc": "Win11/10/8.1/7 镜像与安装助手"
+    },
+    {
+     "name": "MSDN 原版镜像站",
+     "url": "https://msdn.itellyou.cn",
+     "desc": "原版系统与 Office 镜像"
+    },
+    {
+     "name": "423下载站",
+     "url": "https://www.423down.com",
+     "desc": "绿色软件与便携版"
+    },
+    {
+     "name": "果核剥壳",
+     "url": "https://www.ghxi.com",
+     "desc": "绿色软件与精简版"
+    },
+    {
+     "name": "异次元",
+     "url": "https://www.iplaysoft.com",
+     "desc": "软件推荐与正版下载"
+    }
+   ]
+  },
+  {
+   "name": "系统工具",
+   "items": [
+    {
+     "name": "一键激活 Windows / Office",
+     "url": "https://kms.cx",
+     "desc": ""
+    },
+    {
+     "name": "极刻云搜",
+     "url": "https://www.jikeyunsou.com/index.html",
+     "desc": "软件与网址搜索"
+    },
+    {
+     "name": "极简插件",
+     "url": "https://chrome.zzzmh.cn/#/search",
+     "desc": "Chrome 插件商店"
+    }
+   ]
+  }
+ ]
 }
