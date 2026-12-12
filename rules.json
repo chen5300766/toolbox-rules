@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-09-第二十八批-WPS插件更新包与组件版本",
-  "note": "2026-12-09 第二十八批：深度清理新增两条 WPS 规则，挂「旧版与安装包残留」组。①「WPS插件更新包」（cache/files）清插件池每个目录里的 download.7z 原包；②「WPS插件组件版本」（cache/plugver）清同一插件的旧版本目录，保留版本号最大且写入最新那份。两条均来自本机 WPS 12.1.0.29690 插件池实测（原 161 目录 930.25MB，删 44 个旧版目录回收 383.69MB、141 个原包回收 126.37MB，功能正常）；极个别组件 WPS 会自行补回，属正常。注意：plugver 为新增 kind，旧客户端校验不认会整条忽略（不会误删），需配套新包。\n2026-12-09 第二十七批：新增「猿编程AI缓存」（cache，挂教育学习组）与「卸载残留-猿编程AI」（residue），来源 2026-12-09 本机猿编程 5.32.0 安装/卸载前后实测（含卸载后 14.08MB 用户数据、空壳 Program Files 目录与 CH341 驱动手工清除记录）；详见两条目 note。\n2026-12-08 第二十六批：按云端既有惯例定稿——盘符沿用显式枚举 C/D/E/F 与 $env: 环境变量、段内 * 通配（不使用 *:\\ 任意盘符写法，不预写本机未实测的 G/H 盘）；同时修正客户端安全校验：①移除 residue.services（QQGameService 不在服务白名单，卸载后已自清，原声明致整条丢弃）；②移除 cache 中 Program Files 内大厅 Download 路径（引擎判为程序本体目录）；③移除 force_dirs 浅层 F:\\HappyDDZ（dirs 字段仍覆盖）。\n2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
+  "version": "2026-12-12-第二十九批-千问办公与AI写作全能王",
+  "note": "2026-12-12 第二十九批：新增千问办公与AI写作全能王共 4 条规则。①「千问办公缓存」清 %APPDATA%\\QwenWorkCN 下的网页/分区/GPU/代码缓存、日志与崩溃报告（登录态、会话、配置、内置扩展不动）；②「千问办公更新包缓存」清更新器留下的完整安装包（实测 401.96MB，装完即无用）；③「AI写作全能王缓存」清网页/代码/着色器缓存；④「卸载残留-千问办公」清卸载器未清的 Roaming 数据目录、更新包目录与 HKCU 键。四条均来自 2026-12-12 本机实测（WIN-0I0J7NAE7JB）。注意：本机另装有阿里「千问」（QianwenApp），与千问办公是两个不同产品，规则路径不通用；卸载残留条未纳入 HKCU\\SOFTWARE\\DingTalk（钉钉系共用键）。\n2026-12-09 第二十八批：深度清理新增两条 WPS 规则，挂「旧版与安装包残留」组。①「WPS插件更新包」（cache/files）清插件池每个目录里的 download.7z 原包；②「WPS插件组件版本」（cache/plugver）清同一插件的旧版本目录，保留版本号最大且写入最新那份。两条均来自本机 WPS 12.1.0.29690 插件池实测（原 161 目录 930.25MB，删 44 个旧版目录回收 383.69MB、141 个原包回收 126.37MB，功能正常）；极个别组件 WPS 会自行补回，属正常。注意：plugver 为新增 kind，旧客户端校验不认会整条忽略（不会误删），需配套新包。\n2026-12-09 第二十七批：新增「猿编程AI缓存」（cache，挂教育学习组）与「卸载残留-猿编程AI」（residue），来源 2026-12-09 本机猿编程 5.32.0 安装/卸载前后实测（含卸载后 14.08MB 用户数据、空壳 Program Files 目录与 CH341 驱动手工清除记录）；详见两条目 note。\n2026-12-08 第二十六批：按云端既有惯例定稿——盘符沿用显式枚举 C/D/E/F 与 $env: 环境变量、段内 * 通配（不使用 *:\\ 任意盘符写法，不预写本机未实测的 G/H 盘）；同时修正客户端安全校验：①移除 residue.services（QQGameService 不在服务白名单，卸载后已自清，原声明致整条丢弃）；②移除 cache 中 Program Files 内大厅 Download 路径（引擎判为程序本体目录）；③移除 force_dirs 浅层 F:\\HappyDDZ（dirs 字段仍覆盖）。\n2026-12-08 第二十五批：新增「QQ游戏缓存」（cache，挂游戏平台组）与「卸载残留-QQ游戏」（residue），来源 2026-12-08 本机 QQ游戏 5.98.59131.0 卸载前后实测，路径通配 C/D/E/F 盘；详见两条目 note。\n2026-12-06 第二十三批：新增 groups 云端分组目录——软件缓存的标题、顺序、条目归属改由云端下发，1.0.4 起客户端读取后整份替换本地分组；本批条目内容与第二十二批完全一致（80 条），仅新增 groups 字段，旧版客户端会忽略该字段不受影响。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -2608,9 +2608,133 @@
         "F:\\Users\\*\\AppData\\Roaming\\kingsoft\\wps\\addons\\pool\\win-i386"
       ],
       "note": "来源：2026-12-09 本机实测（WPS Office 12.1.0.29690，插件池 %APPDATA%\\kingsoft\\wps\\addons\\pool\\win-i386，原 161 个插件目录 / 930.25MB）。其中 41 个插件各存多版本，按「同插件保留版本号最大者」删 44 个旧版本目录、回收 383.69MB，之后 WPS 各功能正常。判据三层：①同前缀 ≥2 个版本目录才动手，单版本插件不碰；②只删版本更小且写入更早的（防回滚/预下载误删）；③24 小时内写过的目录视为正在更新，跳过。已知局限：极个别组件 WPS 会自行补回（实测 kwpsinco_3.1.0.38200 被重装，尽管 39012 也在），属正常现象，下次扫描会再次列为旧版本；插件登记表 listV3 为加密二进制，读不出每插件真正在用的版本，故只能按版本号与写入时间判定。本条依赖 kind=plugver，需 1.0.5 之后含该分支的客户端；旧客户端安全校验不认该 kind，会整条忽略（不会误删）。"
+    },
+    {
+      "name": "千问办公缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理千问办公客户端的网页缓存、分区缓存、GPU/代码缓存、日志与崩溃报告；账号登录态、会话数据、本地配置与内置扩展一律不动",
+      "cat": "AI工具",
+      "dprobe": "QwenWorkCN",
+      "paths": [
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Code Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\blob_storage",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\blob_storage",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\blob_storage",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Crashpad",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Crashpad",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Crashpad",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\logs",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\logs",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\logs",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\diagnostics",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\diagnostics",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\diagnostics",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\Code Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\GPUCache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\GPUCache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\GPUCache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnGraphiteCache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnGraphiteCache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnGraphiteCache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnWebGPUCache",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnWebGPUCache",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\DawnWebGPUCache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\blob_storage",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\blob_storage",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN\\Partitions\\main\\blob_storage"
+      ],
+      "note": "来源：2026-12-12 本机实测（千问办公 2.1.0-26111315，钉钉 DingTalk 发行，用户级安装于 %LOCALAPPDATA%\\Programs\\QwenWorkCN，Electron 客户端，配置目录 %APPDATA%\\QwenWorkCN 共 137 文件 11.22MB）。可清：Cache 0.78MB、Code Cache、blob_storage、Crashpad、logs 0.11MB、diagnostics、Partitions\\main 下 Cache 6.41MB、Code Cache、GPUCache 0.53MB、DawnGraphiteCache 0.53MB、DawnWebGPUCache 0.53MB、blob_storage。明确排除：Local Storage、IndexedDB、Session Storage、data 0.9MB、Dictionaries、Network、Preferences、Local State、chrome-extension（账号与程序数据）。注意：本机另装有阿里「千问」（D:\\Program Files\\QianwenApp，5.3.5.317），与本产品是两个不同软件，路径不通用。"
+    },
+    {
+      "name": "千问办公更新包缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理千问办公更新器下载的完整安装包（装完即无用，可释放约 400MB）；不涉及主程序、账号数据与配置",
+      "cat": "AI工具",
+      "dprobe": "QwenWorkCN",
+      "paths": [
+        "C:\\Users\\Administrator\\AppData\\Local\\qwen-work-cn-updater",
+        "C:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater",
+        "D:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater"
+      ],
+      "note": "来源：2026-12-12 本机实测（千问办公 2.1.0-26111315）。更新器把完整安装包留在 %LOCALAPPDATA%\\qwen-work-cn-updater\\installer.exe，实测 401.96MB / 1 个文件，安装完成后不再使用。卸载千问办公后该目录也不会被卸载器清掉，属典型可清缓存。"
+    },
+    {
+      "name": "AI写作全能王缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理AI写作全能王的网页缓存、代码缓存与着色器缓存；登录状态、本地设置与文档数据不动",
+      "cat": "AI工具",
+      "dprobe": "xunjieaiwrite",
+      "paths": [
+        "C:\\Users\\Administrator\\AppData\\Roaming\\xunjieaiwrite\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\xunjieaiwrite\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\Code Cache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\xunjieaiwrite\\GPUCache",
+        "C:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\GPUCache",
+        "D:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\GPUCache",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\xunjieaiwrite\\blob_storage",
+        "C:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\blob_storage",
+        "D:\\Users\\*\\AppData\\Roaming\\xunjieaiwrite\\blob_storage"
+      ],
+      "note": "来源：2026-12-12 本机实测（AI写作全能王 5.3.0.211，上海互盾科技有限公司，安装于 C:\\ProgramData\\xunjieaiwrite 共 111 文件 264.63MB，Electron 客户端，配置目录 %APPDATA%\\xunjieaiwrite 共 221 文件 14.32MB）。可清：Cache 13.15MB/163 文件、Code Cache 0.10MB、GPUCache 0.53MB、blob_storage。明确排除：Local Storage、IndexedDB、Session Storage、Network、Preferences、Local State、Dictionaries。"
+    },
+    {
+      "name": "卸载残留-千问办公",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理千问办公卸载后残留的配置目录、更新包目录与注册表项",
+      "procs": [
+        "QwenWorkCN",
+        "千问办公"
+      ],
+      "dirs": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\QwenWorkCN",
+        "C:\\Users\\*\\AppData\\Local\\Programs\\QwenWorkCN",
+        "D:\\Users\\*\\AppData\\Local\\Programs\\QwenWorkCN",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN",
+        "C:\\Users\\Administrator\\AppData\\Local\\qwen-work-cn-updater",
+        "C:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater",
+        "D:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater"
+      ],
+      "force_dirs": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\QwenWorkCN",
+        "C:\\Users\\*\\AppData\\Local\\Programs\\QwenWorkCN",
+        "D:\\Users\\*\\AppData\\Local\\Programs\\QwenWorkCN",
+        "C:\\Users\\Administrator\\AppData\\Roaming\\QwenWorkCN",
+        "C:\\Users\\*\\AppData\\Roaming\\QwenWorkCN",
+        "D:\\Users\\*\\AppData\\Roaming\\QwenWorkCN",
+        "C:\\Users\\Administrator\\AppData\\Local\\qwen-work-cn-updater",
+        "C:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater",
+        "D:\\Users\\*\\AppData\\Local\\qwen-work-cn-updater"
+      ],
+      "regs": [
+        "HKCU:\\SOFTWARE\\QwenWorkCN"
+      ],
+      "note": "来源：2026-12-12 本机实测（千问办公 2.1.0-26111315 卸载后复扫）。卸载器 Uninstall QwenWorkCN.exe 只清掉了安装目录与桌面快捷方式、卸载登记项，未清：%APPDATA%\\QwenWorkCN 136 文件 11.17MB、%LOCALAPPDATA%\\qwen-work-cn-updater\\installer.exe 401.96MB、HKCU\\SOFTWARE\\QwenWorkCN；另在 HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run 留下 com.qwen.work.cn 启动项（值项，引擎不删值，需在启动管理页处理）。未纳入：HKCU\\SOFTWARE\\DingTalk（钉钉系软件共用键，删错会影响其他钉钉产品）。"
     }
   ],
-  "updated": "2026-12-09 19:55",
+  "updated": "2026-12-12 16:36",
   "groups": [
     {
       "name": "输入法",
@@ -2928,7 +3052,10 @@
         "文小言缓存",
         "千问缓存",
         "千问更新包缓存",
-        "LobsterAI网易龙虾缓存"
+        "LobsterAI网易龙虾缓存",
+        "千问办公缓存",
+        "千问办公更新包缓存",
+        "AI写作全能王缓存"
       ]
     },
     {
