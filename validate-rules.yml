@@ -1,0 +1,123 @@
+name: 校验规则文件
+
+# 仓库里 rules.json / favorites.json / version.json 有变动时自动严格校验。
+# 校验不通过时本任务标红（仓库 Actions 页可见，GitHub 会发邮件通知）。
+# 口径与工具箱一致：严格 JSON 解析（note 里的原始换行、尾逗号都算错），不接受宽松写法。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rules.json"
+      - "favorites.json"
+      - "version.json"
+      - ".github/workflows/validate-rules.yml"
+  pull_request:
+    paths:
+      - "rules.json"
+      - "favorites.json"
+      - "version.json"
+      - ".github/workflows/validate-rules.yml"
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 严格校验 rules.json / favorites.json / version.json
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, sys
+
+          errors = []
+
+          def load_strict(path):
+              raw = open(path, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  errors.append(f"{path}: 文件开头有 BOM，去掉后再传")
+                  raw = raw[3:]
+              try:
+                  return json.loads(raw.decode("utf-8"))
+              except json.JSONDecodeError as e:
+                  errors.append(f"{path}: JSON 格式错误（第 {e.lineno} 行第 {e.colno} 列）：{e.msg}")
+              except UnicodeDecodeError as e:
+                  errors.append(f"{path}: 不是 UTF-8 编码：{e}")
+              return None
+
+          def nonempty_str(v):
+              return isinstance(v, str) and v.strip() != ""
+
+          # rules.json：顶层对象，items 非空，每条必须有非空 name，version 非空
+          rules = load_strict("rules.json")
+          if rules is not None:
+              if not isinstance(rules, dict):
+                  errors.append("rules.json: 顶层必须是对象")
+              else:
+                  if not nonempty_str(rules.get("version")):
+                      errors.append("rules.json: version 必须是非空字符串")
+                  items = rules.get("items")
+                  if not isinstance(items, list) or not items:
+                      errors.append("rules.json: items 必须是非空列表")
+                  else:
+                      names = {}
+                      for i, it in enumerate(items, 1):
+                          if not isinstance(it, dict) or not nonempty_str(it.get("name")):
+                              errors.append(f"rules.json: 第 {i} 条缺少非空 name")
+                              continue
+                          names.setdefault(it["name"], []).append(i)
+                      for n, idx in names.items():
+                          if len(idx) > 1:
+                              errors.append(f"rules.json: 名称重复「{n}」，出现在第 {idx} 条")
+                      print(f"rules.json: {len(items)} 条规则")
+
+          # favorites.json：顶层对象，groups 非空，每组 items 非空，每条 name/url 非空
+          favs = load_strict("favorites.json")
+          if favs is not None:
+              if not isinstance(favs, dict):
+                  errors.append("favorites.json: 顶层必须是对象")
+              else:
+                  groups = favs.get("groups")
+                  if not isinstance(groups, list) or not groups:
+                      errors.append("favorites.json: groups 必须是非空列表")
+                  else:
+                      total = 0
+                      for gi, g in enumerate(groups, 1):
+                          if not isinstance(g, dict) or not nonempty_str(g.get("name")):
+                              errors.append(f"favorites.json: 第 {gi} 组缺少非空 name")
+                              continue
+                          gitems = g.get("items")
+                          if not isinstance(gitems, list) or not gitems:
+                              errors.append(f"favorites.json: 第 {gi} 组「{g['name']}」items 为空")
+                              continue
+                          for ii, it in enumerate(gitems, 1):
+                              total += 1
+                              if not isinstance(it, dict) or not nonempty_str(it.get("name")) or not nonempty_str(it.get("url")):
+                                  errors.append(f"favorites.json: 第 {gi} 组「{g['name']}」第 {ii} 条缺少 name 或 url")
+                      print(f"favorites.json: {len(groups)} 组，{total} 条网址")
+
+          # version.json：version/file/sha256 非空字符串，size 为正整数
+          ver = load_strict("version.json")
+          if ver is not None:
+              if not isinstance(ver, dict):
+                  errors.append("version.json: 顶层必须是对象")
+              else:
+                  for k in ("version", "file", "sha256"):
+                      if not nonempty_str(ver.get(k)):
+                          errors.append(f"version.json: {k} 必须是非空字符串")
+                  if not isinstance(ver.get("size"), int) or isinstance(ver.get("size"), bool) or ver.get("size", 0) <= 0:
+                      errors.append("version.json: size 必须是正整数")
+
+          if errors:
+              print("\n".join("✗ " + e for e in errors), file=sys.stderr)
+              sys.exit(1)
+          print("✓ 三个文件全部通过严格校验")
+          PY
