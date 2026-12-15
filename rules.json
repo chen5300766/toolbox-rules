@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-15-第三十二批-淘宝桌面版与稿定设计",
-  "note": "2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。",
+  "version": "2026-12-15-第三十二批-淘宝桌面版与稿定设计（修订）",
+  "note": "2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -2934,13 +2934,10 @@
         "C:\\Program Files (x86)\\AlibabaProtect",
         "C:\\ProgramData\\Alibaba"
       ],
-      "services": [
-        "AlibabaProtect"
-      ],
       "regs": [
         "HKLM:\\SOFTWARE\\WOW6432Node\\AlibabaProtect"
       ],
-      "note": "来源：2026-12-15 本机卸载实测（淘宝桌面版 3.0.1，卸载登记键 Uninstall\\84be7e17-1f76-553c-b4af-0cf676190431，卸载器 Uninstall 淘宝桌面版.exe）。官方卸载器已清主程序文件、卸载登记、桌面与开始菜单快捷方式、AlibabaProtect 服务注册；卸载后残留：%APPDATA%\\taobao 360 文件 34.3MB、%LOCALAPPDATA%\\taobao-updater 207.1MB、C:\\Program Files (x86)\\AlibabaProtect\\1.0.70.2607 159 文件 106.6MB（服务已注销但文件未删，需管理员）、空壳 D:\\Users\\Administrator\\AppData\\Local\\Programs\\taobao 与 C:\\ProgramData\\Alibaba、HKLM\\SOFTWARE\\WOW6432Node\\AlibabaProtect 注册表键。另在 HKCU Run 留下「淘宝桌面版」启动项（值项，引擎不删值，需在启动管理页处理）。卸载判据成立（卸载登记/安装目录/进程均不在）后执行；多账户镜像按 C:\\Users\\*、D:\\Users\\* 展开。"
+      "note": "来源：2026-12-15 本机卸载实测（淘宝桌面版 3.0.1，卸载登记键 Uninstall\\84be7e17-1f76-553c-b4af-0cf676190431，卸载器 Uninstall 淘宝桌面版.exe）。官方卸载器已清主程序文件、卸载登记、桌面与开始菜单快捷方式、AlibabaProtect 服务注册；卸载后残留：%APPDATA%\\taobao 360 文件 34.3MB、%LOCALAPPDATA%\\taobao-updater 207.1MB、C:\\Program Files (x86)\\AlibabaProtect\\1.0.70.2607 159 文件 106.6MB（服务已注销但文件未删，需管理员）、空壳 D:\\Users\\Administrator\\AppData\\Local\\Programs\\taobao 与 C:\\ProgramData\\Alibaba、HKLM\\SOFTWARE\\WOW6432Node\\AlibabaProtect 注册表键。另在 HKCU Run 留下「淘宝桌面版」启动项（值项，引擎不删值，需在启动管理页处理）。卸载判据成立（卸载登记/安装目录/进程均不在）后执行；多账户镜像按 C:\\Users\\*、D:\\Users\\* 展开。 2026-12-15 修订：移除 services 字段（AlibabaProtect 服务名不在客户端白名单，声明后整条被丢弃）；该服务由官方卸载器自行注销，无需本规则处理。"
     },
     {
       "name": "稿定设计更新包缓存",
@@ -2999,7 +2996,7 @@
       "note": "来源：2026-12-15 本机卸载实测（稿定设计 2.0.7，卸载登记键 Uninstall\\460e433d-086f-5e44-84af-635a2b4a3826，卸载器 Uninstall 稿定设计.exe /allusers）。官方卸载器已清主程序文件、卸载登记、桌面与开始菜单快捷方式、%APPDATA%\\gaoding 用户数据、HKCU 协议键；卸载后残留：%LOCALAPPDATA%\\gaoding-updater 95.9MB、空壳 D:\\Program Files\\gaoding 与 %LOCALAPPDATA%\\gaoding-ext、%APPDATA%\\GaodingFontAgent\\agent.log、HKLM\\SOFTWARE\\Classes\\gaodingclient 协议键（需管理员）。无开机启动项、无计划任务、无服务。卸载判据成立（卸载登记/安装目录/进程均不在）后执行；多账户镜像按 C:\\Users\\*、D:\\Users\\* 展开。"
     }
   ],
-  "updated": "2026-12-15 11:57",
+  "updated": "2026-12-15 15:55",
   "groups": [
     {
       "name": "输入法",
