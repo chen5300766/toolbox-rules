@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-17-第三十三批-光影看图卸载残留",
-  "note": "2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
+  "version": "2026-12-17-第三十三批-光影看图卸载残留（补充关联键）",
+  "note": "2026-12-17 第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3000,7 +3000,7 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理光影看图（NeoViewer）卸载后残留的用户配置目录与右键菜单组件；程序仍在安装或运行时自动跳过",
+      "desc": "清理光影看图（NeoViewer）卸载后残留的用户配置目录、右键菜单组件与失效图片关联注册表键；程序仍在安装或运行时自动跳过",
       "procs": [
         "NeoViewer"
       ],
@@ -3013,10 +3013,25 @@
         "C:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer",
         "D:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer"
       ],
-      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 相关五个 ProgID 与两个 CLSID；仅残留 %APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录），DLL 卸载时可能被资源管理器占用，重启后可再清。父目录 %APPDATA%\\Xunlei 以及迅雷主程序的 Thunder Network 目录、BHO/Record 键和 ProgramData 共享组件不属本条，不碰。"
+      "regs": [
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.cr3",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.default",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.heic",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.heif",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.jbg",
+        "HKLM:\\SOFTWARE\\Classes\\NeoViewer.webp",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.cr3\\UserChoice",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.default\\UserChoice",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.heic\\UserChoice",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.heif\\UserChoice",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.jbg\\UserChoice",
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.webp\\UserChoice"
+      ],
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并两轮复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 右键菜单五个 ProgID 与两个 CLSID；残留：①%APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录，DLL 可能被资源管理器占用，重启后可再清）；②HKLM\\SOFTWARE\\Classes 下 NeoViewer 与 NeoViewer.cr3/.default/.heic/.heif/.jbg/.webp 共 7 个图片关联 ProgID 键（需管理员）；③HKCU FileExts 下 .cr3/.default/.heic/.heif/.jbg/.webp 的 UserChoice 失效默认关联（ProgID 与②对应，删键后 Windows 回退系统默认）。各扩展名根值 NeoViewer.bak 是卸载器备份的原关联（MTKK/WPS.PIC/AppX），位于含 OpenWithProgids 的共享扩展名键内，属单个注册表值；当前引擎只支持整键删除、不支持删值，故不写入，避免误删同键其他关联。UserChoiceLatest 为 Windows 自管回退键且指回原程序，OpenWithProgids 为 WPS，均不碰。无独立缓存目录、无跳转列表/MuiCache/AppCompat/Prefetch 痕迹，config.json 仅为设置不含最近文件列表。父目录 %APPDATA%\\Xunlei、迅雷主程序 Thunder Network 目录、BHO/Record 键与 ProgramData 共享组件不属本条。"
     }
   ],
-  "updated": "2026-12-17 10:40",
+  "updated": "2026-12-17 11:00",
   "groups": [
     {
       "name": "输入法",
