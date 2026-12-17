@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-17-第三十三批-光影看图卸载残留（补充关联键）",
-  "note": "2026-12-17 第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
+  "version": "2026-12-17-第三十四批-旧软件残留与光影运行复核",
+  "note": "2026-12-17 第三十四批：新增旧软件卸载残留 5 条——虎牙直播伴侣/客户端（HuyaPcPresenter、huyapcupdate、presenter_live_life、HuyaPlayerExSDK、hycache/hydevice/hyudb、ProgramData 下 huya-hook 与 HuyaSvc，及 HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM HuyaClient 键，本机实测用户态约1.26GB已删，两个 ProgramData 目录受 ACL/占用需提权）、QQ频道2022独立版旧安装包（qq_guild-updater 99MB）、Apowersoft、浩辰CAD（Gstarsoft）、八爪鱼采集器（Octopus8/OctopusSoftV8）。明确不纳入：F:\\YunGameDownload\\leidian 为仍完整存在的雷电模拟器本体（dnplayer.exe 约1.7GB）；%APPDATA%\\qq_guild 约470MB 为当前 QQNT/QQEX 在用频道数据；美图 depends64 运行库与 Sucai 素材沿用既有美图缓存条目排除口径。光影看图补充重装运行态关联复核结论（见该条 note），未卸载复扫前不把运行态 UserChoice 整批写入。第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3028,10 +3028,138 @@
         "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.jbg\\UserChoice",
         "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.webp\\UserChoice"
       ],
-      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并两轮复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 右键菜单五个 ProgID 与两个 CLSID；残留：①%APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录，DLL 可能被资源管理器占用，重启后可再清）；②HKLM\\SOFTWARE\\Classes 下 NeoViewer 与 NeoViewer.cr3/.default/.heic/.heif/.jbg/.webp 共 7 个图片关联 ProgID 键（需管理员）；③HKCU FileExts 下 .cr3/.default/.heic/.heif/.jbg/.webp 的 UserChoice 失效默认关联（ProgID 与②对应，删键后 Windows 回退系统默认）。各扩展名根值 NeoViewer.bak 是卸载器备份的原关联（MTKK/WPS.PIC/AppX），位于含 OpenWithProgids 的共享扩展名键内，属单个注册表值；当前引擎只支持整键删除、不支持删值，故不写入，避免误删同键其他关联。UserChoiceLatest 为 Windows 自管回退键且指回原程序，OpenWithProgids 为 WPS，均不碰。无独立缓存目录、无跳转列表/MuiCache/AppCompat/Prefetch 痕迹，config.json 仅为设置不含最近文件列表。父目录 %APPDATA%\\Xunlei、迅雷主程序 Thunder Network 目录、BHO/Record 键与 ProgramData 共享组件不属本条。"
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并两轮复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 右键菜单五个 ProgID 与两个 CLSID；残留：①%APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录，DLL 可能被资源管理器占用，重启后可再清）；②HKLM\\SOFTWARE\\Classes 下 NeoViewer 与 NeoViewer.cr3/.default/.heic/.heif/.jbg/.webp 共 7 个图片关联 ProgID 键（需管理员）；③HKCU FileExts 下 .cr3/.default/.heic/.heif/.jbg/.webp 的 UserChoice 失效默认关联（ProgID 与②对应，删键后 Windows 回退系统默认）。各扩展名根值 NeoViewer.bak 是卸载器备份的原关联（MTKK/WPS.PIC/AppX），位于含 OpenWithProgids 的共享扩展名键内，属单个注册表值；当前引擎只支持整键删除、不支持删值，故不写入，避免误删同键其他关联。UserChoiceLatest 为 Windows 自管回退键且指回原程序，OpenWithProgids 为 WPS，均不碰。无独立缓存目录、无跳转列表/MuiCache/AppCompat/Prefetch 痕迹，config.json 仅为设置不含最近文件列表。父目录 %APPDATA%\\Xunlei、迅雷主程序 Thunder Network 目录、BHO/Record 键与 ProgramData 共享组件不属本条。2026-12-17 11:07 重装并启动运行后复核：仍无独立缓存/日志/最近文件 MRU，config.json 仅窗口设置与支持扩展名清单；首次运行后文件关联扩大为 HKLM 约 95 个 NeoViewer.<格式> ProgID（另有 4 个 Shell 扩展键）与 HKCU 96 个 UserChoice，.jpg 另在 OpenWithList/OpenWithProgids 留下 NeoViewer 单值（共享键内单值，当前引擎不支持删值）；系统 Recent 仅两张壁纸 jpg 快捷方式，属全局最近文件而非光影私有痕迹，不写共享跳转列表。上述运行态关联待官方卸载器再次卸载后复扫，只把实际残留键补入 regs，避免提前删除卸载器已还原给 WPS/系统默认的关联。"
+    },
+    {
+      "name": "卸载残留-虎牙直播伴侣与客户端",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理虎牙直播伴侣/客户端卸载后遗留的缓存、更新程序、钩子组件、服务日志与厂商注册表键；不含直播录像，程序仍在安装或运行时自动跳过",
+      "procs": [
+        "HuyaClient",
+        "HuyaPcPresenter",
+        "HuyaPresenter",
+        "HuyaUpdate",
+        "HuyaSvc"
+      ],
+      "exes": [
+        "D:\\Program Files*\\HuyaClient\\HuyaClient\\*.exe",
+        "C:\\Program Files*\\HuyaClient\\HuyaClient\\*.exe"
+      ],
+      "dirs": [
+        "$env:APPDATA\\HuyaPcPresenter",
+        "C:\\Users\\*\\AppData\\Roaming\\HuyaPcPresenter",
+        "D:\\Users\\*\\AppData\\Roaming\\HuyaPcPresenter",
+        "$env:APPDATA\\huyapcupdate",
+        "C:\\Users\\*\\AppData\\Roaming\\huyapcupdate",
+        "D:\\Users\\*\\AppData\\Roaming\\huyapcupdate",
+        "$env:APPDATA\\presenter_live_life",
+        "C:\\Users\\*\\AppData\\Roaming\\presenter_live_life",
+        "D:\\Users\\*\\AppData\\Roaming\\presenter_live_life",
+        "$env:APPDATA\\HuyaPlayerExSDK",
+        "C:\\Users\\*\\AppData\\Roaming\\HuyaPlayerExSDK",
+        "D:\\Users\\*\\AppData\\Roaming\\HuyaPlayerExSDK",
+        "$env:APPDATA\\hycache",
+        "C:\\Users\\*\\AppData\\Roaming\\hycache",
+        "D:\\Users\\*\\AppData\\Roaming\\hycache",
+        "$env:APPDATA\\hydevice",
+        "C:\\Users\\*\\AppData\\Roaming\\hydevice",
+        "D:\\Users\\*\\AppData\\Roaming\\hydevice",
+        "$env:APPDATA\\hyudb",
+        "C:\\Users\\*\\AppData\\Roaming\\hyudb",
+        "D:\\Users\\*\\AppData\\Roaming\\hyudb",
+        "C:\\ProgramData\\huya-hook",
+        "C:\\ProgramData\\HuyaSvc"
+      ],
+      "regs": [
+        "HKCU:\\SOFTWARE\\Huya",
+        "HKCU:\\SOFTWARE\\HuyaPc",
+        "HKCU:\\SOFTWARE\\HuyaPcPresenter",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\HuyaClient"
+      ],
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）畅哥确认虎牙已卸载后实测。无卸载登记、无服务/计划任务/快捷方式、无程序目录与 App Paths；HKLM\\SOFTWARE\\WOW6432Node\\HuyaClient 仅残留 installPath=d:\\Program Files (x86)\\HuyaClient\\HuyaClient（本体已不存在）。用户态目录已删：HuyaPcPresenter 1174.8MB/5519 文件（asr 模型、dll 与缓存，未发现常见录像视频文件）、huyapcupdate 2MB、presenter_live_life 2MB、HuyaPlayerExSDK/hycache/hydevice/hyudb 近 0MB。C:\\ProgramData\\huya-hook（graphics-hook32/64.dll）与 C:\\ProgramData\\HuyaSvc\\logs 因目录 ACL/文件占用普通权限删除被拒，需管理员或重启后由工具箱提权清理，故仍列入 dirs。注册表四个厂商键：HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM WOW6432Node HuyaClient。hy 系列为虎牙 SDK 数据，主程序确认卸载后纳入；若日后其他直播类软件复用同名 SDK 会自动重建。"
+    },
+    {
+      "name": "卸载残留-QQ频道旧版安装包",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理2022年独立版QQ频道遗留在更新目录里的旧安装包；当前QQ本体与频道聊天数据不在清理范围，QQ运行时自动跳过",
+      "procs": [
+        "QQ",
+        "QQEX"
+      ],
+      "dirs": [
+        "$env:LOCALAPPDATA\\qq_guild-updater",
+        "C:\\Users\\*\\AppData\\Local\\qq_guild-updater",
+        "D:\\Users\\*\\AppData\\Local\\qq_guild-updater"
+      ],
+      "note": "来源：2026-12-17 本机实测。%LOCALAPPDATA%\\qq_guild-updater 仅 1 个 installer.exe（99.1MB，2022-09-23），为 QQ 频道独立版更新器下载的安装包；独立版已整合进 QQNT。明确排除 %APPDATA%\\qq_guild（约470MB/1963文件，最新写入2026-11-30），扫描时 C:\\Program Files\\Tencent\\QQNT\\QQ.exe 与 QQEX.exe 多进程在运行，属当前 QQ 频道在用数据而非残留。本条只删旧更新安装包目录。"
+    },
+    {
+      "name": "卸载残留-Apowersoft傲软",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理傲软（Apowersoft）系列软件卸载后遗留的配置与日志目录；若仍在使用傲软录屏/投屏等产品请勿清理",
+      "procs": [
+        "Apowersoft"
+      ],
+      "dirs": [
+        "$env:APPDATA\\Apowersoft",
+        "C:\\Users\\*\\AppData\\Roaming\\Apowersoft",
+        "D:\\Users\\*\\AppData\\Roaming\\Apowersoft",
+        "$env:LOCALAPPDATA\\apowersoft",
+        "C:\\Users\\*\\AppData\\Local\\apowersoft",
+        "D:\\Users\\*\\AppData\\Local\\apowersoft"
+      ],
+      "note": "来源：2026-12-17 本机实测。Roaming\\Apowersoft 13 文件、Local\\apowersoft 1 文件，最新写入 2023-09-06，近 0MB；无卸载登记、进程、服务、计划任务、快捷方式、程序目录与 App Paths。未取得具体产品 exe 判据，procs 仅作运行保护；若仍安装任一傲软产品，清理前请在工具箱取消勾选。"
+    },
+    {
+      "name": "卸载残留-浩辰CAD",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "谨慎",
+      "desc": "清理浩辰CAD（Gstarsoft）卸载后遗留的界面与许可配置；含个人设置/激活信息，清理后需重新配置与激活，图纸文件不在这些目录",
+      "procs": [
+        "gcad",
+        "GstarCAD"
+      ],
+      "dirs": [
+        "$env:APPDATA\\Gstarsoft",
+        "C:\\Users\\*\\AppData\\Roaming\\Gstarsoft",
+        "D:\\Users\\*\\AppData\\Roaming\\Gstarsoft",
+        "$env:LOCALAPPDATA\\Gstarsoft",
+        "C:\\Users\\*\\AppData\\Local\\Gstarsoft",
+        "D:\\Users\\*\\AppData\\Local\\Gstarsoft"
+      ],
+      "regs": [
+        "HKCU:\\SOFTWARE\\Gstarsoft"
+      ],
+      "note": "来源：2026-12-17 本机实测。Roaming\\Gstarsoft 约0.5MB/19文件（最新2024-09-10）、Local\\Gstarsoft 约0.2MB/4文件（2023-12-08），HKCU\\SOFTWARE\\Gstarsoft 厂商配置键仍在；无程序目录、卸载登记、进程、服务、快捷方式与 App Paths。safe=谨慎：可能含许可与界面配置，若日后重装浩辰需重新激活；图纸与工程文件位于用户文档/自定义盘，不在本条。"
+    },
+    {
+      "name": "卸载残留-八爪鱼采集器",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "谨慎",
+      "desc": "清理八爪鱼采集器（Octopus）卸载后遗留的本地配置与缓存；可能含采集任务与登录信息，需保留请先备份，程序仍在时自动跳过",
+      "procs": [
+        "Octopus"
+      ],
+      "dirs": [
+        "$env:APPDATA\\Octopus8",
+        "C:\\Users\\*\\AppData\\Roaming\\Octopus8",
+        "D:\\Users\\*\\AppData\\Roaming\\Octopus8",
+        "$env:LOCALAPPDATA\\OctopusSoftV8",
+        "C:\\Users\\*\\AppData\\Local\\OctopusSoftV8",
+        "D:\\Users\\*\\AppData\\Local\\OctopusSoftV8"
+      ],
+      "note": "来源：2026-12-17 本机实测。Roaming\\Octopus8 约7.8MB/63文件、Local\\OctopusSoftV8 2文件，均停留在 2024-03-25；无程序目录、卸载登记、进程、服务、快捷方式与 App Paths。safe=谨慎：可能含本地采集任务配置/登录态，重要任务请先在软件内导出备份；未发现独立任务数据目录，若自定义过数据保存路径需另行确认。"
     }
   ],
-  "updated": "2026-12-17 11:00",
+  "updated": "2026-12-17 11:40",
   "groups": [
     {
       "name": "输入法",
