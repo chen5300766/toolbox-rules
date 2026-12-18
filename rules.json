@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-17-第三十九批-迅雷影音显示名修正",
+  "version": "2026-12-19-第四十批-赖子山庄卸载残留",
   "note": "2026-12-17 第三十八批：新增「迅雷看看缓存」（即迅雷影音 Xmp 7.1.36，%APPDATA%\\xmpclient 下 Cache/Code Cache/GPUCache/DawnCache，不碰 Local Storage/Network/Preferences）与「迅雷下载缓存」（迅雷25 %APPDATA%\\thunder 同类 Electron 缓存，不碰登录态、下载数据库与 E 盘下载目录），分别挂既有视频类、网盘与下载分组，与卸载后整目录残留条目分工；修订「卸载残留-迅雷影音」补新版独立安装位 D:\\Program Files\\Xmp。两软件卸载后复扫：影音仅余 xmpclient 数据、WOW32 Xmp 键与 HKLM Classes\\xmp.dsf 失效关联（.dsf 共享扩展名键归 QQ音乐，不删）；迅雷残留为 BHO DLL、pub_store.dat、111MB 游戏推广安装器与若干死键，既有条目已覆盖，另补 LocalLow 空壳目录与 64 位 thunder_is1 卸载键兜底。Recent 与跳转列表无迅雷/影音命中，不凑痕迹条目。第三十七批：新增「卸载残留-迅雷下载」（thunder_is1 失效卸载项、开始菜单两个失效快捷方式、C盘零 exe 旧副本约95.5MB、Common Files 下 XLServicePlatform 服务组件约16MB、ProgramData/Roaming/Local/VirtualStore 数据，及 BHO/OEM/协议/COM 共19个注册表键）；XLServicePlatform 需先 stop/delete，按第三十五批教训不写 services 字段；E盘迅雷下载等下载目录与用户文件不收录，Xmp（迅雷影音）、XunleiBrowser（迅雷浏览器）、Xunlei\\NeoViewer（光影看图）分属各自条目不混删，不删 Thunder Network 父键；本机文件与服务待畅哥明确授权后再删。第三十六批：新增「卸载残留-雷电模拟器」（实测 F:\\YunGameDownload\\leidian 程序树与 vms 镜像、ldrecord 录屏，及 %APPDATA%\\leidian、changzhi2 配置；卸载器已清注册表/卸载项/快捷方式）。该条 safe=谨慎，vms 内为安卓应用与存档、ldrecord 为录屏，不可恢复，他机清理前需自行备份；不删父目录 YunGameDownload（含非雷电 APK）。本机经畅哥确认全删，释放约 1.7GB。第三十五批：①新增「卸载残留-美图秀秀」（Roaming/Local 配置与网页缓存、MTXXAgent 更新代理、Documents 空壳、ProgramData\\Meitu 运行依赖；Sucai 素材库、拼图成品、创作记录与用户图片沿用既有口径不删）；②按淘宝修订版同口径移除「卸载残留-爱思助手」「卸载残留-斗鱼直播伴侣」的 services 字段（i4ToolsService、dyupdate/dyupdatem），避免服务名不在客户端白名单时整条 residue 被校验丢弃，停服顺序与服务名仍保留在各条 note。雷电模拟器 F:\\YunGameDownload\\leidian 仍含完整程序文件与约785MB vms 镜像及 ldrecord 录屏，是否连同模拟器数据删除待畅哥确认，本批不写删除规则。第三十四批：新增旧软件卸载残留 5 条——虎牙直播伴侣/客户端（HuyaPcPresenter、huyapcupdate、presenter_live_life、HuyaPlayerExSDK、hycache/hydevice/hyudb、ProgramData 下 huya-hook 与 HuyaSvc，及 HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM HuyaClient 键，本机实测用户态约1.26GB已删，两个 ProgramData 目录受 ACL/占用需提权）、QQ频道2022独立版旧安装包（qq_guild-updater 99MB）、Apowersoft、浩辰CAD（Gstarsoft）、八爪鱼采集器（Octopus8/OctopusSoftV8）。明确不纳入：F:\\YunGameDownload\\leidian 为仍完整存在的雷电模拟器本体（dnplayer.exe 约1.7GB）；%APPDATA%\\qq_guild 约470MB 为当前 QQNT/QQEX 在用频道数据；美图 depends64 运行库与 Sucai 素材沿用既有美图缓存条目排除口径。光影看图补充重装运行态关联复核结论（见该条 note），未卸载复扫前不把运行态 UserChoice 整批写入。第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
   "items": [
     {
@@ -3344,9 +3344,48 @@
         "D:\\Users\\*\\AppData\\Roaming\\thunder\\DawnCache"
       ],
       "note": "来源：2026-12-17 本机实测（迅雷 25.1.13.1637，thunder.exe/xllite.exe/DownloadSDKServer.exe，装 D:\\Program Files\\Thunder Network\\Thunder）。%APPDATA%\\thunder 为 Electron 数据目录，可清 Cache 10.58MB/18 文件、Code Cache、GPUCache 0.53MB、DawnCache 0.53MB；Local Storage、Network、Session Storage、Storage、Dictionaries 为登录态/Cookie/下载数据库与设置，不碰；E:\\迅雷下载 等下载目录及已下载文件不收录。卸载后整目录、ProgramData、Common Files 服务组件与注册表归第三十七批「卸载残留-迅雷下载」；运行中占用文件由客户端跳过。"
+    },
+    {
+      "name": "卸载残留-赖子山庄",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理赖子游戏中心（赖子山庄／拇指通科技）卸载后残留的程序目录、InstallShield 卸载信息、注册表厂商键与开始菜单快捷方式组；软件在用时自动跳过",
+      "exes": [
+        "C:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
+        "D:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
+        "E:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
+        "F:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
+        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi.exe",
+        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\赖子山庄.exe"
+      ],
+      "procs": [
+        "laizi",
+        "lzjjc",
+        "赖子山庄"
+      ],
+      "dirs": [
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\赖子山庄"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\拇指通科技\\赖子山庄",
+        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄",
+        "D:\\Program Files\\拇指通科技\\赖子山庄",
+        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄",
+        "E:\\Program Files\\拇指通科技\\赖子山庄",
+        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄",
+        "F:\\Program Files\\拇指通科技\\赖子山庄",
+        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄",
+        "C:\\Program Files (x86)\\InstallShield Installation Information\\{DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}"
+      ],
+      "regs": [
+        "HKLM:\\SOFTWARE\\WOW6432Node\\拇指通科技",
+        "HKLM:\\SOFTWARE\\拇指通科技"
+      ],
+      "note": "2026-12-19实测：「奈子游戏中心」即赖子山庄/赖子游戏中心（武汉拇指通laizi.exe，D盘拇指通目录）。无自启/服务/驱动/任务；初装未玩，data/games/sound为自带资源非缓存，不设cache。官方卸载半卸载（卸载键先删、目录与厂商键残留），本机已清尽复扫0；失效lnk由内置快捷方式扫描兜底。MuiCache路径型值过不了值名白名单、整键删会误伤，不写；E盘36MB安装包与拇指通父目录不删。"
     }
   ],
-  "updated": "2026-12-17 19:47",
+  "updated": "2026-12-19 07:52",
   "groups": [
     {
       "name": "输入法",
