@@ -2681,7 +2681,7 @@
       "name": "豆包更新包缓存",
       "group": "cache",
       "kind": "dir",
-      "safe": "谨慎",
+      "safe": "安全",
       "desc": "清理豆包桌面端更新器下载后残留的完整更新包（User Data\\update\\update_download 内的安装包，装完即无用，可释放约 0.8GB）；不涉及主程序、账号、会话与设置。豆包正在下载或安装更新时请勿清理，被占用的文件会自动跳过。",
       "cat": "AI工具",
       "dprobe": "Doubao",
@@ -2690,7 +2690,7 @@
         "C:\\Users\\*\\AppData\\Local\\Doubao\\User Data\\update\\update_download",
         "D:\\Users\\*\\AppData\\Local\\Doubao\\User Data\\update\\update_download"
       ],
-      "note": "来源：2026-12-20 本机实测（豆包内核 147.0.7727.149，本体装 D:\\Program Files (x86)\\Doubao，应用市场版本 2.40.20）。更新包 7df2785028329e6f8d4b53cc5becaddb-1909ac1f8af0a03423ba43ad4f378df2-1th-package 共 819.7MB（859,518,768 字节，mtime 2026-12-16 11:03），当晚 20:09 已完成安装（User Data\\Last Version=147.0.7727.149，与 D 盘当前版本一致），属安装后未清理的下载残留。删除前独占打开测试未锁定，豆包运行中（18 个进程）移入回收站成功、主程序进程正常。仅清 update\\update_download 下载暂存目录；同级 update_data 日志、Installer、sandbox_runtime 运行时镜像、Default 用户数据与登录态均不纳入。设为谨慎档默认不勾：该目录在下载/更新进行中也会存放临时包，避免中断更新导致整包重下。"
+      "note": "来源：2026-12-20 本机实测（豆包内核 147.0.7727.149，本体装 D:\\Program Files (x86)\\Doubao，应用市场版本 2.40.20）。更新包 7df2785028329e6f8d4b53cc5becaddb-1909ac1f8af0a03423ba43ad4f378df2-1th-package 共 819.7MB（859,518,768 字节，mtime 2026-12-16 11:03），当晚 20:09 已完成安装（User Data\\Last Version=147.0.7727.149，与 D 盘当前版本一致），属安装后未清理的下载残留。删除前独占打开测试未锁定，豆包运行中（18 个进程）移入回收站成功、主程序进程正常。仅清 update\\update_download 下载暂存目录；同级 update_data 日志、Installer、sandbox_runtime 运行时镜像、Default 用户数据与登录态均不纳入。经畅哥确认按安全档默认勾选（与千问办公、DeepSeek、Kimi 更新包缓存同口径）；更新或下载进行中被占用的文件由引擎自动跳过，desc 已提示进行中勿清，最坏情况仅需重新下载更新包。"
     },
     {
       "name": "AI写作全能王缓存",
