@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026-12-19-第四十一批-赖子山庄补空父目录安全清理与卸载键",
+  "version": "2026-12-20-第四十二批-QQ浏览器卸载残留补Classes通配注册表与Appx外壳备注",
   "note": "2026-12-17 第三十八批：新增「迅雷看看缓存」（即迅雷影音 Xmp 7.1.36，%APPDATA%\\xmpclient 下 Cache/Code Cache/GPUCache/DawnCache，不碰 Local Storage/Network/Preferences）与「迅雷下载缓存」（迅雷25 %APPDATA%\\thunder 同类 Electron 缓存，不碰登录态、下载数据库与 E 盘下载目录），分别挂既有视频类、网盘与下载分组，与卸载后整目录残留条目分工；修订「卸载残留-迅雷影音」补新版独立安装位 D:\\Program Files\\Xmp。两软件卸载后复扫：影音仅余 xmpclient 数据、WOW32 Xmp 键与 HKLM Classes\\xmp.dsf 失效关联（.dsf 共享扩展名键归 QQ音乐，不删）；迅雷残留为 BHO DLL、pub_store.dat、111MB 游戏推广安装器与若干死键，既有条目已覆盖，另补 LocalLow 空壳目录与 64 位 thunder_is1 卸载键兜底。Recent 与跳转列表无迅雷/影音命中，不凑痕迹条目。第三十七批：新增「卸载残留-迅雷下载」（thunder_is1 失效卸载项、开始菜单两个失效快捷方式、C盘零 exe 旧副本约95.5MB、Common Files 下 XLServicePlatform 服务组件约16MB、ProgramData/Roaming/Local/VirtualStore 数据，及 BHO/OEM/协议/COM 共19个注册表键）；XLServicePlatform 需先 stop/delete，按第三十五批教训不写 services 字段；E盘迅雷下载等下载目录与用户文件不收录，Xmp（迅雷影音）、XunleiBrowser（迅雷浏览器）、Xunlei\\NeoViewer（光影看图）分属各自条目不混删，不删 Thunder Network 父键；本机文件与服务待畅哥明确授权后再删。第三十六批：新增「卸载残留-雷电模拟器」（实测 F:\\YunGameDownload\\leidian 程序树与 vms 镜像、ldrecord 录屏，及 %APPDATA%\\leidian、changzhi2 配置；卸载器已清注册表/卸载项/快捷方式）。该条 safe=谨慎，vms 内为安卓应用与存档、ldrecord 为录屏，不可恢复，他机清理前需自行备份；不删父目录 YunGameDownload（含非雷电 APK）。本机经畅哥确认全删，释放约 1.7GB。第三十五批：①新增「卸载残留-美图秀秀」（Roaming/Local 配置与网页缓存、MTXXAgent 更新代理、Documents 空壳、ProgramData\\Meitu 运行依赖；Sucai 素材库、拼图成品、创作记录与用户图片沿用既有口径不删）；②按淘宝修订版同口径移除「卸载残留-爱思助手」「卸载残留-斗鱼直播伴侣」的 services 字段（i4ToolsService、dyupdate/dyupdatem），避免服务名不在客户端白名单时整条 residue 被校验丢弃，停服顺序与服务名仍保留在各条 note。雷电模拟器 F:\\YunGameDownload\\leidian 仍含完整程序文件与约785MB vms 镜像及 ldrecord 录屏，是否连同模拟器数据删除待畅哥确认，本批不写删除规则。第三十四批：新增旧软件卸载残留 5 条——虎牙直播伴侣/客户端（HuyaPcPresenter、huyapcupdate、presenter_live_life、HuyaPlayerExSDK、hycache/hydevice/hyudb、ProgramData 下 huya-hook 与 HuyaSvc，及 HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM HuyaClient 键，本机实测用户态约1.26GB已删，两个 ProgramData 目录受 ACL/占用需提权）、QQ频道2022独立版旧安装包（qq_guild-updater 99MB）、Apowersoft、浩辰CAD（Gstarsoft）、八爪鱼采集器（Octopus8/OctopusSoftV8）。明确不纳入：F:\\YunGameDownload\\leidian 为仍完整存在的雷电模拟器本体（dnplayer.exe 约1.7GB）；%APPDATA%\\qq_guild 约470MB 为当前 QQNT/QQEX 在用频道数据；美图 depends64 运行库与 Sucai 素材沿用既有美图缓存条目排除口径。光影看图补充重装运行态关联复核结论（见该条 note），未卸载复扫前不把运行态 UserChoice 整批写入。第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
   "items": [
     {
@@ -824,7 +824,10 @@
       "regs": [
         "HKCU:\\Software\\Tencent\\QQBrowser",
         "HKLM:\\SOFTWARE\\Tencent\\QQBrowser",
-        "HKLM:\\SOFTWARE\\WOW6432Node\\Tencent\\QQBrowser"
+        "HKLM:\\SOFTWARE\\WOW6432Node\\Tencent\\QQBrowser",
+        "HKCU:\\SOFTWARE\\Classes\\QQBrowser.*",
+        "HKLM:\\SOFTWARE\\Classes\\QQBrowser.*",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\Classes\\QQBrowser.*"
       ],
       "force_dirs": [
         "C:\\Program Files\\Tencent\\QQBrowser",
@@ -834,7 +837,7 @@
         "$env:LOCALAPPDATA\\Tencent\\QQBrowser",
         "$env:APPDATA\\Tencent\\QQBrowser"
       ],
-      "note": "来源：2026-11-23 本机卸载实测（QQ浏览器，原程序目录 C:\\Program Files\\Tencent\\QQBrowser）。卸载器已清除程序目录、Uninstall 登记项与 HKCU\\Software\\Tencent\\QQBrowser 注册表键；本机残留仅 %LOCALAPPDATA%\\Tencent\\QQBrowser\\User Data 下内置扩展空壳与 2 个示例 PNG（约 0.03MB），%APPDATA%\\Tencent\\QQBrowser 已清。在用判据保护：注册表 Uninstall 仍登记且 InstallLocation 存在即视为在用，不整目录删；本条目仅在确认软件已卸载后清理残留。 2026-12-05 补登：卸载后仍残留两条计划任务（QQBrowser Updater Task 每日 01:32 触发、QQBrowser Updater Task(Core) 登录触发），Action 均指向已删的 QQBrowser.exe，运行结果为 0x80070002；本条新增 tasks 字段，仅在卸载判据成立时注销这两条任务。",
+      "note": "来源：2026-11-23 本机卸载实测（QQ浏览器，原程序目录 C:\\Program Files\\Tencent\\QQBrowser）。卸载器已清除程序目录、Uninstall 登记项与 HKCU\\Software\\Tencent\\QQBrowser 注册表键；本机残留仅 %LOCALAPPDATA%\\Tencent\\QQBrowser\\User Data 下内置扩展空壳与 2 个示例 PNG（约 0.03MB），%APPDATA%\\Tencent\\QQBrowser 已清。在用判据保护：注册表 Uninstall 仍登记且 InstallLocation 存在即视为在用，不整目录删；本条目仅在确认软件已卸载后清理残留。 2026-12-05 补登：卸载后仍残留两条计划任务（QQBrowser Updater Task 每日 01:32 触发、QQBrowser Updater Task(Core) 登录触发），Action 均指向已删的 QQBrowser.exe，运行结果为 0x80070002；本条新增 tasks 字段，仅在卸载判据成立时注销这两条任务。 2026-12-20 复扫补：桌面主程序早已卸载，仅余 HKCU/HKLM/WOW6432 三视图 SOFTWARE\\Classes\\QQBrowser.<扩展名> 共80个孤立 ProgID（open command 全指向已删的 C:\\Program Files\\Tencent\\QQBrowser\\QQBrowser.exe），原 regs 仅 Tencent\\QQBrowser 三键未覆盖；regs 增 Classes\\QQBrowser.* 通配，由引擎 ExpandRegTargets 运行期展开为具体键、删前逐个 reg export 备份。另查到同发布者旁加载的 7 个商店外壳包（QQBrowserOpen/PDFConvert/PDFEditMore/WordConvert/WordEditMore/ExcelConvert/PPTConvert，PublisherId fv0hcek9q9tbw，承担文件右键菜单/打开方式），rules 引擎无 Appx 动作字段，不在本条声明，交由 1.0.7 卸载强清 Appx 联动与「商店应用卸载」面板处理；同发布者 QQExtension（属在用 QQ.exe）、WeixinShare（微信分享）明确保留不删。",
       "tasks": [
         "QQBrowser Updater Task",
         "QQBrowser Updater Task(Core)"
@@ -3395,7 +3398,7 @@
       "note": "2026-12-19两轮实测：赖子山庄=赖子游戏中心（武汉拇指通laizi.exe，D盘拇指通目录），无自启/服务/任务、无独立缓存。官方卸载与火绒强删都只删Uninstall登记键、留文件；工具箱强清删主目录后留空父目录与桌面lnk（畅哥手删）。父厂商目录列dirs：删前查exe/dll，含本体或同厂他品即跳过，仅空壳/无程序残余才删；补Uninstall GUID键兜底（删前备份）。桌面lnk云端files被校验拒（.lnk黑名单），由内置失效快捷方式与客户端强清处理；MuiCache共享值不写；E盘安装包不删。"
     }
   ],
-  "updated": "2026-12-19 16:49",
+  "updated": "2026-12-20 10:08",
   "groups": [
     {
       "name": "输入法",
