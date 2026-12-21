@@ -3820,5 +3820,42 @@
         "淘宝桌面版更新包缓存"
       ]
     }
-  ]
+  ],
+  "engine": {
+    "wps_front_procs": [
+      "wps",
+      "wpp",
+      "et",
+      "wpspdf",
+      "wpsoffice"
+    ],
+    "wps_bg_procs": [
+      "wpscloudsvr",
+      "ksolaunch",
+      "wpsupdate",
+      "wpscenter",
+      "wpscloudlaunch"
+    ],
+    "plugver_keep_hours": 24,
+    "clean_timeout_sec": 100,
+    "proc_groups": {
+      "wps": {
+        "front": [
+          "wps",
+          "wpp",
+          "et",
+          "wpspdf",
+          "wpsoffice"
+        ],
+        "bg": [
+          "wpscloudsvr",
+          "ksolaunch",
+          "wpsupdate",
+          "wpscenter",
+          "wpscloudlaunch"
+        ],
+        "service": "wpscloudsvr"
+      }
+    }
+  }
 }
