@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-22-第四十四批-赖子孤儿卸载登记与缓存修订",
-  "note": "第四十四批：赖子山庄孤儿卸载登记改云端可清写法（dirs通配+IS缓存force_dirs+Uninstall键regs）；缓存条仅留tmp；移除Program Files下ini登录痕迹files条（守卫拦截，卸载由residue覆盖）。",
+  "version": "2026-12-22-第四十五批-波点芒果光影虎牙美图残留整目录口径修订",
+  "note": "第四十五批：修订 5 条卸载残留为 force_dirs 整目录口径——波点音乐、芒果TV（保护扩展名致扫描0字节）；光影看图、虎牙、美图秀秀（残留 DLL 被④误判在用，且畅哥确认本体已卸载、用户态/素材/作品目录一并清除）；光影另将 exes 的 Program\\core 中间层改通配 * 以消除 core 关键词误命中 CorelDRAW 登记；光影 13 个关联 regs 保留。均经 1.0.6 引擎 ResidueInUse/Test-ForceDirSafe/隔离实测与 rules_sync.validate 校验。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -1114,7 +1114,7 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理芒果TV卸载后残留的用户数据目录（主程序或进程在跑时自动跳过）",
+      "desc": "清理芒果TV卸载后残留的用户数据目录（整目录强删，含播放预览图、CEF会话与P2P缓存；主程序或进程在跑时自动跳过）",
       "exes": [
         "C:\\Program Files*\\mgtv\\MGTVPCC\\mgtv.exe",
         "D:\\Program Files*\\mgtv\\MGTVPCC\\mgtv.exe"
@@ -1122,12 +1122,13 @@
       "procs": [
         "mgtv"
       ],
-      "dirs": [
+      "dirs": [],
+      "note": "来源：2026-11-24 公司机实测，残留 32.23 MB / 190 文件。exes 末级精确到 mgtv.exe，不写通配 *.exe，避免把根目录卸载器算进来；regs 暂不写。 2026-12-22 第四十五批修订：本机 WIN-0I0J7NAE7JB 复现，%APPDATA%\\MGTV 残留 4.95MB（previewbox 预览图 png、cef_temp 会话 ldb、p2p 缓存 sqlite3、config ini），全为保护扩展名致普通 dirs 扫描计 0 不显示；ResidueInUse=False（无进程/卸载登记/安装目录，最后写入 2026-12-02），隔离实测 force_dirs 口径 Test-ForceDirSafe 通过、强删净；改为 force_dirs 整目录口径。",
+      "force_dirs": [
         "$env:APPDATA\\MGTV",
         "C:\\Users\\*\\AppData\\Roaming\\MGTV",
         "D:\\Users\\*\\AppData\\Roaming\\MGTV"
-      ],
-      "note": "来源：2026-11-24 公司机实测，残留 32.23 MB / 190 文件。exes 末级精确到 mgtv.exe，不写通配 *.exe，避免把根目录卸载器算进来；regs 暂不写。"
+      ]
     },
     {
       "name": "卸载残留-rlplayer",
@@ -2266,7 +2267,7 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理波点音乐卸载后残留的本地数据目录；安装目录仍存在即视为在用，不整目录删",
+      "desc": "清理波点音乐卸载后残留的本地数据目录（整目录强删，含歌曲数据库与统计文件；安装目录仍存在即视为在用，不整目录删）",
       "exes": [
         "C:\\Program Files (x86)\\bodian\\*.exe",
         "D:\\Program Files (x86)\\bodian\\*.exe",
@@ -2276,12 +2277,13 @@
       "procs": [
         "bodian_pc"
       ],
-      "dirs": [
+      "dirs": [],
+      "note": "来源：2026-12-06 卸载后本机实测（波点音乐 1.1.7.0）。卸载程序已删 C:\\Program Files (x86)\\bodian、Uninstall 登记与 %APPDATA%\\cn.wenyu.bodian；残留 %LOCALAPPDATA%\\cn.wenyu.bodian 4.18MB（bodian_pc 下 cache、bdlog、database、stat）。无注册表软件键，卸载前后均无 Run/启动文件夹/计划任务/服务，故不写启动类与注册表条目。 2026-12-22 第四十五批修订：原普通 dirs 口径下目录内 .db/.json 被保护扩展名排除，扫描计 0 字节导致条目在深度清理中不显示；改为 force_dirs 整目录口径（扫描计全量、清理走整目录强删），卸载后可一键清净。",
+      "force_dirs": [
         "$env:LOCALAPPDATA\\cn.wenyu.bodian",
         "C:\\Users\\*\\AppData\\Local\\cn.wenyu.bodian",
         "D:\\Users\\*\\AppData\\Local\\cn.wenyu.bodian"
-      ],
-      "note": "来源：2026-12-06 卸载后本机实测（波点音乐 1.1.7.0）。卸载程序已删 C:\\Program Files (x86)\\bodian、Uninstall 登记与 %APPDATA%\\cn.wenyu.bodian；残留 %LOCALAPPDATA%\\cn.wenyu.bodian 4.18MB（bodian_pc 下 cache、bdlog、database、stat）。无注册表软件键，卸载前后均无 Run/启动文件夹/计划任务/服务，故不写启动类与注册表条目。"
+      ]
     },
     {
       "name": "卸载残留-好压",
@@ -3020,19 +3022,15 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理光影看图（NeoViewer）卸载后残留的用户配置目录、右键菜单组件与失效图片关联注册表键；程序仍在安装或运行时自动跳过",
+      "desc": "清理光影看图（NeoViewer）卸载后残留的用户配置目录、右键菜单组件与失效图片关联注册表键（整目录强删；程序仍在安装或运行时自动跳过）",
       "procs": [
         "NeoViewer"
       ],
       "exes": [
-        "D:\\Program Files*\\Thunder Network\\NeoViewer\\Program\\core\\NeoViewer.exe",
-        "C:\\Program Files*\\Thunder Network\\NeoViewer\\Program\\core\\NeoViewer.exe"
+        "D:\\Program Files*\\Thunder Network\\NeoViewer\\Program\\*\\NeoViewer.exe",
+        "C:\\Program Files*\\Thunder Network\\NeoViewer\\Program\\*\\NeoViewer.exe"
       ],
-      "dirs": [
-        "$env:APPDATA\\Xunlei\\NeoViewer",
-        "C:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer",
-        "D:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer"
-      ],
+      "dirs": [],
       "regs": [
         "HKLM:\\SOFTWARE\\Classes\\NeoViewer",
         "HKLM:\\SOFTWARE\\Classes\\NeoViewer.cr3",
@@ -3048,14 +3046,19 @@
         "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.jbg\\UserChoice",
         "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.webp\\UserChoice"
       ],
-      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并两轮复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 右键菜单五个 ProgID 与两个 CLSID；残留：①%APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录，DLL 可能被资源管理器占用，重启后可再清）；②HKLM\\SOFTWARE\\Classes 下 NeoViewer 与 NeoViewer.cr3/.default/.heic/.heif/.jbg/.webp 共 7 个图片关联 ProgID 键（需管理员）；③HKCU FileExts 下 .cr3/.default/.heic/.heif/.jbg/.webp 的 UserChoice 失效默认关联（ProgID 与②对应，删键后 Windows 回退系统默认）。各扩展名根值 NeoViewer.bak 是卸载器备份的原关联（MTKK/WPS.PIC/AppX），位于含 OpenWithProgids 的共享扩展名键内，属单个注册表值；当前引擎只支持整键删除、不支持删值，故不写入，避免误删同键其他关联。UserChoiceLatest 为 Windows 自管回退键且指回原程序，OpenWithProgids 为 WPS，均不碰。无独立缓存目录、无跳转列表/MuiCache/AppCompat/Prefetch 痕迹，config.json 仅为设置不含最近文件列表。父目录 %APPDATA%\\Xunlei、迅雷主程序 Thunder Network 目录、BHO/Record 键与 ProgramData 共享组件不属本条。2026-12-17 11:07 重装并启动运行后复核：仍无独立缓存/日志/最近文件 MRU，config.json 仅窗口设置与支持扩展名清单；首次运行后文件关联扩大为 HKLM 约 95 个 NeoViewer.<格式> ProgID（另有 4 个 Shell 扩展键）与 HKCU 96 个 UserChoice，.jpg 另在 OpenWithList/OpenWithProgids 留下 NeoViewer 单值（共享键内单值，当前引擎不支持删值）；系统 Recent 仅两张壁纸 jpg 快捷方式，属全局最近文件而非光影私有痕迹，不写共享跳转列表。上述运行态关联待官方卸载器再次卸载后复扫，只把实际残留键补入 regs，避免提前删除卸载器已还原给 WPS/系统默认的关联。"
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）光影看图 4.6.4.923 / NeoViewer 实测，安装后先记录目录与注册表，再经官方 Uninstall.exe 卸载并两轮复扫。卸载器已清安装目录 D:\\Program Files (x86)\\Thunder Network\\NeoViewer、公共桌面与开始菜单快捷方式、HKCU\\SOFTWARE\\Thunder Network\\NeoViewer、HKLM 下 NeoViewerShell 右键菜单五个 ProgID 与两个 CLSID；残留：①%APPDATA%\\Xunlei\\NeoViewer（config\\config.json、bin\\NeoViewerShellContextMenuExt.dll 与空 Tips 目录，DLL 可能被资源管理器占用，重启后可再清）；②HKLM\\SOFTWARE\\Classes 下 NeoViewer 与 NeoViewer.cr3/.default/.heic/.heif/.jbg/.webp 共 7 个图片关联 ProgID 键（需管理员）；③HKCU FileExts 下 .cr3/.default/.heic/.heif/.jbg/.webp 的 UserChoice 失效默认关联（ProgID 与②对应，删键后 Windows 回退系统默认）。各扩展名根值 NeoViewer.bak 是卸载器备份的原关联（MTKK/WPS.PIC/AppX），位于含 OpenWithProgids 的共享扩展名键内，属单个注册表值；当前引擎只支持整键删除、不支持删值，故不写入，避免误删同键其他关联。UserChoiceLatest 为 Windows 自管回退键且指回原程序，OpenWithProgids 为 WPS，均不碰。无独立缓存目录、无跳转列表/MuiCache/AppCompat/Prefetch 痕迹，config.json 仅为设置不含最近文件列表。父目录 %APPDATA%\\Xunlei、迅雷主程序 Thunder Network 目录、BHO/Record 键与 ProgramData 共享组件不属本条。2026-12-17 11:07 重装并启动运行后复核：仍无独立缓存/日志/最近文件 MRU，config.json 仅窗口设置与支持扩展名清单；首次运行后文件关联扩大为 HKLM 约 95 个 NeoViewer.<格式> ProgID（另有 4 个 Shell 扩展键）与 HKCU 96 个 UserChoice，.jpg 另在 OpenWithList/OpenWithProgids 留下 NeoViewer 单值（共享键内单值，当前引擎不支持删值）；系统 Recent 仅两张壁纸 jpg 快捷方式，属全局最近文件而非光影私有痕迹，不写共享跳转列表。上述运行态关联待官方卸载器再次卸载后复扫，只把实际残留键补入 regs，避免提前删除卸载器已还原给 WPS/系统默认的关联。 2026-12-22 第四十五批修订：①%APPDATA%\\Xunlei\\NeoViewer 内含 bin\\NeoViewerShellContextMenuExt.dll（右键菜单组件，无进程加载、前2层无 exe），普通 dirs 被 ResidueInUse ④『目录内有 dll』误判在用致整条不扫描；改为 force_dirs 整目录口径（④不扫 force_dirs，⑤只认具体文件名主程序，本条目 exes 为通配不触发）。②原 exes 路径 ...\\Program\\core\\NeoViewer.exe 向上回退提取关键词 core，子串误命中本机 CorelDRAW 卸载登记（coreldraw/core interpreter），致③误判在用；将中间层 core 改为通配 *（Program\\*\\NeoViewer.exe），①本体存在性红线仍可匹配真实 core 目录，关键词提取不再产生 core。③13 个图片关联 regs（HKLM Classes NeoViewer.* 与 HKCU FileExts UserChoice）本就在规则内，ResidueInUse=False 时按备份后删除流程执行，保持不变。",
+      "force_dirs": [
+        "$env:APPDATA\\Xunlei\\NeoViewer",
+        "C:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer",
+        "D:\\Users\\*\\AppData\\Roaming\\Xunlei\\NeoViewer"
+      ]
     },
     {
       "name": "卸载残留-虎牙直播伴侣与客户端",
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理虎牙直播伴侣/客户端卸载后遗留的缓存、更新程序、钩子组件、服务日志与厂商注册表键；不含直播录像，程序仍在安装或运行时自动跳过",
+      "desc": "清理虎牙直播伴侣/客户端卸载后遗留的缓存、更新程序、钩子组件、服务日志、用户态数据与厂商注册表键（整目录强删，不含直播录像；程序仍在安装或运行时自动跳过）",
       "procs": [
         "HuyaClient",
         "HuyaPcPresenter",
@@ -3067,7 +3070,15 @@
         "D:\\Program Files*\\HuyaClient\\HuyaClient\\*.exe",
         "C:\\Program Files*\\HuyaClient\\HuyaClient\\*.exe"
       ],
-      "dirs": [
+      "dirs": [],
+      "regs": [
+        "HKCU:\\SOFTWARE\\Huya",
+        "HKCU:\\SOFTWARE\\HuyaPc",
+        "HKCU:\\SOFTWARE\\HuyaPcPresenter",
+        "HKLM:\\SOFTWARE\\WOW6432Node\\HuyaClient"
+      ],
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）畅哥确认虎牙已卸载后实测。无卸载登记、无服务/计划任务/快捷方式、无程序目录与 App Paths；HKLM\\SOFTWARE\\WOW6432Node\\HuyaClient 仅残留 installPath=d:\\Program Files (x86)\\HuyaClient\\HuyaClient（本体已不存在）。用户态目录已删：HuyaPcPresenter 1174.8MB/5519 文件（asr 模型、dll 与缓存，未发现常见录像视频文件）、huyapcupdate 2MB、presenter_live_life 2MB、HuyaPlayerExSDK/hycache/hydevice/hyudb 近 0MB。C:\\ProgramData\\huya-hook（graphics-hook32/64.dll）与 C:\\ProgramData\\HuyaSvc\\logs 因目录 ACL/文件占用普通权限删除被拒，需管理员或重启后由工具箱提权清理，故仍列入 dirs。注册表四个厂商键：HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM WOW6432Node HuyaClient。hy 系列为虎牙 SDK 数据，主程序确认卸载后纳入；若日后其他直播类软件复用同名 SDK 会自动重建。 2026-12-22 第四十五批修订（畅哥确认本体已卸载、用户态目录一并清除不保留）：原 dirs 中 C:\\ProgramData\\huya-hook（graphics-hook32/64.dll）与 C:\\ProgramData\\HuyaSvc 含 DLL 被④误判在用；HuyaPcPresenter/huyapcupdate/presenter_live_life/HuyaPlayerExSDK/hycache/hydevice/hyudb 等 AppData 用户态目录按畅哥要求一并整目录强删。全部 dirs 镜像移入 force_dirs（Test-ForceDirSafe 通过、无进程加载、前2层无 exe），④不扫 force_dirs、⑤因 exes 全为 *.exe 通配不触发。注册表四个厂商键保留。",
+      "force_dirs": [
         "$env:APPDATA\\HuyaPcPresenter",
         "C:\\Users\\*\\AppData\\Roaming\\HuyaPcPresenter",
         "D:\\Users\\*\\AppData\\Roaming\\HuyaPcPresenter",
@@ -3091,14 +3102,7 @@
         "D:\\Users\\*\\AppData\\Roaming\\hyudb",
         "C:\\ProgramData\\huya-hook",
         "C:\\ProgramData\\HuyaSvc"
-      ],
-      "regs": [
-        "HKCU:\\SOFTWARE\\Huya",
-        "HKCU:\\SOFTWARE\\HuyaPc",
-        "HKCU:\\SOFTWARE\\HuyaPcPresenter",
-        "HKLM:\\SOFTWARE\\WOW6432Node\\HuyaClient"
-      ],
-      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）畅哥确认虎牙已卸载后实测。无卸载登记、无服务/计划任务/快捷方式、无程序目录与 App Paths；HKLM\\SOFTWARE\\WOW6432Node\\HuyaClient 仅残留 installPath=d:\\Program Files (x86)\\HuyaClient\\HuyaClient（本体已不存在）。用户态目录已删：HuyaPcPresenter 1174.8MB/5519 文件（asr 模型、dll 与缓存，未发现常见录像视频文件）、huyapcupdate 2MB、presenter_live_life 2MB、HuyaPlayerExSDK/hycache/hydevice/hyudb 近 0MB。C:\\ProgramData\\huya-hook（graphics-hook32/64.dll）与 C:\\ProgramData\\HuyaSvc\\logs 因目录 ACL/文件占用普通权限删除被拒，需管理员或重启后由工具箱提权清理，故仍列入 dirs。注册表四个厂商键：HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM WOW6432Node HuyaClient。hy 系列为虎牙 SDK 数据，主程序确认卸载后纳入；若日后其他直播类软件复用同名 SDK 会自动重建。"
+      ]
     },
     {
       "name": "卸载残留-QQ频道旧版安装包",
@@ -3191,7 +3195,9 @@
         "MTXXServiceProcess",
         "MTXXPhotoViewer"
       ],
-      "dirs": [
+      "dirs": [],
+      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）畅哥确认美图秀秀已卸载后复扫。无卸载登记、进程、服务、计划任务、注册表厂商键与快捷方式；D:\\Program Files (x86)\\Meitu 主程序已清，仅余 Sucai 素材库 4.1MB（2022-05-24）。用户态残留 Roaming\\Meitu 空壳、Local\\Meitu（MTXXCache）、Local\\XiuXiu 0.3MB（cache 与 QtWebEngine）、Local\\MTXXAgent 0.5MB（cache）、Documents\\Meitu 空壳已删；C:\\ProgramData\\Meitu\\XiuXiu\\depends64 约30MB 运行依赖 DLL 因目录 ACL 普通权限删除被拒，需管理员或工具箱提权，故列入 dirs。沿用 2026-11-19「美图秀秀缓存」条目口径：Sucai 素材库、PuzzleImages 拼图成品、CreationRecords 创作记录、Userfile 用户文件、Charge 账号配置与 Pictures 作品一律不自动删，本次未发现 Pictures 作品目录。本条用于卸载后整目录残留；procs 命中（程序仍在运行）时跳过，在用期间的细分缓存清理仍走「美图秀秀缓存」条目。 2026-12-22 第四十五批修订（畅哥确认本体已卸载，素材/拼图/作品/用户目录均不保留、一并整删）：原 dirs 中 C:\\ProgramData\\Meitu\\XiuXiu\\depends64 约30MB 运行依赖 DLL（2023 年，无进程加载、前2层无 exe）被④误判在用；Roaming\\Meitu、Local\\Meitu、Local\\XiuXiu、Local\\MTXXAgent、Documents\\Meitu 等用户态目录按畅哥要求一并移入 force_dirs 整目录强删（Test-ForceDirSafe 通过）。Documents 仅保留 $env:USERPROFILE\\Documents\\Meitu 变量形式（force_dirs 校验器不接受 Users\\*\\Documents 通配镜像）。safe 仍标谨慎仅作界面提示，实际删除范围以 force_dirs 为准；安装盘素材库 D:\\Program Files (x86)\\Meitu 本机已不存在且 exes 为空，未额外加入，待实测点名再补。",
+      "force_dirs": [
         "$env:APPDATA\\Meitu",
         "C:\\Users\\*\\AppData\\Roaming\\Meitu",
         "D:\\Users\\*\\AppData\\Roaming\\Meitu",
@@ -3205,11 +3211,8 @@
         "C:\\Users\\*\\AppData\\Local\\MTXXAgent",
         "D:\\Users\\*\\AppData\\Local\\MTXXAgent",
         "C:\\ProgramData\\Meitu",
-        "$env:USERPROFILE\\Documents\\Meitu",
-        "C:\\Users\\*\\Documents\\Meitu",
-        "D:\\Users\\*\\Documents\\Meitu"
-      ],
-      "note": "来源：2026-12-17 本机（WIN-0I0J7NAE7JB）畅哥确认美图秀秀已卸载后复扫。无卸载登记、进程、服务、计划任务、注册表厂商键与快捷方式；D:\\Program Files (x86)\\Meitu 主程序已清，仅余 Sucai 素材库 4.1MB（2022-05-24）。用户态残留 Roaming\\Meitu 空壳、Local\\Meitu（MTXXCache）、Local\\XiuXiu 0.3MB（cache 与 QtWebEngine）、Local\\MTXXAgent 0.5MB（cache）、Documents\\Meitu 空壳已删；C:\\ProgramData\\Meitu\\XiuXiu\\depends64 约30MB 运行依赖 DLL 因目录 ACL 普通权限删除被拒，需管理员或工具箱提权，故列入 dirs。沿用 2026-11-19「美图秀秀缓存」条目口径：Sucai 素材库、PuzzleImages 拼图成品、CreationRecords 创作记录、Userfile 用户文件、Charge 账号配置与 Pictures 作品一律不自动删，本次未发现 Pictures 作品目录。本条用于卸载后整目录残留；procs 命中（程序仍在运行）时跳过，在用期间的细分缓存清理仍走「美图秀秀缓存」条目。"
+        "$env:USERPROFILE\\Documents\\Meitu"
+      ]
     },
     {
       "name": "卸载残留-雷电模拟器",
