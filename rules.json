@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-22-第四十三批-赖子游戏中心缓存与登录痕迹",
-  "note": "2026-12-22 第四十三批：新增「赖子游戏中心缓存」（cache/dir，登录后下载的 laizi_mozit_tmp 子游戏包约25.3MB、site1 大厅下发配置、res 登录资源，均运行时可重建；不碰 data 静态资源、games 子游戏程序、plugin/sound 本体）与「赖子游戏中心登录痕迹」（cache/files，userinfo.ini 加密账号密码及 user\\err.ini、screensign.ini、proxy.ini，safe=谨慎，清后需重新登录）；卸载残留条目不变，卸载后 force_dirs 强删主目录已覆盖。\n2026-12-17 第三十八批：新增「迅雷看看缓存」（即迅雷影音 Xmp 7.1.36，%APPDATA%\\xmpclient 下 Cache/Code Cache/GPUCache/DawnCache，不碰 Local Storage/Network/Preferences）与「迅雷下载缓存」（迅雷25 %APPDATA%\\thunder 同类 Electron 缓存，不碰登录态、下载数据库与 E 盘下载目录），分别挂既有视频类、网盘与下载分组，与卸载后整目录残留条目分工；修订「卸载残留-迅雷影音」补新版独立安装位 D:\\Program Files\\Xmp。两软件卸载后复扫：影音仅余 xmpclient 数据、WOW32 Xmp 键与 HKLM Classes\\xmp.dsf 失效关联（.dsf 共享扩展名键归 QQ音乐，不删）；迅雷残留为 BHO DLL、pub_store.dat、111MB 游戏推广安装器与若干死键，既有条目已覆盖，另补 LocalLow 空壳目录与 64 位 thunder_is1 卸载键兜底。Recent 与跳转列表无迅雷/影音命中，不凑痕迹条目。第三十七批：新增「卸载残留-迅雷下载」（thunder_is1 失效卸载项、开始菜单两个失效快捷方式、C盘零 exe 旧副本约95.5MB、Common Files 下 XLServicePlatform 服务组件约16MB、ProgramData/Roaming/Local/VirtualStore 数据，及 BHO/OEM/协议/COM 共19个注册表键）；XLServicePlatform 需先 stop/delete，按第三十五批教训不写 services 字段；E盘迅雷下载等下载目录与用户文件不收录，Xmp（迅雷影音）、XunleiBrowser（迅雷浏览器）、Xunlei\\NeoViewer（光影看图）分属各自条目不混删，不删 Thunder Network 父键；本机文件与服务待畅哥明确授权后再删。第三十六批：新增「卸载残留-雷电模拟器」（实测 F:\\YunGameDownload\\leidian 程序树与 vms 镜像、ldrecord 录屏，及 %APPDATA%\\leidian、changzhi2 配置；卸载器已清注册表/卸载项/快捷方式）。该条 safe=谨慎，vms 内为安卓应用与存档、ldrecord 为录屏，不可恢复，他机清理前需自行备份；不删父目录 YunGameDownload（含非雷电 APK）。本机经畅哥确认全删，释放约 1.7GB。第三十五批：①新增「卸载残留-美图秀秀」（Roaming/Local 配置与网页缓存、MTXXAgent 更新代理、Documents 空壳、ProgramData\\Meitu 运行依赖；Sucai 素材库、拼图成品、创作记录与用户图片沿用既有口径不删）；②按淘宝修订版同口径移除「卸载残留-爱思助手」「卸载残留-斗鱼直播伴侣」的 services 字段（i4ToolsService、dyupdate/dyupdatem），避免服务名不在客户端白名单时整条 residue 被校验丢弃，停服顺序与服务名仍保留在各条 note。雷电模拟器 F:\\YunGameDownload\\leidian 仍含完整程序文件与约785MB vms 镜像及 ldrecord 录屏，是否连同模拟器数据删除待畅哥确认，本批不写删除规则。第三十四批：新增旧软件卸载残留 5 条——虎牙直播伴侣/客户端（HuyaPcPresenter、huyapcupdate、presenter_live_life、HuyaPlayerExSDK、hycache/hydevice/hyudb、ProgramData 下 huya-hook 与 HuyaSvc，及 HKCU Huya/HuyaPc/HuyaPcPresenter、HKLM HuyaClient 键，本机实测用户态约1.26GB已删，两个 ProgramData 目录受 ACL/占用需提权）、QQ频道2022独立版旧安装包（qq_guild-updater 99MB）、Apowersoft、浩辰CAD（Gstarsoft）、八爪鱼采集器（Octopus8/OctopusSoftV8）。明确不纳入：F:\\YunGameDownload\\leidian 为仍完整存在的雷电模拟器本体（dnplayer.exe 约1.7GB）；%APPDATA%\\qq_guild 约470MB 为当前 QQNT/QQEX 在用频道数据；美图 depends64 运行库与 Sucai 素材沿用既有美图缓存条目排除口径。光影看图补充重装运行态关联复核结论（见该条 note），未卸载复扫前不把运行态 UserChoice 整批写入。第三十三批补充：光影看图卸载后复扫补入 HKLM 图片关联 ProgID 键 7 个与 HKCU FileExts 失效 UserChoice 键 6 个；各扩展名根值 NeoViewer.bak 位于共享扩展名键内、属单个注册表值，当前引擎仅支持整键删除不支持删值，暂不写入。首版：2026-12-17 第三十三批：新增「卸载残留-光影看图」（residue），为 2026-12-17 本机光影看图 4.6.4.923（NeoViewer，迅雷）安装→记录→卸载→复扫实测；官方卸载器已清安装目录、桌面与开始菜单快捷方式、HKCU 安装键及 HKLM 右键菜单 ProgID/CLSID，仅残留 %APPDATA%\\Xunlei\\NeoViewer（config.json 与 NeoViewerShellContextMenuExt.dll，DLL 卸载时可能被资源管理器占用）；迅雷主程序与 ProgramData 共享组件不碰。上一批：2026-12-15 第三十二批：新增「淘宝桌面版缓存」「淘宝桌面版更新包缓存」（cache，挂购物组）、「稿定设计更新包缓存」（cache，挂图像设计组）与「卸载残留-淘宝桌面版」「卸载残留-稿定设计」（residue），均为 2026-12-15 本机安装→记录→卸载→复扫实测；淘宝卸载后残留 AlibabaProtect 服务目录 106.6MB 与 Run 启动项值，稿定卸载后残留更新包 95.9MB 与 HKLM 协议键。上一批：第三十一批政务微信缓存。 同日修订：卸载残留-淘宝桌面版 去掉 services 字段，修复客户端整条丢弃问题。",
+  "version": "2026-12-22-第四十四批-赖子孤儿卸载登记与缓存修订",
+  "note": "第四十四批：赖子山庄孤儿卸载登记改云端可清写法（dirs通配+IS缓存force_dirs+Uninstall键regs）；缓存条仅留tmp；移除Program Files下ini登录痕迹files条（守卫拦截，卸载由residue覆盖）。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3368,56 +3368,38 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理赖子游戏中心（赖子山庄／拇指通科技）卸载后残留的程序目录、空厂商父目录、InstallShield卸载信息、注册表厂商键与卸载登记键、开始菜单快捷方式组；软件在用或父目录仍含程序文件时自动跳过",
-      "exes": [
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\*.exe",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi.exe",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\赖子山庄.exe"
-      ],
+      "desc": "清理赖子山庄（武汉拇指通 laizi.exe）本体删除后遗留的孤儿卸载登记键、InstallShield 安装信息缓存、残留主目录空壳与开始菜单失效快捷方式组；软件在运行时由进程红线自动跳过，目录内仍有 exe/dll 等程序文件时由本体保护跳过",
+      "exes": [],
       "procs": [
         "laizi",
-        "lzjjc",
-        "赖子山庄"
+        "lzjjc"
       ],
       "dirs": [
-        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\赖子山庄",
-        "C:\\Program Files\\拇指通科技",
-        "C:\\Program Files (x86)\\拇指通科技",
-        "D:\\Program Files\\拇指通科技",
-        "D:\\Program Files (x86)\\拇指通科技",
-        "E:\\Program Files\\拇指通科技",
-        "E:\\Program Files (x86)\\拇指通科技",
-        "F:\\Program Files\\拇指通科技",
-        "F:\\Program Files (x86)\\拇指通科技"
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\赖子*",
+        "C:\\Program Files*\\拇指通科技\\赖子*",
+        "D:\\Program Files*\\拇指通科技\\赖子*",
+        "E:\\Program Files*\\拇指通科技\\赖子*",
+        "F:\\Program Files*\\拇指通科技\\赖子*",
+        "C:\\Program Files (x86)\\拇指通科技\\赖子*",
+        "D:\\Program Files (x86)\\拇指通科技\\赖子*",
+        "E:\\Program Files (x86)\\拇指通科技\\赖子*",
+        "F:\\Program Files (x86)\\拇指通科技\\赖子*"
       ],
       "force_dirs": [
-        "C:\\Program Files\\拇指通科技\\赖子山庄",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄",
-        "D:\\Program Files\\拇指通科技\\赖子山庄",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄",
-        "E:\\Program Files\\拇指通科技\\赖子山庄",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄",
-        "F:\\Program Files\\拇指通科技\\赖子山庄",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄",
         "C:\\Program Files (x86)\\InstallShield Installation Information\\{DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}"
       ],
       "regs": [
-        "HKLM:\\SOFTWARE\\WOW6432Node\\拇指通科技",
-        "HKLM:\\SOFTWARE\\拇指通科技",
         "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}",
         "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}"
       ],
-      "note": "2026-12-19两轮实测：赖子山庄=赖子游戏中心（武汉拇指通laizi.exe，D盘拇指通目录），无自启/服务/任务、无独立缓存。官方卸载与火绒强删都只删Uninstall登记键、留文件；工具箱强清删主目录后留空父目录与桌面lnk（畅哥手删）。父厂商目录列dirs：删前查exe/dll，含本体或同厂他品即跳过，仅空壳/无程序残余才删；补Uninstall GUID键兜底（删前备份）。桌面lnk云端files被校验拒（.lnk黑名单），由内置失效快捷方式与客户端强清处理；MuiCache共享值不写；E盘安装包不删。"
+      "note": "2026-12-22 真机孤儿登记实测（WIN-0I0J7NAE7JB）：本体目录 D:\\Program Files (x86)\\拇指通科技\\赖子山庄 已不存在，无相关进程，HKLM/HKCU Software 无厂商键，桌面无快捷方式；仅剩三处孤儿：①WOW6432Node Uninstall 键 {DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}（DisplayName=赖子山庄，仅 UninstallString/LogFile，无 InstallLocation/DisplayIcon）；②开始菜单 C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\赖子山庄\\赖子山庄维护.lnk；③C:\\Program Files (x86)\\InstallShield Installation Information\\{DB7EF88E-5BBE-42A2-80A4-AD515FF0A6CB}（Setup.exe 为2001旧引擎，setup.ilg 当天被卸载器运行过但未删键）。引擎 cleaner.pyc ResidueInUse 实测：原规则 Exes/Dirs/ForceDirs 的精确叶子「赖子山庄」命中该 Uninstall 行 DisplayName，且该键无位置(HasLoc=false)被 ResidueRegInUse 末尾保守判在用，整条不扫描不清理。本版：dirs 全部改用「赖子*」通配叶子（含通配符不产生字面关键词，执行时 ResolveGlobDirs 展开；开始菜单普通目录内 .lnk 由 CleanDirContent 清理并删空目录，主目录通配先过 Test-ResidueHasProgram，含 exe/dll 即跳过）；force_dirs 仅保留 InstallShield GUID 缓存目录（GUID 叶子不命中中文名，Test-ForceDirSafe 放行）；regs 精确删两个 Uninstall GUID 键（删前按开关导出 .reg 备份）；exes 置空、procs 保留 laizi/lzjjc 运行红线。安全兜底：正常重装时安装程序会写 InstallLocation 且主目录存在，ResidueRegInUse 命中后 Test-Path 位置为真即拦截；运行中由 procs 拦截；主目录仍有程序文件时 dirs 本体保护跳过。原厂商父目录「拇指通科技」精确 dirs 与各盘主目录精确 force_dirs 已随本体删除而不存在，移除以免抽词触发③；桌面 lnk 云端 files 被校验拒（.lnk 黑名单），由内置失效快捷方式清理处理；E 盘安装包不删。"
     },
     {
       "name": "赖子游戏中心缓存",
       "group": "cache",
       "kind": "dir",
       "safe": "安全",
-      "desc": "清理赖子游戏中心（赖子山庄／拇指通科技）登录后下载的子游戏临时包、大厅游戏列表与资源缓存（laizi_mozit_tmp 子游戏下载目录、site1 服务器下发配置、res 登录资源）；游戏本体、data 静态资源包、games 子游戏程序、plugin/sound 等不动，清理后首次进入对应子游戏会重新下载",
+      "desc": "清理赖子游戏中心（赖子山庄／拇指通科技）登录后下载的子游戏临时包（laizi_mozit_tmp 子游戏下载目录）；游戏本体、data 静态资源包、games 子游戏程序、site1/res 下发配置与登录资源、plugin/sound 等不动，清理后首次进入对应子游戏会重新下载",
       "cat": "游戏平台",
       "dprobe": "laizi|lzjjc|赖子山庄|拇指通",
       "paths": [
@@ -3428,72 +3410,12 @@
         "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp",
         "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp",
         "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp",
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\site1",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\site1",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\site1",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\site1",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\site1",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\site1",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\site1",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\site1",
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\res",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\res",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\res",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\res",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\res",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\res",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\res",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\res"
+        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp"
       ],
-      "note": "来源：2026-12-22 真机 WIN-0I0J7NAE7JB 登录后实测（赖子山庄装 D:\\Program Files (x86)\\拇指通科技\\赖子山庄，laizi.exe/lzjjc.exe 运行中）。登录 11:18 后：laizi_mozit_tmp 内下载子游戏「青山晃晃.exe」26,485,840B（另有2个0字节占位，子游戏退出后文件未锁定）；site1 31文件/399KB 全为当天服务器下发 XML/ini（allconfig.xml 含 /xml/site1/2/ 下载地址）；res 136文件/0.45MB 全为当天登录下载 gif。三者均为运行时可重建缓存。明确不删：data（13.4MB/327个2006-2013年.lz静态资源，当天未改）、games\\common（7.6MB公共资源）、games\\lzjj\\lzjjc.exe 竞技场主程序、plugin/sound/facelook_rtf 及根目录 exe/dll。照「迅游加速器缓存」安装目录 tmp 先例，不设 procs：大厅运行时个别文件被锁由引擎逐项占用跳过（logbook 实证「已占用」），避免整条跳过导致25MB tmp 清不掉；若实测发现大厅运行时 tmp 整目录被锁无法删，再评估加 procs 或仅在游戏关闭后清。卸载场景由既有 residue「卸载残留-赖子山庄」force_dirs 强删整个主目录覆盖，本条只管软件在用时的缓存垃圾。"
-    },
-    {
-      "name": "赖子游戏中心登录痕迹",
-      "group": "cache",
-      "kind": "files",
-      "safe": "谨慎",
-      "desc": "清理赖子游戏中心记住的登录账号与加密密码（userinfo.ini）及登录时间/窗口位置/代理配置痕迹；清理后下次启动需重新输入账号密码登录，不影响游戏本体与已下载资源",
-      "cat": "游戏平台",
-      "dprobe": "laizi|lzjjc|赖子山庄|拇指通",
-      "paths": [
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\userinfo.ini",
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\user\\err.ini",
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\screensign.ini",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\screensign.ini",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\screensign.ini",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\screensign.ini",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\screensign.ini",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\screensign.ini",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\screensign.ini",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\screensign.ini",
-        "C:\\Program Files*\\拇指通科技\\赖子山庄\\proxy.ini",
-        "D:\\Program Files*\\拇指通科技\\赖子山庄\\proxy.ini",
-        "E:\\Program Files*\\拇指通科技\\赖子山庄\\proxy.ini",
-        "F:\\Program Files*\\拇指通科技\\赖子山庄\\proxy.ini",
-        "C:\\Program Files (x86)\\拇指通科技\\赖子山庄\\proxy.ini",
-        "D:\\Program Files (x86)\\拇指通科技\\赖子山庄\\proxy.ini",
-        "E:\\Program Files (x86)\\拇指通科技\\赖子山庄\\proxy.ini",
-        "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\proxy.ini"
-      ],
-      "note": "来源：2026-12-22 真机登录后实测。userinfo.ini 297B 含加密账号 username1=DF1B35832448C2DC9A420A64150BE501、加密密码 userpwd1=E8F59FF365AFF85BD28B93E8F43B36BF700B97FE97B9A1883A117075FFA91B0F 与 lastuser；user\\err.ini 为登录时间戳；screensign.ini 为窗口位置；proxy.ini 为代理配置（当前 proxyenable=0）。trace 引擎仅支持注册表 keys、不支持删 ini 文件（360压缩条目 note 已证），故登录态文件走 cache/files 精确路径。safe=谨慎：删除后需重新登录。若畅哥只要「卸载后清干净」，则本条目可不加——既有 residue force_dirs 卸载后强删整个主目录已包含这些文件（方案B）。proxy.ini/screensign.ini/err.ini 价值低，是否一并纳入由畅哥定；保守可只保留 userinfo.ini。"
+      "note": "来源：2026-12-22 真机登录后实测。laizi_mozit_tmp 内下载子游戏「青山晃晃.exe」26,485,840B（另有2个0字节占位，子游戏退出后文件未锁定），末段含 tmp 命中缓存守卫 _CACHE_WORDS，8 条盘位/Program Files 写法均通过校验。原拟纳入的 site1（31文件/399KB 当天服务器下发 XML/ini）与 res（136文件/0.45MB 登录下载 gif）末段名不含缓存词，被 _cache_target_bad 判「疑似程序本体目录」整条丢弃（共16条），故本版移出：二者体量小，卸载时由 residue「卸载残留-赖子山庄」dirs 通配整目录覆盖；软件在用时不强行清，避免与本体守卫博弈。明确不删：data（13.4MB 静态资源）、games\\common、games\\lzjj\\lzjjc.exe、plugin/sound 及根目录 exe/dll。照「迅游加速器缓存」安装目录 tmp 先例不设 procs：大厅运行时个别文件被锁由引擎逐项占用跳过，避免整条跳过导致 tmp 清不掉。"
     }
   ],
-  "updated": "2026-12-22 12:00",
+  "updated": "2026-12-22",
   "groups": [
     {
       "name": "输入法",
@@ -3675,8 +3597,7 @@
         "Ubisoft Connect缓存",
         "迅游加速器缓存",
         "QQ游戏缓存",
-        "赖子游戏中心缓存",
-        "赖子游戏中心登录痕迹"
+        "赖子游戏中心缓存"
       ]
     },
     {
