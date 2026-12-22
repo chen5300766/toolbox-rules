@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-22-第四十五批-波点芒果光影虎牙美图残留整目录口径修订",
-  "note": "第四十五批：修订 5 条卸载残留为 force_dirs 整目录口径——波点音乐、芒果TV（保护扩展名致扫描0字节）；光影看图、虎牙、美图秀秀（残留 DLL 被④误判在用，且畅哥确认本体已卸载、用户态/素材/作品目录一并清除）；光影另将 exes 的 Program\\core 中间层改通配 * 以消除 core 关键词误命中 CorelDRAW 登记；光影 13 个关联 regs 保留。均经 1.0.6 引擎 ResidueInUse/Test-ForceDirSafe/隔离实测与 rules_sync.validate 校验。其余条目不变。",
+  "version": "2026-12-22-第四十六批-VLC卸载残留整目录口径",
+  "note": "第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3416,6 +3416,30 @@
         "F:\\Program Files (x86)\\拇指通科技\\赖子山庄\\laizi_mozit_tmp"
       ],
       "note": "来源：2026-12-22 真机登录后实测。laizi_mozit_tmp 内下载子游戏「青山晃晃.exe」26,485,840B（另有2个0字节占位，子游戏退出后文件未锁定），末段含 tmp 命中缓存守卫 _CACHE_WORDS，8 条盘位/Program Files 写法均通过校验。原拟纳入的 site1（31文件/399KB 当天服务器下发 XML/ini）与 res（136文件/0.45MB 登录下载 gif）末段名不含缓存词，被 _cache_target_bad 判「疑似程序本体目录」整条丢弃（共16条），故本版移出：二者体量小，卸载时由 residue「卸载残留-赖子山庄」dirs 通配整目录覆盖；软件在用时不强行清，避免与本体守卫博弈。明确不删：data（13.4MB 静态资源）、games\\common、games\\lzjj\\lzjjc.exe、plugin/sound 及根目录 exe/dll。照「迅游加速器缓存」安装目录 tmp 先例不设 procs：大厅运行时个别文件被锁由引擎逐项占用跳过，避免整条跳过导致 tmp 清不掉。"
+    },
+    {
+      "name": "卸载残留-VLC media player",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理VLC media player卸载后残留的用户配置目录与Program Files空壳父目录（整目录强删；本体仍在安装或运行时自动跳过）",
+      "exes": [
+        "C:\\Program Files*\\VideoLAN\\VLC\\*.exe",
+        "D:\\Program Files*\\VideoLAN\\VLC\\*.exe"
+      ],
+      "procs": [
+        "vlc",
+        "vlc-cache-gen"
+      ],
+      "dirs": [],
+      "force_dirs": [
+        "$env:APPDATA\\vlc",
+        "C:\\Users\\*\\AppData\\Roaming\\vlc",
+        "D:\\Users\\*\\AppData\\Roaming\\vlc",
+        "C:\\Program Files\\VideoLAN"
+      ],
+      "regs": [],
+      "note": "来源：2026-12-22 本机（WIN-0I0J7NAE7JB）VLC 3.0.24 卸载后实测。官方卸载器已删安装目录 C:\\Program Files\\VideoLAN\\VLC、卸载登记、HKLM\\Software\\VideoLAN、133个 HKLM Classes\\VLC.* ProgID、开始菜单/桌面快捷方式与进程；残留 %APPDATA%\\vlc（vlcrc、vlc-qt-interface.ini、ml.xspf、crashdump 约99KB，含最近播放记录）已实测整目录删除成功；C:\\Program Files\\VideoLAN 为空父目录（0文件，普通令牌删除被拒需提权，工具箱管理员运行可删）。无服务/计划任务/Run启动项，HKCU 无 VideoLAN 键，故不写 regs（本机卸载后注册表已清零，避免空命中废条）。exes 保留安装目录通配作本体保护红线，重装/未卸载时自动跳过。"
     }
   ],
   "updated": "2026-12-22",
