@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-23-第四十七批-讯飞输入法卸载残留",
-  "note": "第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-23-第四十八批-搜狗输入法运行日志缓存",
+  "note": "第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -1063,14 +1063,20 @@
       "group": "cache",
       "kind": "dir",
       "safe": "安全",
-      "desc": "清理搜狗输入法的网页组件缓存与 urlcache（词库、皮肤、账号配置与程序组件不动）",
+      "desc": "清理搜狗输入法的网页组件缓存、urlcache 与 LocalLow 运行日志（词库 sgim_*.bin、models 模型、scd 系统词库、皮肤、剪贴板、账号配置与程序组件不动）",
       "cat": "输入法",
       "dprobe": "SogouInput",
       "paths": [
         "C:\\ProgramData\\SogouInput\\SGCefCache\\SGMyInput\\CefLocalStorage\\Cache",
-        "C:\\ProgramData\\SogouInput\\cache"
+        "C:\\ProgramData\\SogouInput\\cache",
+        "$env:USERPROFILE\\AppData\\LocalLow\\SogouPY\\LOG",
+        "C:\\Users\\*\\AppData\\LocalLow\\SogouPY\\LOG",
+        "D:\\Users\\*\\AppData\\LocalLow\\SogouPY\\LOG",
+        "$env:USERPROFILE\\AppData\\LocalLow\\SogouPY\\logs",
+        "C:\\Users\\*\\AppData\\LocalLow\\SogouPY\\logs",
+        "D:\\Users\\*\\AppData\\LocalLow\\SogouPY\\logs"
       ],
-      "note": "来源：2026-11-24 公司机实测（搜狗输入法 16.10.0.5858）。只写两条精确路径，不加星号、不整目录删；shell_ext、Components、ShiplyUpdate、皮肤资源禁删。旧组件版本残留约 171.5 MB 只列手动候选，不做自动条目。"
+      "note": "来源1：2026-11-24 公司机实测（搜狗输入法 16.10.0.5858）。ProgramData 只写两条精确路径，不加星号、不整目录删；shell_ext、Components、ShiplyUpdate、皮肤资源禁删；旧组件版本残留约 171.5MB 只列手动候选，不做自动条目。来源2：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（同版本 16.10.0.5858，装 D:\\Program Files (x86)\\SogouInput）。LocalLow\\SogouPY\\LOG 为 APP/IME 子目录下按「宿主进程_PID.log」命名的运行日志（234 个 .log 约 306KB，搜狗进程运行中当前写入的文件被占用会被引擎跳过，不影响输入）；LocalLow\\SogouPY\\logs 为 SGTool、userNetSchedule 按 PID 分目录的 log.txt（7 个均 0 字节）。两条均精确到 LOG/logs 子目录，用 $env:USERPROFILE 与 C:\\Users\\*、D:\\Users\\* 覆盖多用户/多盘符，不整目录删；同目录 sgim_*.bin 用户/系统词库、models(约539MB AI/语音模型)、scd(约21.7MB 系统词库)、AllSkin/SkinPreview 皮肤、Clipboard 剪贴板历史、env_backup 配置备份一律不动。ProgramData 两条 CEF/cache 路径本机当前为空（目录仍在），保留供其他机器/版本命中。"
     },
     {
       "name": "迅游加速器缓存",
