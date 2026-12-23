@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-23-第四十八批-搜狗输入法运行日志缓存",
-  "note": "第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-23-第四十九批-QQ输入法缓存",
+  "note": "第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3500,6 +3500,29 @@
         "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\讯飞输入法"
       ],
       "note": "来源：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（讯飞输入法 3.0.1756，火绒应用商店安装，D:\\Program Files (x86)\\iFlytek\\iFlyIME\\3.0.1756，约153MB）。卸载后残留目标：安装目录（esr/phn/x64/resource/cfg/skin，exe 含 iFlyInput、iFlyPlatform、iFlyIMEConnector、iFlyIMEUpdate、iFlyVoice、iFlyHandwriting、iFlyIMEConfig、iFlyIMEStartUp、iFlyIMELoader 等）；%USERPROFILE%\\AppData\\LocalLow\\iFly Info Tek\\iFlyIME（account、dict 自造词 xf_userword.lit 与热词、ossp\\log.db 输入统计、skin、config.kv、iflyImeCfg.xml、top_word.lit，整目录删等同放弃自造词与账号同步）；C:\\ProgramData\\iFly Info Tek\\iFlyIME（iflyImeCfg.xml）；开始菜单 Programs\\讯飞输入法（官网/跨屏输入/设置/卸载/意见反馈/语音悬浮窗 6 个快捷方式）；注册表三个厂商键 HKLM\\SOFTWARE\\WOW6432Node\\iFly Info Tek、HKLM\\SOFTWARE\\iFly Info Tek、HKCU\\SOFTWARE\\iFly Info Tek（键名带空格，非 iFlytek）。实测 iFlyInput.exe、iFlyPlatform.exe 运行中，无 Windows 服务。不写：System32/SysWOW64\\iFlyIME.ime 与 CTF\\TIP 两个 CLSID（系统输入法注册，云端禁写 Windows 路径，由官方卸载器注销）；HKLM\\SOFTWARE\\Classes\\iflyskin.file 皮肤文件关联（官方卸载器清，暂不写 Classes）；HKCU\\...\\CurrentVersion\\Run\\iFlyInput 为输入法正常开机自启，Run 是共享键只能删值不能整键删，由工具箱开机自启动管理处理；%TEMP%\\nss*.tmp 为 NSIS 通用随机解包目录名（非讯飞专属，通配会误删其他 NSIS 安装程序），不写。双重判据：Uninstall 登记项 HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\iFlyIME 已不存在且对应路径不存在才整目录清；本体仍在安装或运行时自动跳过。使用中 LocalLow 词库/账号属用户数据，不做缓存或使用痕迹条目（打字后仅词库与 ossp 统计写入，无独立运行时缓存目录；无 Recent/Prefetch/跳转列表等传统使用历史）。"
+    },
+    {
+      "name": "QQ输入法缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理QQ拼音输入法（QQ输入法）的运行日志、账号网页缓存、安装修复包与安装/更新临时目录（用户词库sgim_ext.bin、输入统计、用户配置、皮肤、表情资源与程序本体不动）",
+      "cat": "输入法",
+      "dprobe": "QQPinyin|QQPY",
+      "paths": [
+        "C:\\ProgramData\\Tencent\\QQPinyin\\log",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\cache",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\Repair",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\Temp",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\update",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\SkinPrew",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\MiniWeb",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\event",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\Pop",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\users\\*\\dict\\Temp",
+        "C:\\ProgramData\\Tencent\\QQPinyin\\users\\*\\dict\\imekernel.log"
+      ],
+      "note": "来源：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（QQ拼音输入法 6.7.6500.400，装 C:\\Program Files (x86)\\Tencent\\QQPinyin\\6.7.6500.400，Publisher=搜狗公司；QQPYService 手动启动且当前停止，QQPYUserCenter/QQPYClipMonitor 运行中）。数据根 C:\\ProgramData\\Tencent\\QQPinyin，用户 AppData（Local/LocalLow/Roaming）下无 QQPinyin 目录。可清（均为纯日志/缓存/安装器临时）：① log 为 QQPYUserCenter 的 http/main 线程日志（约23KB）；② cache 为账号目录下 1 个 .cache 网页/头像缓存（3.4KB，JPEG 头）；③ Repair 内 qqpinyin_setup_1.exe 为腾讯有效签名的 QQPinyin Setup 6.7 完整安装包（56.77MB，安装时落地、当前无占用，属安装修复缓存，删除不影响已装输入法，修复时会重新下载）；④ Temp/update/SkinPrew/MiniWeb/event/Pop 为新版预留空目录（当前 0 文件，精确列目录兜底，引擎清内容保留目录）；⑤ users\\*\\dict\\Temp 为各用户词库下空临时目录；⑥ users\\*\\dict\\imekernel.log 为输入法内核运行日志（两个用户目录各约31-35KB，files 级通配精确匹配，不碰同目录词库）。明确不动：users\\*\\dict\\sgim_ext.bin（每用户约27MB 词库）、sgim_keymap.bin/sgim_punc.bin、CBSQLITE.db、user.config、inputstat.dat（输入统计）、cdictlist*.ini、CandOrder/LevelPoint（候选词顺序/学习数据）、FramePic\\QQFace（用户表情）、FaceImage（1349 个程序自带表情资源约2.95MB）、Skin（AppSkin/ProgramSkin 皮肤配置）、cdict\\s4.qcel 系统词库、handinput.dat 手写模型、安装目录程序本体与 QQPYService 服务。网帖旧版「users\\*\\dict\\Backup 时间戳备份无限堆积」在本机 6.7 版本不存在（两个用户 dict 下均无 Backup 目录），故不写 Backup 规则、也无需引擎保留最新份数；若日后版本复现再按实测补。QQPinyin_Delete 为升级/卸载暂存目录（本机当前 0 项、空目录），软件在用不做卸载残留，暂不列入。注册表 HKCU\\SOFTWARE\\Tencent\\QQPinyin 仅有 cache\\cache0/cache1 运行时事件/账号缓存值（二进制），无专用 MRU 历史键；HKLM\\SOFTWARE\\Tencent\\QQPinyin\\Reboot 为升级重启标记，均不做 trace。本条为 cache/dir 安全条目，无 services 字段；运行中被占用的日志/文件由引擎自动跳过。"
     }
   ],
   "updated": "2026-12-23",
