@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-23-第四十九批-QQ输入法缓存",
-  "note": "第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-23-第五十批-百度手心输入法缓存",
+  "note": "【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3523,6 +3523,60 @@
         "C:\\ProgramData\\Tencent\\QQPinyin\\users\\*\\dict\\imekernel.log"
       ],
       "note": "来源：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（QQ拼音输入法 6.7.6500.400，装 C:\\Program Files (x86)\\Tencent\\QQPinyin\\6.7.6500.400，Publisher=搜狗公司；QQPYService 手动启动且当前停止，QQPYUserCenter/QQPYClipMonitor 运行中）。数据根 C:\\ProgramData\\Tencent\\QQPinyin，用户 AppData（Local/LocalLow/Roaming）下无 QQPinyin 目录。可清（均为纯日志/缓存/安装器临时）：① log 为 QQPYUserCenter 的 http/main 线程日志（约23KB）；② cache 为账号目录下 1 个 .cache 网页/头像缓存（3.4KB，JPEG 头）；③ Repair 内 qqpinyin_setup_1.exe 为腾讯有效签名的 QQPinyin Setup 6.7 完整安装包（56.77MB，安装时落地、当前无占用，属安装修复缓存，删除不影响已装输入法，修复时会重新下载）；④ Temp/update/SkinPrew/MiniWeb/event/Pop 为新版预留空目录（当前 0 文件，精确列目录兜底，引擎清内容保留目录）；⑤ users\\*\\dict\\Temp 为各用户词库下空临时目录；⑥ users\\*\\dict\\imekernel.log 为输入法内核运行日志（两个用户目录各约31-35KB，files 级通配精确匹配，不碰同目录词库）。明确不动：users\\*\\dict\\sgim_ext.bin（每用户约27MB 词库）、sgim_keymap.bin/sgim_punc.bin、CBSQLITE.db、user.config、inputstat.dat（输入统计）、cdictlist*.ini、CandOrder/LevelPoint（候选词顺序/学习数据）、FramePic\\QQFace（用户表情）、FaceImage（1349 个程序自带表情资源约2.95MB）、Skin（AppSkin/ProgramSkin 皮肤配置）、cdict\\s4.qcel 系统词库、handinput.dat 手写模型、安装目录程序本体与 QQPYService 服务。网帖旧版「users\\*\\dict\\Backup 时间戳备份无限堆积」在本机 6.7 版本不存在（两个用户 dict 下均无 Backup 目录），故不写 Backup 规则、也无需引擎保留最新份数；若日后版本复现再按实测补。QQPinyin_Delete 为升级/卸载暂存目录（本机当前 0 项、空目录），软件在用不做卸载残留，暂不列入。注册表 HKCU\\SOFTWARE\\Tencent\\QQPinyin 仅有 cache\\cache0/cache1 运行时事件/账号缓存值（二进制），无专用 MRU 历史键；HKLM\\SOFTWARE\\Tencent\\QQPinyin\\Reboot 为升级重启标记，均不做 trace。本条为 cache/dir 安全条目，无 services 字段；运行中被占用的日志/文件由引擎自动跳过。"
+    },
+    {
+      "name": "百度输入法缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理百度输入法的CEF网页组件缓存、运行日志、空临时目录与页面组件下载包（用户词库、账号与表情收藏、皮肤、配置与程序本体不动）",
+      "cat": "输入法",
+      "dprobe": "BaiduPinyin|baidupinyin",
+      "paths": [
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\VoicePermissionGuide\\cache",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\VoicePermissionGuide\\cache",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\VoicePermissionGuide\\cache",
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Log",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Log",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Log",
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\LogCache",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\LogCache",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\LogCache",
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Temp",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Temp",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\Temp",
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\CacheData",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\CacheData",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\CacheData",
+        "$env:USERPROFILE\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\ClientStat",
+        "C:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\ClientStat",
+        "D:\\Users\\*\\AppData\\LocalLow\\Baidu\\BaiduPinyin\\ClientStat",
+        "$env:APPDATA\\Baidu\\BaiduPinyin\\log",
+        "C:\\Users\\*\\AppData\\Roaming\\Baidu\\BaiduPinyin\\log",
+        "D:\\Users\\*\\AppData\\Roaming\\Baidu\\BaiduPinyin\\log",
+        "$env:LOCALAPPDATA\\Temp\\Baidu\\BaiduPinyin\\Download",
+        "C:\\Users\\*\\AppData\\Local\\Temp\\Baidu\\BaiduPinyin\\Download",
+        "D:\\Users\\*\\AppData\\Local\\Temp\\Baidu\\BaiduPinyin\\Download",
+        "$env:LOCALAPPDATA\\Temp\\Baidu\\BaiduPinyin\\SkinDownload",
+        "C:\\Users\\*\\AppData\\Local\\Temp\\Baidu\\BaiduPinyin\\SkinDownload",
+        "D:\\Users\\*\\AppData\\Local\\Temp\\Baidu\\BaiduPinyin\\SkinDownload"
+      ],
+      "note": "来源：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（百度输入法 6.2.1.18，装 C:\\Program Files (x86)\\Baidu\\BaiduPinyin\\6.2.1.18，Publisher=百度在线网络技术（北京）有限公司；baidupinyin 进程运行中，BaiduPinyinCore 服务手动/停止，HKLM WOW6432Node Run 自启 BaiduPinyin，计划任务 BaiduPinyinUpdate）。主数据在 LocalLow\\Baidu\\BaiduPinyin（注册表 HKCU\\SOFTWARE\\Baidu\\BaiduPinyin 的 AppData 指向此处），Roaming\\Baidu\\BaiduPinyin 仅 log/config，ProgramData\\Baidu\\BaiduPinyin 仅空 UIFrame。可清（均为纯缓存/日志/下载临时，引擎清内容保留目录）：① VoicePermissionGuide\\cache 为 CEF 网页组件缓存（GPUCache\\data_0..3、index、Visited Links，约0.66MB）；② Log/LogCache/Temp(含Clip)/CacheData/ClientStat 当前为空或0字节占位，精确列目录兜底供其他版本/机器命中；③ Roaming\\Baidu\\BaiduPinyin\\log 为 ImeCard/ImeCardService 启动 INFO 日志（2个小文件）；④ %LOCALAPPDATA%\\Temp\\Baidu\\BaiduPinyin\\Download 内 PPage_*.zip 为页面组件下载包（约508KB），SkinDownload 为空下载目录。明确不动：Face 目录（Face\\Recommend 在线表情推荐 hash 命名缓存与 Account\\.common\\CustomFaces\\Recommend 重复，Face\\AddPreview 为内置表情预览程序资源，整目录不删，是否仅清 Recommend 待后续实测可重建后再定）；Account 目录（.common\\dict\\iptdict 下 usr3user/usr3phrase/en_user/cz5cache 等用户词库、CustomFaces\\Favorite 用户收藏表情、user.ini/Status.ini 账号配置）；Resource（dist 皮肤向导网页资源、Info、Preview 皮肤预览）；Scenes 场景配置；dict 表情词库；PocketDocs；根目录 ini/json 配置；安装目录程序本体、C:\\Windows\\SysWOW64\\IME\\BaiduPY 系统 IME、BaiduPinyinCore 服务、Run 自启与 BaiduPinyinUpdate 计划任务（属自启/更新机制，非 cache）。注册表无专用 MRU 历史键，用户词库为 LocalLow 二进制 .bin/.dat，现有 trace 引擎不安全，不做 trace。注意区分仍安装的百度网盘（BaiduNetdisk/BaiduYunKernel/BaiduYunGuanjia/BaiduNetdiskUtility 服务，cat=网盘与下载，另有专属条目），本条路径全部精确到 BaiduPinyin，绝不误写网盘。本条为 cache/dir 安全条目，无 services 字段；运行中被占用文件由引擎自动跳过。"
+    },
+    {
+      "name": "手心输入法缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理手心输入法（360.cn）的在线皮肤预览缓存（用户词库、分类词库、配置、皮肤清单与程序本体不动）",
+      "cat": "输入法",
+      "dprobe": "PalmInput|手心输入法",
+      "paths": [
+        "$env:USERPROFILE\\AppData\\LocalLow\\PalmInput\\Skin\\Cache",
+        "C:\\Users\\*\\AppData\\LocalLow\\PalmInput\\Skin\\Cache",
+        "D:\\Users\\*\\AppData\\LocalLow\\PalmInput\\Skin\\Cache"
+      ],
+      "note": "来源：2026-12-23 本机 WIN-0I0J7NAE7JB 实测（手心输入法 3.3.0.1030，Publisher=360.cn，装 C:\\Program Files (x86)\\PalmInput\\3.3.0.1030，卸载键 HKLM\\SOFTWARE\\WOW6432Node\\...\\Uninstall\\PalmInput；HKCU Run 自启 PalmInputStartUp，计划任务 PalmInputService 每日触发 -extension_host，无独立服务/驱动/进程，无传统 IME 键盘布局注册）。用户数据唯一根 C:\\Users\\Administrator\\AppData\\LocalLow\\PalmInput（无 Local/Roaming/ProgramData 数据目录）。可清：Skin\\Cache 为在线皮肤预览缓存，其下 PreviewS 子目录 32 张 hash 命名 PNG 共约0.52MB（文件时间为安装包自带预览资源），引擎清内容保留 Cache 目录；Skin\\Cache 内仅图片、无配置，皮肤清单 Palminput-skin-list.xml 与 Palminput-skin-default.ini 在 Skin 根目录不受影响。明确不动：Dict 目录（Palminput-pyuser-v3.3.0.1030.pidic 与 Palminput-pyuser-bak.pidic 各4MB 为用户词库及安装时备份、Dict\\Cate 16个分类词库约8.74MB、各系统词库 .pidic）；Config\\Palminput-config.ini；DB\\Palminput.db；Extensions 安装扩展清单；Skin 根目录 ini/xml；安装目录程序本体（Dict/PalmInputCore/Skin/SPMode 及 Extensions\\Guard、Snap）；HKCU Run 与 PalmInputService 计划任务（属自启/扩展宿主机制，非 cache）。注册表 HKLM\\SOFTWARE\\WOW6432Node\\PalmInput 为空键、HKCU\\SOFTWARE\\PalmInput 不存在，无专用 MRU，不做 trace。注意手心为 360.cn 出品，dprobe 用 PalmInput 精确命中，不触碰 360 安全卫士（若安装）的目录与键。本条为 cache/dir 安全条目，无 services 字段。"
     }
   ],
   "updated": "2026-12-23",
