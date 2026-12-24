@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.19-1",
-  "date": "2026-12-19",
+  "version": "2026.12.24-1",
+  "date": "2026-12-24",
   "groups": [
     {
       "name": "看视频/追剧/电影",
@@ -434,6 +434,31 @@
           "name": "极简插件",
           "url": "https://chrome.zzzmh.cn/#/search",
           "desc": "Chrome 插件商店"
+        }
+      ]
+    },
+    {
+      "name": "办公",
+      "items": [
+        {
+          "name": "WPS 在线",
+          "url": "https://www.wps.cn",
+          "desc": ""
+        },
+        {
+          "name": "腾讯文档",
+          "url": "https://docs.qq.com",
+          "desc": ""
+        },
+        {
+          "name": "飞书",
+          "url": "https://www.feishu.cn",
+          "desc": ""
+        },
+        {
+          "name": "石墨文档",
+          "url": "https://shimo.im",
+          "desc": ""
         }
       ]
     }
