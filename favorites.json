@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24-1",
+  "version": "2026.12.24-2",
   "date": "2026-12-24",
   "groups": [
     {
@@ -144,6 +144,21 @@
           "name": "IPTVindex 想看就看",
           "url": "https://www.iptvindex.com",
           "desc": ""
+        },
+        {
+          "name": "free-codecs IPTV Finder",
+          "url": "https://www.free-codecs.com/app/iptv-finder/",
+          "desc": "公开频道检索·在线试播·导出M3U"
+        },
+        {
+          "name": "M3U Finder",
+          "url": "https://www.free-codecs.com/app/m3u-finder/",
+          "desc": "解析粘贴清单·过滤导出"
+        },
+        {
+          "name": "edge-iptv Checker",
+          "url": "https://edge-iptv.app/m3u-checker",
+          "desc": "清单格式与可播性体检"
         }
       ]
     },
