@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-23-第五十一批-百度手心输入法卸载残留",
-  "note": "【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-24-第五十二批-AIDA64卸载残留",
+  "note": "【第五十二批 2026-12-24】新增「卸载残留-AIDA64 Extreme」residue（FinalWire v8.30 卸载后仅留 Program Files\\FinalWire 空安装目录与 aida64help.url 说明外链；注册表/AppData/服务/快捷方式卸载器已清，force_dirs 整目录强删，无 services，safe=安全）。\n【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3645,9 +3645,32 @@
         "PalmInputService"
       ],
       "note": "来源：2026-11-15 本机初版（PalmInput 3.3.0.1030，装 C:\\Program Files (x86)\\PalmInput，99.9MB/84 文件，进程 PalmInputService.exe/PalmInputGuard.exe；本机卸载后自身清得干净，本条为其他版本/异常中断兜底）。2026-12-23 本机 WIN-0I0J7NAE7JB 复测（同版本 3.3.0.1030，Publisher=360.cn）：卸载前用户数据唯一根为 C:\\Users\\Administrator\\AppData\\LocalLow\\PalmInput（Dict 17.62MB，含 pyuser/pyuser-bak 各约4MB 用户词库与 Cate 16 个分类词库约8.74MB；Skin\\Cache\\PreviewS 32 张在线皮肤预览 PNG 约0.52MB；Config\\Palminput-config.ini、DB\\Palminput.db、Extensions 安装 ini；Skin 根目录 ini/xml 清单），无 Roaming/Local/ProgramData/Temp 数据残留；程序目录 C:\\Program Files (x86)\\PalmInput\\3.3.0.1030（Dict 系统词库、PalmInputCore、Skin、SPMode，父目录 Extensions\\Guard\\PalmInputGuard.exe、Extensions\\Snap\\PalmInputSnap.exe）；HKCU Run 自启 PalmInputStartUp，计划任务 PalmInputService（PalmInputService.exe -extension_host，DailyTrigger），HKLM WOW6432Node\\PalmInput 为空键，无传统 IME 键盘布局注册。卸载后本机终检目录/注册表/任务/Run/服务/快捷方式全清，本条为兜底并补 LocalLow 数据根与进程/任务。LocalLow\\PalmInput\\Dict 含用户自造词与分类词库，整目录删等同放弃词库，故 safe=谨慎；Skin\\Cache 预览缓存已由「手心输入法缓存」cache 条目在在用期间清理，本条为卸载后整目录清。不写：HKCU Run PalmInputStartUp 为共享键只能删值不能整键删，由工具箱开机自启动管理处理；无 System32/SysWOW64 系统 .ime 与 CTF\\TIP 注册（Preload d0010804 为无 IME 文件的悬空项，保守保留）；PalmInput 为 360.cn 出品但路径/键精确 PalmInput，不触碰 360 安全卫士。双重判据：Uninstall 登记项 HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\PalmInput 已不存在且对应路径不存在才整目录清；exes/procs 命中（仍在安装/运行）时自动跳过。无 services 字段（PalmInputService 为计划任务而非 Windows 服务，任务名走 tasks 字段）。"
+    },
+    {
+      "name": "卸载残留-AIDA64 Extreme",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "安全",
+      "desc": "清理 AIDA64 Extreme（FinalWire）卸载后遗留的 Program Files 空安装目录与说明外链文件；程序本体、驱动与配置在卸载器执行时已清除，本体仍在安装或运行时自动跳过。",
+      "exes": [
+        "C:\\Program Files*\\FinalWire\\AIDA64 Extreme\\*.exe",
+        "D:\\Program Files*\\FinalWire\\AIDA64 Extreme\\*.exe",
+        "C:\\Program Files*\\FinalWire\\AIDA64 Extreme\\*\\*.exe",
+        "D:\\Program Files*\\FinalWire\\AIDA64 Extreme\\*\\*.exe"
+      ],
+      "procs": [
+        "aida64"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\FinalWire",
+        "C:\\Program Files (x86)\\FinalWire",
+        "D:\\Program Files\\FinalWire",
+        "D:\\Program Files (x86)\\FinalWire"
+      ],
+      "note": "来源：2026-12-24 本机 WIN-0I0J7NAE7JB 实测（AIDA64 Extreme v8.30，Publisher=FinalWire Ltd.，装 D:\\Program Files\\FinalWire\\AIDA64 Extreme，进程 aida64 PID 18712；3 个内核驱动 kerneld-v64.sys/kerneld-x64.sys/kerneld-x64c.sys）。官方 Inno Setup 卸载器卸载后已清除：程序本体与 DLL、语言包、3 个 sys 驱动、HKCU\\SOFTWARE\\FinalWire\\AIDA64（TrialCount/LastUsedBuild）、HKLM Uninstall 登记键 AIDA64 Extreme_is1、桌面与开始菜单 4 个快捷方式；无 AppData/LocalAppData/ProgramData 数据目录、无 Run 自启、无登记服务。唯一残留：D:\\Program Files\\FinalWire\\AIDA64 Extreme 空目录树内剩 aida64help.url（106 字节说明外链），FinalWire 父目录同留，已实测整目录删除成功。dirs 不另列空壳，统一走 force_dirs 整目录强删 FinalWire 父目录；exes 保留安装目录通配作本体保护红线，重装/未卸载时自动跳过。不写 regs（本机卸载后注册表已清零，避免空命中废条）；无 services 字段（内核驱动由卸载器注销，无登记服务）。safe=安全：残留仅空目录与外链说明，不含用户配置、词库或账号数据。"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "groups": [
     {
       "name": "输入法",
