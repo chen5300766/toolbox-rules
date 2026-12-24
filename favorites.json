@@ -136,27 +136,27 @@
           "desc": "直播源录入与生成"
         },
         {
-          "name": "IPTV Link Search",
+          "name": "IPTV 频道检索",
           "url": "https://tonkiang.us",
-          "desc": ""
+          "desc": "按频道名检索直播源"
         },
         {
-          "name": "IPTVindex 想看就看",
+          "name": "IPTVindex 频道库",
           "url": "https://www.iptvindex.com",
-          "desc": ""
+          "desc": "公开频道收录检索"
         },
         {
-          "name": "free-codecs IPTV Finder",
+          "name": "公开频道检索器",
           "url": "https://www.free-codecs.com/app/iptv-finder/",
           "desc": "公开频道检索·在线试播·导出M3U"
         },
         {
-          "name": "M3U Finder",
+          "name": "M3U 清单解析",
           "url": "https://www.free-codecs.com/app/m3u-finder/",
           "desc": "解析粘贴清单·过滤导出"
         },
         {
-          "name": "edge-iptv Checker",
+          "name": "清单可播性体检",
           "url": "https://edge-iptv.app/m3u-checker",
           "desc": "清单格式与可播性体检"
         }
