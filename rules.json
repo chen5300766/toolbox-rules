@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-25-第五十三批-悟空浏览器缓存与残留",
-  "note": "【第五十三批 2026-12-25】新增「悟空浏览器缓存」cache（无限维度 0.0.13，Electron/Chromium 内核，用户数据 %APPDATA%\\wukong-browser；清 Cache/Code Cache/GPUCache/DawnGraphiteCache/DawnWebGPUCache/blob_storage/logs/parfait 日志与 Shared Dictionary\\cache，Local Storage/Cookies/Preferences/词典库等登录态配置不动）；新增「卸载残留-悟空浏览器」residue（官方卸载器已清用户数据/快捷方式/服务，仅留安装目录空壳与 HKCU/HKLM\\ByteDance\\wukong-browser 子键，父键 ByteDance 厂商公共空壳保留不整删，无 services，safe=安全）。\n【第五十二批 2026-12-24】新增「卸载残留-AIDA64 Extreme」residue（FinalWire v8.30 卸载后仅留 Program Files\\FinalWire 空安装目录与 aida64help.url 说明外链；注册表/AppData/服务/快捷方式卸载器已清，force_dirs 整目录强删，无 services，safe=安全）。\n【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-25-第五十四批-向日葵缓存与残留",
+  "note": "【第五十四批 2026-12-25】新增「向日葵缓存」cache（Oray/AweSun，远程控制组；清安装/运行日志、上报埋点库、图片缓存，账号配置/传文件目录/WebView2 登录态凭据不动，WebView2 缓存随残留条目卸载后整目录清）；新增「卸载残留-向日葵远程控制」residue（卸载后留安装目录空壳、Roaming/ProgramData 用户数据、WebView2 整棵数据与 Oray 专属注册表子键，父键 Oray 公共壳保留不误伤花生壳；残留服务 SunloginService 不写 services 字段，需另行手动注销；safe=谨慎）。\n【第五十三批 2026-12-25】新增「悟空浏览器缓存」cache（无限维度 0.0.13，Electron/Chromium 内核，用户数据 %APPDATA%\\wukong-browser；清 Cache/Code Cache/GPUCache/DawnGraphiteCache/DawnWebGPUCache/blob_storage/logs/parfait 日志与 Shared Dictionary\\cache，Local Storage/Cookies/Preferences/词典库等登录态配置不动）；新增「卸载残留-悟空浏览器」residue（官方卸载器已清用户数据/快捷方式/服务，仅留安装目录空壳与 HKCU/HKLM\\ByteDance\\wukong-browser 子键，父键 ByteDance 厂商公共空壳保留不整删，无 services，safe=安全）。\n【第五十二批 2026-12-24】新增「卸载残留-AIDA64 Extreme」residue（FinalWire v8.30 卸载后仅留 Program Files\\FinalWire 空安装目录与 aida64help.url 说明外链；注册表/AppData/服务/快捷方式卸载器已清，force_dirs 整目录强删，无 services，safe=安全）。\n【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -3744,9 +3744,81 @@
         "D:\\Program Files (x86)\\ByteDance\\wukong-browser"
       ],
       "note": "来源：2026-12-25 本机实测（悟空浏览器 0.0.13，发行商无限维度，Electron/Chromium 内核，装 D:\\Program Files\\ByteDance\\wukong-browser\\0.0.13，进程 wukong-browser.exe）。官方卸载器已自清：%APPDATA%\\wukong-browser 用户数据、卸载登记项、桌面/开始菜单快捷方式、Local/LocalLow、ProgramData、Temp、服务与计划任务。残留：安装目录空壳 D:\\Program Files\\ByteDance\\wukong-browser（0 文件）；HKCU/HKLM\\SOFTWARE\\ByteDance\\wukong-browser 子键已删，父键 ByteDance 为厂商公共空壳保留，不整键删除以免误伤其他字节系软件。无自有服务，residue 不带 services 字段。"
+    },
+    {
+      "name": "向日葵缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "desc": "清理向日葵远程控制的运行/安装日志、上报埋点库与图片缓存；账号配置、远程文件接收目录、登录态与 WebView2 凭据不动",
+      "cat": "远程控制",
+      "dprobe": "Oray|AweSun|Sunlogin",
+      "paths": [
+        "C:\\ProgramData\\Oray\\AweSun\\log",
+        "$env:APPDATA\\Oray\\AweSun\\log",
+        "C:\\Users\\*\\AppData\\Roaming\\Oray\\AweSun\\log",
+        "D:\\Users\\*\\AppData\\Roaming\\Oray\\AweSun\\log",
+        "$env:APPDATA\\Oray\\AweSun\\AweSunReport",
+        "C:\\Users\\*\\AppData\\Roaming\\Oray\\AweSun\\AweSunReport",
+        "D:\\Users\\*\\AppData\\Roaming\\Oray\\AweSun\\AweSunReport",
+        "$env:APPDATA\\AweSun\\libCachedImageData.json",
+        "C:\\Users\\*\\AppData\\Roaming\\AweSun\\libCachedImageData.json",
+        "D:\\Users\\*\\AppData\\Roaming\\AweSun\\libCachedImageData.json"
+      ],
+      "note": "来源：2026-12-25 本机 WIN-0I0J7NAE7JB 实测（向日葵远程控制 AweSun/Oray，装 D:\\Program Files\\Oray\\AweSun，进程 AweSun.exe/awesun_guard.exe，服务 SunloginService，WebView2 内嵌浏览器）。可清：ProgramData\\Oray\\AweSun\\log 安装/驱动日志（install-driver.*.log）；Roaming\\Oray\\AweSun\\log 运行日志（shell.log）；Roaming\\Oray\\AweSun\\AweSunReport 上报埋点库（q05_operate_datas.db）；Roaming\\AweSun\\libCachedImageData.json 图片缓存。明确不动：accounts 账号目录、各 hive 配置与广告配置、FileTransferFiles 远程传文件接收目录、WebView2 内 Cookies/Trust Tokens/Login Data/Local·Session Storage/History/Web Data/Preferences/Vpn Tokens 等登录态与凭据。WebView2 的 Cache/Code Cache/GPUCache/Dawn/Shader 缓存位于 Webview2\\<用户>\\<版本hash>\\EBWebView 下，hash 层级未做通配验证，本条目不拆分，整棵 WebView2 数据随「卸载残留-向日葵远程控制」条目卸载后整目录清除。"
+    },
+    {
+      "name": "卸载残留-向日葵远程控制",
+      "group": "residue",
+      "kind": "residue",
+      "safe": "谨慎",
+      "desc": "清理向日葵远程控制（AweSun/Oray）卸载后残留的安装目录空壳、Roaming/ProgramData 用户数据、WebView2 整棵数据与 Oray 专属注册表子键；整目录删等同放弃账号登录态，本体仍在安装或运行时自动跳过",
+      "exes": [
+        "C:\\Program Files*\\Oray\\AweSun\\*.exe",
+        "D:\\Program Files*\\Oray\\AweSun\\*.exe",
+        "C:\\Program Files*\\Oray\\AweSun\\*\\*.exe",
+        "D:\\Program Files*\\Oray\\AweSun\\*\\*.exe"
+      ],
+      "procs": [
+        "awesun",
+        "awesun_guard",
+        "sunloginclient"
+      ],
+      "dirs": [
+        "C:\\Program Files\\Oray",
+        "D:\\Program Files\\Oray",
+        "C:\\Program Files (x86)\\Oray",
+        "D:\\Program Files (x86)\\Oray",
+        "$env:APPDATA\\Oray",
+        "C:\\Users\\*\\AppData\\Roaming\\Oray",
+        "D:\\Users\\*\\AppData\\Roaming\\Oray",
+        "$env:APPDATA\\AweSun",
+        "C:\\Users\\*\\AppData\\Roaming\\AweSun",
+        "D:\\Users\\*\\AppData\\Roaming\\AweSun"
+      ],
+      "regs": [
+        "HKCU:\\SOFTWARE\\Oray\\AweSun",
+        "HKLM:\\SOFTWARE\\Oray\\AweSun",
+        "HKLM:\\SOFTWARE\\Oray\\SunLogin"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\Oray",
+        "D:\\Program Files\\Oray",
+        "C:\\Program Files (x86)\\Oray",
+        "D:\\Program Files (x86)\\Oray",
+        "C:\\ProgramData\\Oray",
+        "C:\\ProgramData\\OrayClient",
+        "$env:APPDATA\\Oray",
+        "C:\\Users\\*\\AppData\\Roaming\\Oray",
+        "D:\\Users\\*\\AppData\\Roaming\\Oray",
+        "$env:APPDATA\\AweSun",
+        "C:\\Users\\*\\AppData\\Roaming\\AweSun",
+        "D:\\Users\\*\\AppData\\Roaming\\AweSun"
+      ],
+      "note": "来源：2026-12-25 本机 WIN-0I0J7NAE7JB 实测（向日葵远程控制 AweSun/Oray，装 D:\\Program Files\\Oray\\AweSun，进程 AweSun.exe/awesun_guard.exe/agent/itmprc，服务 SunloginService Manual/Stopped，无计划任务；两条卸载登记 Oray AweSun RemoteClient、Oray Sunlogin RemoteClient）。官方卸载器已自清：程序本体、Local/LocalLow\\Oray、两条卸载登记、进程、计划任务、快捷方式。卸载后实测残留：① 空壳目录 D:\\Program Files\\Oray；② Roaming\\Oray\\AweSun 空壳、Roaming\\Oray 父空壳；③ Roaming\\AweSun\\libCachedImageData.json；④ ProgramData\\Oray\\AweSun 空壳；⑤ ProgramData\\Oray\\Webview2 整棵 WebView2 数据（约 4.4MB，含缓存与 Cookies/Trust Tokens/Login Data/Local·Session Storage/History/Web Data/Preferences/Vpn Tokens 登录态）；⑥ ProgramData\\OrayClient\\sensors（datas/distinct）；⑦ 注册表 HKCU\\Software\\Oray\\AweSun\\AweSun、HKLM\\Software\\Oray\\AweSun\\AweSun（含 clientId/secret/machine_code 凭据）、HKLM\\Software\\Oray\\AweSun\\AweSun\\PackageInfo、HKLM\\Software\\Oray\\SunLogin\\SunloginClient\\AccessInfo。隔离红线：父键 HKCU/HKLM\\SOFTWARE\\Oray 为 Oray 厂商公共壳（花生壳等同属 Oray），本条 regs 仅精确到 Oray\\AweSun、Oray\\SunLogin 子键，不整键删除 Oray 父目录/父注册表键，避免误伤其他 Oray 产品。不写 services 字段：残留服务 SunloginService 按铁律不进 residue services（服务名不在客户端白名单会致整条被丢弃）；该服务 PathName 指向已删除的 OldAweSun.exe，属空服务，需在服务管理中另行手动注销，规则不自动处理服务。双重判据：Uninstall 登记项已不存在且对应路径不存在才整目录清；exes/procs 命中（仍在安装/运行）时自动跳过。safe=谨慎：整目录删除 WebView2 与 Roaming 数据等同放弃账号登录态与本机凭据。"
     }
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "groups": [
     {
       "name": "输入法",
