@@ -1,16 +1,15 @@
 {
-  "version": "2026-12-24",
+  "version": "2026-12-25",
   "proxies": [
+    "github-proxy.lixxing.top",
+    "ghproxy.imciel.com",
+    "tvv.tw",
+    "gh-proxy.com",
+    "wget.la",
+    "xsadwsd.kdns.fr",
     "ghm.078465.xyz",
     "gh-proxy.org",
-    "gh-proxy.com",
-    "ghp.keleyaa.com",
-    "fastgit.cc",
-    "github.boki.moe",
-    "tvv.tw",
-    "github.ednovas.xyz",
-    "wget.la",
-    "github-proxy.lixxing.top",
-    "gh.chjina.com"
+    "ghproxy.link",
+    "fastgit.cc"
   ]
 }
