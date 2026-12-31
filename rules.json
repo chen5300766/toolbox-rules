@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "2026-12-31-第七十三批-5款PF盘位对称兜底13路径",
-  "note": "【第七十三批 2026-12-31 公司机口径：C/D 六根全覆盖，畅哥要求对称兜底】\n- 仅给既有 residue 条目补 C/D × Program Files / Program Files (x86) 具名目录与 exe 探针，共 13 条：爱奇艺 D 盘 exe 1；rlplayer 64 位 Program Files 目录 2；豆包输入法 x86 force_dirs 2；QQ游戏 D 盘 PF/PF(x86) force_dirs 2；稿定设计 x86 的 exes/dirs/force_dirs 各 2（合计6）。\n- 不新增条目；Users 不动（爱奇艺/豆包/QQ游戏 本就 $env+C/D Users 三件套，稿定为 C/D Users 通配加本机字面，rlplayer 为纯安装目录无用户数据，不臆造）；ProgramData/注册表/services/groups 均不动；Common Files 等系统共享目录不做跨盘对称。\n- D 盘与非实际安装的 PF 位是按畅哥确定口径做的存在性兜底，非本轮真机实测；目录不存在时扫描不命中，不影响已装在 C 盘的清理。\n\n【第七十二批 2026-12-31 公司机 WIN-0I0J7NAE7JB 卸后实测拟稿（待畅哥授权上传）】\n- 新增 cache 4 条：360录屏日志与缓存、傲软录屏日志缓存、浩辰CAD日志与GPU缓存、光影看图安装临时文件；\n- 新增 trace 1 条：傲软录屏录制截图使用痕迹（仅列表 XML，不删 D:\\ApowerRECData 成品）；\n- 修订 residue 4 条：[38]360 补旧名 Caplayer/进程/PF 兜底，[103]傲软补 PF 产品空壳/ProgramData/进程/exes/HKCU，[100]光影补 PF 产品目录兜底（ProgramData 共享归迅雷[108]），[104]浩辰补 PF 版本目录/exes/HKLM 两键（维持谨慎，许可是否自动清待畅哥定）；\n- 盘位：PF force_dirs 按 C/D × Program Files / Program Files (x86) 四字面，Users 按 $env+C/D Users 通配三件套，ProgramData 仅按有实测/安装来源的具体产品子目录做 C/D 具名（D:\\ProgramData 为软件自建根、非系统 %ProgramData%，不整删根）；本轮真机仅 C 盘，D 盘为六根口径兜底非实测；共享厂商父目录不整删。\n- 未实测不编造：360 录制痕迹受付费墙限制、浩辰图纸 MRU 未开图未产生、光影无私有 MRU（系统 Recent/跳转列表不写）。\n\n【第七十批 2026-12-31 新增：正版 PotPlayer(DAUM) 播放历史注册表痕迹（items 158→159）】\n- 应畅哥要求，将 1.0.7 内置原混合条目「PotPlayer播放历史」拆分：①新增云端 trace「PotPlayer播放历史使用痕迹」（group/kind=trace，safe=谨慎），仅清 16 个注册表历史/URL 键（HKCU\\Software\\DAUM\\PotPlayerMini64 与 PotPlayerMini 下各 8 个：RememberFiles/SimpleOpen/PotUrlOpen/UrlHistory/_UrlCookie/_UrlHeader/_UrlReferer/_UrlUserAgent；删值保键、播放器自动重建，不碰 Settings/Positions 配置、播放进度与媒体文件），名称符合云端后缀白名单，联网后同名覆盖内置；②Program Files 安装目录下 Playlist\\*.dpl 播放列表文件因云端 trace 禁程序目录文件，拆为内置「PotPlayer播放列表文件」仅内置、不下发；rlplayer=Pot超级播放器（套壳，非 DAUM 正版）的安装目录 history.dat/日志同样仅内置。\n- 键名据 2026-11-23 家庭机正版 PotPlayer-64 bit 26.10.21.0（DAUM）真机注册表核对，本次拆分未改键集合；本条目挂 groups「视频类」组。\n- 校验：家庭机 Python314 rules_sync.validate（schema=1）基线 158 条 dropped=0，候选 159 条 dropped=0、err=''，新条目进入同名覆盖名单；上传走 GitHub chen5300766/toolbox-rules main 网页覆盖根 rules.json，传后 raw 加时间戳回读字节/JSON/items=159。\n\n【第六十九批补充 2026-12-30：修复两条历史缓存路径重复反斜杠】\n- 应畅哥要求，本批一并规范化「猿编程AI缓存」「B站缓存」路径字段中、路径中间连续出现的反斜杠，折叠为单个分隔符；只改写法，不改变目标目录与清理范围；UNC 开头的两个反斜杠保留。其余历史条目本次不改动。\n\n【第六十九批 2026-12-30 新增：芒果TV/Thunderbird 运行期缓存规则（items 156→158）】\n- 应畅哥要求补“深度清理-缓存”分类（不是卸载残留）：\n  ①新增 cache「芒果TV缓存」(cat=视频类，groups「视频类」挂名)：仅清 %APPDATA%\\MGTV 下实测的 cef_temp/logs/previewbox/p2p 等可重建缓存、预览图与日志，不碰登录态、下载内容与配置；mgds（疑似P2P/下载数据）、plugin_player（播放插件组件）性质未定，暂不纳入安装态缓存（卸载场景由「卸载残留-芒果TV」force_dirs 整目录覆盖）；芒果已卸载，安装态路径待重装真机复核。\n  ②新增 cache「Thunderbird缓存」(cat=邮件客户端，复用组内既有空挂名)：Local 的 cache2/startupCache，与 Roaming 下 shader-cache/crashes/minidumps/Crash Reports/Pending Pings/datareporting/saved-telemetry-pings 等缓存、崩溃转储与遥测临时目录；不碰密码库/地址簿/证书/历史/cookies/邮件/账号设置（这些在卸载后由「卸载残留-Thunderbird」谨慎级 force_dirs 整删）。\n- 显示口径：客户端仅在扫描到 Size/Count>0 时渲染条目；两软件当前已卸载且缓存已清，本机扫描为 0 不显示属正常，规则面向安装态与其他机器。\n- 校验：家庭机 Python314 rules_sync.validate 期望 0 dropped；上传走 GitHub 网页覆盖根 rules.json，传后 raw 加时间戳回读哈希/version/items=158。\n\n【第六十八批 2026-12-30 新增：Thunderbird 卸载残留补全 + 芒果TV空壳补登（items 155→156）】\n- 应畅哥“邮箱云端没补全，把它补全”“芒果卸载后的空文件夹也列进去”，家庭机卸载芒果TV 8.0.14 与 Thunderbird 145.0 后只读复扫，并经畅哥本人在工具箱清理验证：\n  ①新增「卸载残留-Thunderbird」residue（云端同名覆盖内置 cleaner.py 条目，含内置全部目标）：程序四盘位、Local cache2/startupCache 与 Local 整根、Roaming 纯缓存/崩溃子目录、Roaming\\Mozilla\\Thunderbird 空壳、ProgramData\\Mozilla-<GUID> 安装器残留、HKLM/HKCU 专属注册表键；MozillaPlugins 下第三方插件（360/WPS/聚力）与 Mozilla 父键不碰。Roaming\\Thunderbird 15.44MB 账号配置区（密码库/地址簿/证书/历史，无邮件正文 Mail/ImapMail）已经畅哥 2026-12-30 明确「卸载后任何文件、文件夹、注册表全部删除」，本批采用彻底版 force_dirs 整删（safe=谨慎，不可逆）。\n  ②修订「卸载残留-芒果TV」（不增 item）：补 C/D 盘 Program Files (x86)\\MGTVPCC 两个完全空壳、%APPDATA%\\芒果桌宠 空目录的 force_dirs 实名/镜像与 Program Files* dirs 兜底；原有 Roaming\\MGTV 整目录 force_dirs 保留（本机 73.1MB 已被工具箱命中清理）；HKLM\\SOFTWARE\\WOW6432Node\\mgtv 专属注册表键已按畅哥要求补入 regs 整键删除。\n- 校验：家庭机官方 rules_sync.validate（Python314，schema=1）合并后 156 条，新增 dropped=0；上传走 GitHub 网页覆盖根 rules.json（文件名必须 rules.json），传后 curl raw 加时间戳回读 JSON/version/items/SHA256。\n\n【第六十七批 2026-12-30 新增：据 1.0.5/1.0.6 内置现成规则补登 9 条软件缓存（items 146→155）】\n- 应畅哥“云端 31 个仅卸载残留族，按 1.0.5/1.0.6 现有内置能补的缓存/痕迹补一下”要求，从两版出厂 cleaner.py 静态提取同名 cache/dir 条目，与第六十六批逐条比对、去重后补登 7 族 9 条（均 group=cache/kind=dir/safe=安全，cat 取云端白名单，名称与 groups 原有空挂名一致自动挂载，groups/engine 不变）：\n  ①Kimi缓存（AI工具，42 路径，procs Kimi/kimi-code/Kimi Work，dprobe Kimi）；②企业微信缓存（聊天通讯，36，WXWork）；③好压缓存（压缩解压，12，HaoZip）；④火萤视频桌面缓存（壁纸与桌面美化，6，Huoying；与第六十六批“卸载残留-火萤视频桌面”互补，本条清运行期缓存/日志）；⑤纳米AI缓存（AI工具，30，Namiwork/nami-crash-uploader/NamiFileDropInjector）；⑥虎牙直播缓存（直播类，12，Huya/HuyaClient/HuyaLive/HuyaSvc）；⑦讯飞星火缓存（AI工具，27，SparkDesk/iflytek）；⑧讯飞听见缓存（办公文档，48，iflyrec）；⑨讯飞输入法缓存（输入法，12，iFlyIME）。共 225 条 $env:APPDATA + C/D 盘 Users\\* 镜像路径，全在用户 AppData 下、无 Program Files 程序本体目录；与云端现有 paths 规范化零交集。\n- 不重复/不纳入：手心输入法缓存、向日葵缓存（第五十/五十四批已有同名）、迅捷PDF转换器缓存（第六十三批已有且为更新版，16 条路径重叠）不补；PotPlayer播放历史/Pot超级播放器痕迹(rlplayer) 按畅哥指示走内置、不补云端；爱奇艺旧版内核为 versioned 特殊类型（强制 pointer 版本指针文件、paths 不许通配），旧内置条目缺 pointer 且软件已卸载无法实证，暂缓；鲁大师缓存属主程序 Ludashi，非本批“鲁大师AI办公 LdsAIOffice”，对照不纳入。其余 20 个仅残留族两版内置亦无 cache/trace，维持 residue，不按安装路径反推。\n- 校验：官方 rules_sync.validate（2026-12-29 快照，schema=1）合并后 155 条，候选 9/9 通过、零新增 dropped；基线 62 条 dropped 均为 Linux 云机未展开 $env: 导致的 residue force_dirs“层级过浅”环境假阳性，与本批无关。局限：9 条为历史内置规则原样迁移，对应软件多已卸载，未经本轮卸载后真机复测，各 item.note 已标注来源；上传后 curl raw 加时间戳回读 JSON/version/items/哈希。\n\n【第六十六批 2026-12-30 新增：火萤视频桌面/精灵壁纸 缓存与卸载残留（items 143→146）】\n- 应畅哥“卸载了就什么都不留、不做谨慎级”口径，新增 3 条（group/kind 合规、safe=安全）：\n  ①「卸载残留-火萤视频桌面」residue：2026-12-30 家庭机实测 5.2.5.9（北京众纳鑫海网络技术有限公司，风险软件，被火绒主动防御拦截）。官方卸载后残留 %LOCALAPPDATA%\\WPEside 2.10MB 桌面组件（WPEside.exe、HYDeskBand_New.dll、HYDeskBand64_New.dll、res\\fastside_res.zip）、空安装根 D:\\Program Files (x86)\\WPengine、右键菜单 CLSID {96BABF4F-7C38-4885-B407-3800F461669B}（ShowHideExtName Class，InprocServer32 指向已删 HyDTMenu64.dll）及 ContextMenuHandlers 挂载、ProgID ShowExtName.ShowHideExtName(.1)、TypeLib {4A984ACA-E360-4F0A-999C-69070E730910}、AppID {F877D5B3-D310-49C3-8F7E-44772FFD7091}、TEMP\\WPEinst.exe 卸载副本；regs 12 项覆盖多视图卸载键/软件键/Classes，dirs+force_dirs 多盘位兜底；无服务/计划任务。HKCU Run 自启 HYLite 与卸载键官方已删；共享 Run 键受引擎禁区保护不写 regs，失效启动项走内置「注册表清理-失效启动项」。\n  ②「精灵壁纸缓存」cache/dir（cat=壁纸与桌面美化，dprobe=jinglingwp）：实测 1.0.32（海南聚火科技）在用时 %LOCALAPPDATA%\\jinglingwp 29.16MB（vip\\webcache 9.40MB、wp\\webcache 19.76MB）与 %APPDATA%\\jinglingwp\\log，共 9 条去盘化路径，只清内嵌网页缓存与日志，不碰配置、登录态与已下载壁纸。\n  ③「卸载残留-精灵壁纸」residue：官方 Win32 卸载后安装目录已删（9 个 DLL/EXE 排入 PendingFileRenameOperations 重启删除）、服务 jlwpserver 已删（sc query 1060）、三处 AppData/ProgramData 与卸载键/软件键/公共开始菜单组已清；本条补安装目录、三处数据目录、6 项卸载/软件注册表键与 force_dirs 兜底。残留 HKCU Run 值 jinglingwp（指向已删 jlwp.exe）由内置「失效启动项」清理；MSIX 包 JinglingWallpaper_1.0.0.0_x64__7hjh0t0ejnr4j 引擎无 Appx 动作字段，不在本规则声明，须先在「设置-应用」或工具箱商店应用面板卸载，Packages 数据容器随包处理；jlwpserver 已删且不在 services/delete_services 白名单，不写服务字段。\n- 本批仅云端 rules.json 热更新，不重新打包 exe；上传走 GitHub 网页覆盖根 rules.json（本地文件名必须 rules.json），传后 JSON 回读 + SHA256 核对。\n\n【第六十五批 2026-12-30 修订：加回必剪卸载残留（卸载即全清口径）】\n- 应畅哥“卸载了就什么都不留、不做谨慎级”的明确要求，新增「卸载残留-必剪」(group=residue/kind=residue/safe=安全)：\n  force_dirs 整删 %APPDATA%\\BCUT（mod AI模型/运行时约364MB + Cache）与 %LOCALAPPDATA%\\BCUT（含 aid_draft 草稿工程、封面与账号库，已明确不可恢复仍整删）；\n  保留 exes/procs/dirs 作为在装保护与本体目录兜底；无 services（实测无服务残留），regs 实测已清故留空、不写空挂注册表项。\n- 本批其余内容（缓存/痕迹全量去盘化＋「必剪缓存」1 条）不变；items 142 → 143。\n- 上传仍走 GitHub 网页覆盖根 rules.json（文件名必须 rules.json），传后 curl raw 加时间戳回读 JSON/version/items/哈希。\n\n【第六十五批 2026-12-30 待传稿】\n1) 全量缓存/使用痕迹去安装盘化（仅 cache/trace，不动 residue 卸载残留）：\n   - 25 处写死 C:\\ProgramData 改为 $env:ProgramData；37 处写死 C:\\Users\\Administrator\\AppData 按 Roaming/Local 改为 $env:APPDATA/$env:LOCALAPPDATA；\n   - 其中 39 处与同条目已有 $env:/C:\\Users\\* 镜像等价，属冗余写死路径，予以删除（引擎运行时本就按展开路径去重，实际覆盖不变）；净替换 23 处。\n2) 保留的多盘通配（非写死单盘，规则层最优）：Program Files* 下安装目录内缓存 28 处、C~F 盘软件自定义根（Anaconda3/Miniconda3/xunyou/Tencent\\QQGame/HappyDDZ/GameAssistData）38 处；此类缓存位于安装/数据目录，无系统环境变量可替代多盘枚举，进一步动态化需引擎按 Uninstall InstallLocation/进程路径/快捷方式探测，归后续版本真机实测。\n3) 新增「必剪缓存」1 条（仅缓存目录，$env:APPDATA\\BCUT\\Cache 及 C/D 用户镜像）；必剪卸载残留条目本批不加入（草稿已备份），Local\\BCUT 含草稿与账号库，未写入删除。\n4) 云端规则只做同名覆盖内置；residue 条目仍保留在装保护（exes/procs/Uninstall），本批未改其口径。\n\n===== 以下为第六十四批及更早历史 note（原样保留）=====\n【第六十四批 2026-12-30】在第六十三批 141 项基础上补登 3 个卸载后实测残留目录（不新增 item，更新 2 条 residue）：①「卸载残留-PDF转换编辑器」补 %LOCALAPPDATA%\\PDFConverter（10.5KB/38 文件，FileWatcherApp/UiCulture/frequency.json）与联想联运渠道 %LOCALAPPDATA%\\windows.netpower.pdfConvert_LenovoIntermodal（12.7KB/40 文件，Stores\\ABTests/abUninstallCoupons）；②「卸载残留-迅捷PDF编辑器」补联想版 %LOCALAPPDATA%\\迅捷PDF编辑器(联想版)（73B/history.dat）。均为公司机 WIN-0I0J7NAE7JB 2026-12-30 卸载后只读复扫实测；C/D 用户镜像走 dirs 通配，当前用户 $env 路径同时入 force_dirs。空厂商父目录/父键（C/D:\\Program Files (x86)\\Netease、HKLM\\SOFTWARE\\武汉网幂科技有限公司）因可能含同厂商其他产品，不写通用整删；Roaming\\迅捷PDF编辑器v2.0使用手册.pdf 为用户文档，不纳入残留规则。items 仍 141，groups/engine 不变。\n【第六十三批 2026-12-30】新增 10 条云端规则＝6 卸载残留＋3 缓存＋1 使用痕迹（公司机 WIN-0I0J7NAE7JB 当日安装后卸载复扫实测；卸载前/后快照留档 F:\\ctk_residue_test\\snapshot_pdf_before_uninstall_20261230.txt 与 snapshot_after_uninstall_20261230.txt）：【残留6条】①卸载残留-网易邮箱大师（5.8.1.1011，系统级 D:\\Program Files (x86)\\Netease\\MailMaster，卸载后留 DCE6.tmp/Shell DLL 与 HKLM\\SOFTWARE\\WOW6432Node\\Netease\\Mailmaster 键，Local 数据库目录卸载器已清，safe=谨慎）；②卸载残留-阿里邮箱（AliMail 2.17.17，用户级且装在 D:\\Users\\*\\AppData\\Local\\Programs\\AliMail，残留 Roaming\\alimail-standard 8.9MB、Local\\alimail-standard-updater 128.3MB 与用户级安装空壳，无厂商键，safe=谨慎）；③卸载残留-PDF转换编辑器（5.17.1.0 武汉网幂，Roaming\\PDFConvert 与 HKLM\\SOFTWARE\\武汉网幂科技有限公司\\PDF转换编辑器）；④卸载残留-PDF转换阅读器（6.0.0.2 pdfcvt，Program Files (x86)\\pdfcvt 改名 _del 残留、HKCU\\SOFTWARE\\pdfcvt、失效 CLSID {7403DF09-1EDA-46A4-966F-F7F4A5AADA4F} 指向已删 pcofplugin64.dll）；⑤卸载残留-迅捷PDF编辑器（联运版 2.2.1.211 上海互盾，程序与数据目录已删，仅 HKCU\\SOFTWARE\\XunjiePDFEditor 空键）；⑥卸载残留-迅捷PDF转换器（联运版 9.1.5.211 Electron，残留 Roaming\\xunjie-pdfconvert 34MB，ProgramData\\xunjie-pdfconvert 与 electron-pdfconvert 已被卸载器清除，规则作兜底，无注册表键）。6 条均无 services/tasks；exes/procs 作本体保护、在用自动跳过；force_dirs 仅显式路径，C/D Users 通配镜像走普通 dirs。【缓存3条】⑦网易邮箱大师缓存（卸载前目击 Local\\Netease\\MailMaster 下 logs/dumps，数据目录卸载后已被删，面向装回后运行期清理）；⑧阿里邮箱缓存（alimail-standard 实测 Cache 6.2MB 及 Code Cache/GPUCache/Dawn*/blob_storage/crashDumps/logs，保留 Network 登录态、Local Storage、Preferences 与词典）；⑨迅捷PDF转换器缓存（与内置 cleaner.py 同名，云端同名覆盖：完整保留旧版 XunjiePDF/iskysoft 的 Cache/logs/Service Worker 路径，新增联运版 xunjie-pdfconvert 实测 Cache 28MB/Code Cache 4.5MB/GPUCache/DawnCache/blob_storage；排除登录态与本地存储）。⑦⑧⑨名称与 groups「邮件客户端」「办公文档」原空挂名完全一致，自动挂载。【使用痕迹1条】⑩PDF转换编辑器使用痕迹（trace，files 通配清 RecentlyOpenedFile 最近清单与 CurrentTxtsLocation 位置记忆，不碰 PDF 文档与配置 ini）。其余 5 款无专属历史键/文件残留：系统 Recent/RecentDocs/Prefetch/跳转列表由通用痕迹条目覆盖，Electron 类历史随 residue 数据目录整清，不臆造专属 trace。【局限】软件均已卸载，cache 路径依据卸载前目录结构与卸载后残留子目录实测，未做运行期缓存清理验证。items 131→141，groups/engine 不变。\n【第六十一批 2026-12-29】新增云端同名覆盖「卸载残留-阿里旺旺」residue（内置 cleaner.py 同名块同步修正，1.0.7 第十九次同版包已含）：摘除阿里巴巴共用保护组件 AlibabaProtect 的全部删除目标（原 4 条 C/D 盘 Program Files* 下 AlibabaProtect 目录、HKLM\\SOFTWARE\\WOW6432Node\\AlibabaProtect 注册表键与 AlibabaProtect 进程），该组件可能被淘宝/支付宝/钉钉等其他阿里系软件共用，避免误删；仅保留 AliWorkbench（阿里旺旺/千牛）专属 Exes 11、Procs=AliWorkbench、安装目录与 AppData 目录、3 个 AliWorkbench 注册表键。云端按校验器口径转写：实名 C/D 盘 Program Files 与 Program Files (x86) 目录、$env:LOCALAPPDATA/APPDATA 与 C/D 盘 Users\\*\\AppData 镜像走 force_dirs，C/D 盘 Program Files* 通配安装目录走普通 dirs 兜底；AliUpdater 计划任务不在云端 tasks 白名单（仅 QQ浏览器/WPS），云端条不声明 tasks，交官方卸载器/系统任务计划程序，内置离线快照仍保留该任务名。本机未安装任何阿里系软件，该条本机 0 命中、属卸载后机会型规则。其余 130 条 items 与 groups/engine 不变（items 130→131）。\n【第六十批 2026-12-29】腾讯手游助手（GameAssist，含腾讯手游助手安卓模拟器）两条由内置规则转为云端唯一维护：①「腾讯手游助手缓存」cache（实测54条缓存/日志/更新包路径、6个进程，cat=游戏平台，登录态与配置不动）；②「卸载残留-腾讯手游助手」residue 按本机 2026-12-29 卸载后实测“三尾巴”兜底：空壳安装目录（四盘 Program Files*\\GameAssist、Program Files (x86)*\\GameAssist 与多账户 Users 镜像走 force_dirs，Program Files* 通配与 E/F 盘 Users 镜像走普通 dirs）、Roaming\\Tencent\\GameAssist 下 db 数据目录、孤儿服务 GameAssistService（新增 delete_services 字段：仅 residue 条目可用、白名单仅放行 GameAssistService，扫描时复核服务存在且其 exe 已不存在才判孤儿，管理员权限下 Stop 轮询后 sc.exe delete 并以注册表键+Get-Service 双核验；本条例 force_dirs=11/dirs=6/exes=6/procs=11/regs=3/delete_services=1）；exes/procs 作本体保护，note 注明与 Androws 安卓子系统、QQGame 排除。同步删除 cleaner.py 内置 PS_CLEANER 两个规则块、ALL_ITEMS 两名与 main.py 游戏平台分组挂载，并在 电脑工具箱.spec 的 _BUILTIN_EXCLUDE_NAMES 增加该两条，构建期从 exe 内置离线快照过滤（云端为唯一维护源，断网且无本地缓存时 exe 不内置）。另：「卸载残留-雷电模拟器」云端已有同名条，本次删内置 PS 块/ALL_ITEMS 并加入 spec 剔除，由云端下发；逍遥模拟器（缓存+残留）、Android Studio（缓存+残留，安卓开发 IDE，非游戏模拟器）云端本无条目，已随内置 PS 块彻底删除。其余 128 条 items 与 groups/engine 不变。\n【第五十九批 2026-12-28】补充「卸载残留-鲁大师AI办公」：force_dirs 增 C:\\Users\\*\\Documents\\LdsAIOffice、D:\\Users\\*\\Documents\\LdsAIOffice 双盘用户库镜像（兼容文档库被重定向到D盘，如 D:\\Users\\Administrator\\Documents\\LdsAIOffice 空壳），regs 增 HKLM:\\SOFTWARE\\WOW6432Node\\LdsAIOffice 兜底；仅扩充同一条目，其余127条与 groups/engine 不变。\n【第五十八批 2026-12-28】新增「卸载残留-鲁大师AI办公」residue（成都鲁易 LdsAIOffice 1.1026.1025.1223，Electron/GenOffice 办公套件，装 D:\\Program Files (x86)\\LdsAIOffice 约607.7MB）。本机官方卸载器删净程序/数据目录/ProgID/右键/快捷方式/服务任务自启，仅余 HKCU、HKLM\\SOFTWARE\\LdsAIOffice 两键（已手动删）；本条为注册表键+安装目录+Roaming\\LdsAIOfficeCache 整目录（含自动恢复/项目/打开记录，畅哥明确要求卸载后整删不保留）兜底，exes/procs 本体保护，无 services/tasks，safe=谨慎（办公数据整删）。与鲁大师主程序 Ludashi 规则隔离；HRContextMenu 为火绒右键包排除。其余条目不变。\n【第五十七批 2026-12-28】B站（哔哩哔哩 PC 客户端 1.21.2.5347）两条内置规则转为云端唯一维护：新增「B站缓存」cache/dir（仅清 CEF/Electron 缓存子目录、logs 与 bilibili-updater 更新包，登录态/配置/Cookies/词典/解码器不动，cat=视频类，groups「视频类」原有同名引用直接挂载）与「卸载残留-B站」residue（卸载后兜底删安装目录/Roaming/Local/updater，无 regs/services/tasks；1.21.2 官方 /S 卸载实测零残留）。同步从 exe 内置 PS_CLEANER 与 ALL_ITEMS 删除两条，并加入 电脑工具箱.spec 的 _BUILTIN_EXCLUDE_NAMES（内置离线快照过滤 items 与 groups 同名引用），云端为唯一维护源，断网且无本地缓存时 exe 不内置 B站规则。其余条目不变。\n【第五十六批 2026-12-26】①计划任务白名单修复：移除「卸载残留-百度输入法」tasks 的 BaiduPinyinUpdate、「卸载残留-PalmInput」tasks 的 PalmInputService（不在客户端任务白名单，原会致整条残留规则被 validate 丢弃、引擎不执行），计划任务交官方卸载器或系统任务计划程序处理；QQ浏览器两条白名单 tasks 保留。②光影看图误登记修复：删除 6 条 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\<ext>\\UserChoice（系统按扩展名自管的动态共享键，本机 .cr3 已被 WPS 接管、.heif 被商店应用接管，整键删会误伤在用默认关联），保留 7 条 HKLM\\SOFTWARE\\Classes\\NeoViewer.* 专属 ProgID。③淘宝桌面版共用目录收口：force_dirs/dirs 移除 C:\\ProgramData\\Alibaba（阿里巴巴集团共用 ProgramData 父目录，防将来装钉钉/支付宝等误删共用数据），仅保留 C:\\Program Files (x86)\\AlibabaProtect 组件目录与对应注册表键，该组件是否跨阿里软件共用待复核。④美图秀秀 C/D 通盘：本机文档/桌面/下载/音乐/图片/视频库已重定向到 D:\\Users\\Administrator（注册表 User Shell Folders 实测），原仅 $env:USERPROFILE\\Documents\\Meitu 指向 C 盘失效路径；force_dirs 新增 C:\\Users\\*\\Documents\\Meitu、D:\\Users\\*\\Documents\\Meitu 多账户镜像与 D:\\ProgramData\\Meitu 跨盘兜底；rules_sync 校验器同步放行“C/D:\\Users\\*\\<用户库>\\软件子目录”镜像（库根本身仍禁止整删）；同日 C/D 两盘 Program Files/ProgramData/Users/.appdata 限定深度全盘搜索及注册表顶层厂商键均无美图残留，本机零命中；安装目录 Sucai 素材库仍按原口径待实测点名再定。⑤配套引擎加固（随 1.0.7 新 exe，非规则字段）：注册表保护新增 Explorer\\FileExts 前缀；force_dirs 的 0 字节空壳目录也列入扫描并在删除成功后记明细；普通 dirs 清空后删壳前补 Test-ForceDirSafe；新增 Windows 用户库 Known Folders 硬保护（按注册表真实路径识别，兼容 D 盘重定向与 Public 公共库，库根及其直接父目录禁止整删，库内软件专属子目录放行），自动空目录递归删除通道删除前同样拦截。本批 validate 125 条 0 丢弃。\n【第五十五批 2026-12-26】醒图（RetouchPro，字节/脸萌；火绒商店名“醒图”、安装器登记名“醒图专业版”，同一软件）缓存条目归属由“图像设计”改挂“AI工具”（cat 与 groups 同步）；卸载残留口径改 A 保护用户作品：移除 Roaming\\RetouchPro、Roaming\\醒图专业版 共 6 条整目录删除（草稿 com.bytedance.draft、导出稿 export-draft、本地数据库 ies-db、预设 ies-preset 保留），仅清 Local\\RetouchProAgent 组件、retouch-pro-updater 更新器（force_dirs）与 retouchpro 协议注册表键，Roaming 纯缓存（ies-effects/parfait/TTNetCache）由缓存条目按子目录精准清理；其余条目不变。\n【第五十四批 2026-12-25】新增「向日葵缓存」cache（Oray/AweSun，远程控制组；清安装/运行日志、上报埋点库、图片缓存，账号配置/传文件目录/WebView2 登录态凭据不动，WebView2 缓存随残留条目卸载后整目录清）；新增「卸载残留-向日葵远程控制」residue（卸载后留安装目录空壳、Roaming/ProgramData 用户数据、WebView2 整棵数据与 Oray 专属注册表子键，父键 Oray 公共壳保留不误伤花生壳；残留服务 SunloginService 不写 services 字段，需另行手动注销；safe=谨慎）。\n【第五十三批 2026-12-25】新增「悟空浏览器缓存」cache（无限维度 0.0.13，Electron/Chromium 内核，用户数据 %APPDATA%\\wukong-browser；清 Cache/Code Cache/GPUCache/DawnGraphiteCache/DawnWebGPUCache/blob_storage/logs/parfait 日志与 Shared Dictionary\\cache，Local Storage/Cookies/Preferences/词典库等登录态配置不动）；新增「卸载残留-悟空浏览器」residue（官方卸载器已清用户数据/快捷方式/服务，仅留安装目录空壳与 HKCU/HKLM\\ByteDance\\wukong-browser 子键，父键 ByteDance 厂商公共空壳保留不整删，无 services，safe=安全）。\n【第五十二批 2026-12-24】新增「卸载残留-AIDA64 Extreme」residue（FinalWire v8.30 卸载后仅留 Program Files\\FinalWire 空安装目录与 aida64help.url 说明外链；注册表/AppData/服务/快捷方式卸载器已清，force_dirs 整目录强删，无 services，safe=安全）。\n【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
+  "version": "2026-12-31-第七十四批-5款缓存痕迹残留补全",
+  "note": "【第七十四批 2026-12-31 公司机 WIN-0I0J7NAE7JB 5款卸后三类补全（待畅哥授权上传）】\n- 卸后只读复扫+卸载前基线对照；畅哥口径：卸载后软件自身文件夹/注册表尾巴都纳入清理，卸载残留不做谨慎级；用户下载成片/截图、采集成果目录、许可激活仍隔离。\n- 新增 cache 4（日常运行期清理，不碰下载/成果）：爱奇艺视频缓存（Roaming 6类日志缓存 + C-F盘 qycache 的 temp/ad/model 子目录）、八爪鱼采集器缓存、雷神加速器缓存、迅捷PDF编辑器日志缓存(files 精确前缀)。\n- 新增 trace 1：迅捷PDF编辑器使用痕迹（官网/联想/联运三渠道 history.dat 共9路径）。\n- 修订 residue 4（卸载即清，文件夹连同内容）：爱奇艺补 PF 四字面 force+QyClient 关联键，并按畅哥授权把 C-F 盘 qycache 整根（含离线下载/截图/专辑）写入 dirs；迅捷补 hudun 用户级程序根/无后缀 Local 目录/HuDunSoft 键/exes/procs；八爪 safe 谨慎→安全，补 PF 空壳/206MB updater/$env force，并按授权把 C-F 盘「八爪鱼下载」成果目录写入 dirs；雷神补复测 note（Run 无效值走内置）。盘根目录仅 2 段不能进 force_dirs（校验>=3段），走普通 dirs，删壳引擎行为回家复核。\n- AIDA64 复测与第七十二/七十三批 FinalWire force 一致，不新增。items 164→169（cache 88→92，trace 6→7，residue 70）。\n- 待回家引擎：qycache 按文件夹名遍历全部固定盘+永久排除 download/截图；residue 单文件（HuDunData 日志）能力；雷神 Run 无效自启走内置失效启动项；迅捷 hudun 用户级/PF 盘位引擎固定盘枚举。\n\n【第七十三批 2026-12-31 公司机口径：C/D 六根全覆盖，畅哥要求对称兜底】\n- 仅给既有 residue 条目补 C/D × Program Files / Program Files (x86) 具名目录与 exe 探针，共 13 条：爱奇艺 D 盘 exe 1；rlplayer 64 位 Program Files 目录 2；豆包输入法 x86 force_dirs 2；QQ游戏 D 盘 PF/PF(x86) force_dirs 2；稿定设计 x86 的 exes/dirs/force_dirs 各 2（合计6）。\n- 不新增条目；Users 不动（爱奇艺/豆包/QQ游戏 本就 $env+C/D Users 三件套，稿定为 C/D Users 通配加本机字面，rlplayer 为纯安装目录无用户数据，不臆造）；ProgramData/注册表/services/groups 均不动；Common Files 等系统共享目录不做跨盘对称。\n- D 盘与非实际安装的 PF 位是按畅哥确定口径做的存在性兜底，非本轮真机实测；目录不存在时扫描不命中，不影响已装在 C 盘的清理。\n\n【第七十二批 2026-12-31 公司机 WIN-0I0J7NAE7JB 卸后实测拟稿（待畅哥授权上传）】\n- 新增 cache 4 条：360录屏日志与缓存、傲软录屏日志缓存、浩辰CAD日志与GPU缓存、光影看图安装临时文件；\n- 新增 trace 1 条：傲软录屏录制截图使用痕迹（仅列表 XML，不删 D:\\ApowerRECData 成品）；\n- 修订 residue 4 条：[38]360 补旧名 Caplayer/进程/PF 兜底，[103]傲软补 PF 产品空壳/ProgramData/进程/exes/HKCU，[100]光影补 PF 产品目录兜底（ProgramData 共享归迅雷[108]），[104]浩辰补 PF 版本目录/exes/HKLM 两键（维持谨慎，许可是否自动清待畅哥定）；\n- 盘位：PF force_dirs 按 C/D × Program Files / Program Files (x86) 四字面，Users 按 $env+C/D Users 通配三件套，ProgramData 仅按有实测/安装来源的具体产品子目录做 C/D 具名（D:\\ProgramData 为软件自建根、非系统 %ProgramData%，不整删根）；本轮真机仅 C 盘，D 盘为六根口径兜底非实测；共享厂商父目录不整删。\n- 未实测不编造：360 录制痕迹受付费墙限制、浩辰图纸 MRU 未开图未产生、光影无私有 MRU（系统 Recent/跳转列表不写）。\n\n【第七十批 2026-12-31 新增：正版 PotPlayer(DAUM) 播放历史注册表痕迹（items 158→159）】\n- 应畅哥要求，将 1.0.7 内置原混合条目「PotPlayer播放历史」拆分：①新增云端 trace「PotPlayer播放历史使用痕迹」（group/kind=trace，safe=谨慎），仅清 16 个注册表历史/URL 键（HKCU\\Software\\DAUM\\PotPlayerMini64 与 PotPlayerMini 下各 8 个：RememberFiles/SimpleOpen/PotUrlOpen/UrlHistory/_UrlCookie/_UrlHeader/_UrlReferer/_UrlUserAgent；删值保键、播放器自动重建，不碰 Settings/Positions 配置、播放进度与媒体文件），名称符合云端后缀白名单，联网后同名覆盖内置；②Program Files 安装目录下 Playlist\\*.dpl 播放列表文件因云端 trace 禁程序目录文件，拆为内置「PotPlayer播放列表文件」仅内置、不下发；rlplayer=Pot超级播放器（套壳，非 DAUM 正版）的安装目录 history.dat/日志同样仅内置。\n- 键名据 2026-11-23 家庭机正版 PotPlayer-64 bit 26.10.21.0（DAUM）真机注册表核对，本次拆分未改键集合；本条目挂 groups「视频类」组。\n- 校验：家庭机 Python314 rules_sync.validate（schema=1）基线 158 条 dropped=0，候选 159 条 dropped=0、err=''，新条目进入同名覆盖名单；上传走 GitHub chen5300766/toolbox-rules main 网页覆盖根 rules.json，传后 raw 加时间戳回读字节/JSON/items=159。\n\n【第六十九批补充 2026-12-30：修复两条历史缓存路径重复反斜杠】\n- 应畅哥要求，本批一并规范化「猿编程AI缓存」「B站缓存」路径字段中、路径中间连续出现的反斜杠，折叠为单个分隔符；只改写法，不改变目标目录与清理范围；UNC 开头的两个反斜杠保留。其余历史条目本次不改动。\n\n【第六十九批 2026-12-30 新增：芒果TV/Thunderbird 运行期缓存规则（items 156→158）】\n- 应畅哥要求补“深度清理-缓存”分类（不是卸载残留）：\n  ①新增 cache「芒果TV缓存」(cat=视频类，groups「视频类」挂名)：仅清 %APPDATA%\\MGTV 下实测的 cef_temp/logs/previewbox/p2p 等可重建缓存、预览图与日志，不碰登录态、下载内容与配置；mgds（疑似P2P/下载数据）、plugin_player（播放插件组件）性质未定，暂不纳入安装态缓存（卸载场景由「卸载残留-芒果TV」force_dirs 整目录覆盖）；芒果已卸载，安装态路径待重装真机复核。\n  ②新增 cache「Thunderbird缓存」(cat=邮件客户端，复用组内既有空挂名)：Local 的 cache2/startupCache，与 Roaming 下 shader-cache/crashes/minidumps/Crash Reports/Pending Pings/datareporting/saved-telemetry-pings 等缓存、崩溃转储与遥测临时目录；不碰密码库/地址簿/证书/历史/cookies/邮件/账号设置（这些在卸载后由「卸载残留-Thunderbird」谨慎级 force_dirs 整删）。\n- 显示口径：客户端仅在扫描到 Size/Count>0 时渲染条目；两软件当前已卸载且缓存已清，本机扫描为 0 不显示属正常，规则面向安装态与其他机器。\n- 校验：家庭机 Python314 rules_sync.validate 期望 0 dropped；上传走 GitHub 网页覆盖根 rules.json，传后 raw 加时间戳回读哈希/version/items=158。\n\n【第六十八批 2026-12-30 新增：Thunderbird 卸载残留补全 + 芒果TV空壳补登（items 155→156）】\n- 应畅哥“邮箱云端没补全，把它补全”“芒果卸载后的空文件夹也列进去”，家庭机卸载芒果TV 8.0.14 与 Thunderbird 145.0 后只读复扫，并经畅哥本人在工具箱清理验证：\n  ①新增「卸载残留-Thunderbird」residue（云端同名覆盖内置 cleaner.py 条目，含内置全部目标）：程序四盘位、Local cache2/startupCache 与 Local 整根、Roaming 纯缓存/崩溃子目录、Roaming\\Mozilla\\Thunderbird 空壳、ProgramData\\Mozilla-<GUID> 安装器残留、HKLM/HKCU 专属注册表键；MozillaPlugins 下第三方插件（360/WPS/聚力）与 Mozilla 父键不碰。Roaming\\Thunderbird 15.44MB 账号配置区（密码库/地址簿/证书/历史，无邮件正文 Mail/ImapMail）已经畅哥 2026-12-30 明确「卸载后任何文件、文件夹、注册表全部删除」，本批采用彻底版 force_dirs 整删（safe=谨慎，不可逆）。\n  ②修订「卸载残留-芒果TV」（不增 item）：补 C/D 盘 Program Files (x86)\\MGTVPCC 两个完全空壳、%APPDATA%\\芒果桌宠 空目录的 force_dirs 实名/镜像与 Program Files* dirs 兜底；原有 Roaming\\MGTV 整目录 force_dirs 保留（本机 73.1MB 已被工具箱命中清理）；HKLM\\SOFTWARE\\WOW6432Node\\mgtv 专属注册表键已按畅哥要求补入 regs 整键删除。\n- 校验：家庭机官方 rules_sync.validate（Python314，schema=1）合并后 156 条，新增 dropped=0；上传走 GitHub 网页覆盖根 rules.json（文件名必须 rules.json），传后 curl raw 加时间戳回读 JSON/version/items/SHA256。\n\n【第六十七批 2026-12-30 新增：据 1.0.5/1.0.6 内置现成规则补登 9 条软件缓存（items 146→155）】\n- 应畅哥“云端 31 个仅卸载残留族，按 1.0.5/1.0.6 现有内置能补的缓存/痕迹补一下”要求，从两版出厂 cleaner.py 静态提取同名 cache/dir 条目，与第六十六批逐条比对、去重后补登 7 族 9 条（均 group=cache/kind=dir/safe=安全，cat 取云端白名单，名称与 groups 原有空挂名一致自动挂载，groups/engine 不变）：\n  ①Kimi缓存（AI工具，42 路径，procs Kimi/kimi-code/Kimi Work，dprobe Kimi）；②企业微信缓存（聊天通讯，36，WXWork）；③好压缓存（压缩解压，12，HaoZip）；④火萤视频桌面缓存（壁纸与桌面美化，6，Huoying；与第六十六批“卸载残留-火萤视频桌面”互补，本条清运行期缓存/日志）；⑤纳米AI缓存（AI工具，30，Namiwork/nami-crash-uploader/NamiFileDropInjector）；⑥虎牙直播缓存（直播类，12，Huya/HuyaClient/HuyaLive/HuyaSvc）；⑦讯飞星火缓存（AI工具，27，SparkDesk/iflytek）；⑧讯飞听见缓存（办公文档，48，iflyrec）；⑨讯飞输入法缓存（输入法，12，iFlyIME）。共 225 条 $env:APPDATA + C/D 盘 Users\\* 镜像路径，全在用户 AppData 下、无 Program Files 程序本体目录；与云端现有 paths 规范化零交集。\n- 不重复/不纳入：手心输入法缓存、向日葵缓存（第五十/五十四批已有同名）、迅捷PDF转换器缓存（第六十三批已有且为更新版，16 条路径重叠）不补；PotPlayer播放历史/Pot超级播放器痕迹(rlplayer) 按畅哥指示走内置、不补云端；爱奇艺旧版内核为 versioned 特殊类型（强制 pointer 版本指针文件、paths 不许通配），旧内置条目缺 pointer 且软件已卸载无法实证，暂缓；鲁大师缓存属主程序 Ludashi，非本批“鲁大师AI办公 LdsAIOffice”，对照不纳入。其余 20 个仅残留族两版内置亦无 cache/trace，维持 residue，不按安装路径反推。\n- 校验：官方 rules_sync.validate（2026-12-29 快照，schema=1）合并后 155 条，候选 9/9 通过、零新增 dropped；基线 62 条 dropped 均为 Linux 云机未展开 $env: 导致的 residue force_dirs“层级过浅”环境假阳性，与本批无关。局限：9 条为历史内置规则原样迁移，对应软件多已卸载，未经本轮卸载后真机复测，各 item.note 已标注来源；上传后 curl raw 加时间戳回读 JSON/version/items/哈希。\n\n【第六十六批 2026-12-30 新增：火萤视频桌面/精灵壁纸 缓存与卸载残留（items 143→146）】\n- 应畅哥“卸载了就什么都不留、不做谨慎级”口径，新增 3 条（group/kind 合规、safe=安全）：\n  ①「卸载残留-火萤视频桌面」residue：2026-12-30 家庭机实测 5.2.5.9（北京众纳鑫海网络技术有限公司，风险软件，被火绒主动防御拦截）。官方卸载后残留 %LOCALAPPDATA%\\WPEside 2.10MB 桌面组件（WPEside.exe、HYDeskBand_New.dll、HYDeskBand64_New.dll、res\\fastside_res.zip）、空安装根 D:\\Program Files (x86)\\WPengine、右键菜单 CLSID {96BABF4F-7C38-4885-B407-3800F461669B}（ShowHideExtName Class，InprocServer32 指向已删 HyDTMenu64.dll）及 ContextMenuHandlers 挂载、ProgID ShowExtName.ShowHideExtName(.1)、TypeLib {4A984ACA-E360-4F0A-999C-69070E730910}、AppID {F877D5B3-D310-49C3-8F7E-44772FFD7091}、TEMP\\WPEinst.exe 卸载副本；regs 12 项覆盖多视图卸载键/软件键/Classes，dirs+force_dirs 多盘位兜底；无服务/计划任务。HKCU Run 自启 HYLite 与卸载键官方已删；共享 Run 键受引擎禁区保护不写 regs，失效启动项走内置「注册表清理-失效启动项」。\n  ②「精灵壁纸缓存」cache/dir（cat=壁纸与桌面美化，dprobe=jinglingwp）：实测 1.0.32（海南聚火科技）在用时 %LOCALAPPDATA%\\jinglingwp 29.16MB（vip\\webcache 9.40MB、wp\\webcache 19.76MB）与 %APPDATA%\\jinglingwp\\log，共 9 条去盘化路径，只清内嵌网页缓存与日志，不碰配置、登录态与已下载壁纸。\n  ③「卸载残留-精灵壁纸」residue：官方 Win32 卸载后安装目录已删（9 个 DLL/EXE 排入 PendingFileRenameOperations 重启删除）、服务 jlwpserver 已删（sc query 1060）、三处 AppData/ProgramData 与卸载键/软件键/公共开始菜单组已清；本条补安装目录、三处数据目录、6 项卸载/软件注册表键与 force_dirs 兜底。残留 HKCU Run 值 jinglingwp（指向已删 jlwp.exe）由内置「失效启动项」清理；MSIX 包 JinglingWallpaper_1.0.0.0_x64__7hjh0t0ejnr4j 引擎无 Appx 动作字段，不在本规则声明，须先在「设置-应用」或工具箱商店应用面板卸载，Packages 数据容器随包处理；jlwpserver 已删且不在 services/delete_services 白名单，不写服务字段。\n- 本批仅云端 rules.json 热更新，不重新打包 exe；上传走 GitHub 网页覆盖根 rules.json（本地文件名必须 rules.json），传后 JSON 回读 + SHA256 核对。\n\n【第六十五批 2026-12-30 修订：加回必剪卸载残留（卸载即全清口径）】\n- 应畅哥“卸载了就什么都不留、不做谨慎级”的明确要求，新增「卸载残留-必剪」(group=residue/kind=residue/safe=安全)：\n  force_dirs 整删 %APPDATA%\\BCUT（mod AI模型/运行时约364MB + Cache）与 %LOCALAPPDATA%\\BCUT（含 aid_draft 草稿工程、封面与账号库，已明确不可恢复仍整删）；\n  保留 exes/procs/dirs 作为在装保护与本体目录兜底；无 services（实测无服务残留），regs 实测已清故留空、不写空挂注册表项。\n- 本批其余内容（缓存/痕迹全量去盘化＋「必剪缓存」1 条）不变；items 142 → 143。\n- 上传仍走 GitHub 网页覆盖根 rules.json（文件名必须 rules.json），传后 curl raw 加时间戳回读 JSON/version/items/哈希。\n\n【第六十五批 2026-12-30 待传稿】\n1) 全量缓存/使用痕迹去安装盘化（仅 cache/trace，不动 residue 卸载残留）：\n   - 25 处写死 C:\\ProgramData 改为 $env:ProgramData；37 处写死 C:\\Users\\Administrator\\AppData 按 Roaming/Local 改为 $env:APPDATA/$env:LOCALAPPDATA；\n   - 其中 39 处与同条目已有 $env:/C:\\Users\\* 镜像等价，属冗余写死路径，予以删除（引擎运行时本就按展开路径去重，实际覆盖不变）；净替换 23 处。\n2) 保留的多盘通配（非写死单盘，规则层最优）：Program Files* 下安装目录内缓存 28 处、C~F 盘软件自定义根（Anaconda3/Miniconda3/xunyou/Tencent\\QQGame/HappyDDZ/GameAssistData）38 处；此类缓存位于安装/数据目录，无系统环境变量可替代多盘枚举，进一步动态化需引擎按 Uninstall InstallLocation/进程路径/快捷方式探测，归后续版本真机实测。\n3) 新增「必剪缓存」1 条（仅缓存目录，$env:APPDATA\\BCUT\\Cache 及 C/D 用户镜像）；必剪卸载残留条目本批不加入（草稿已备份），Local\\BCUT 含草稿与账号库，未写入删除。\n4) 云端规则只做同名覆盖内置；residue 条目仍保留在装保护（exes/procs/Uninstall），本批未改其口径。\n\n===== 以下为第六十四批及更早历史 note（原样保留）=====\n【第六十四批 2026-12-30】在第六十三批 141 项基础上补登 3 个卸载后实测残留目录（不新增 item，更新 2 条 residue）：①「卸载残留-PDF转换编辑器」补 %LOCALAPPDATA%\\PDFConverter（10.5KB/38 文件，FileWatcherApp/UiCulture/frequency.json）与联想联运渠道 %LOCALAPPDATA%\\windows.netpower.pdfConvert_LenovoIntermodal（12.7KB/40 文件，Stores\\ABTests/abUninstallCoupons）；②「卸载残留-迅捷PDF编辑器」补联想版 %LOCALAPPDATA%\\迅捷PDF编辑器(联想版)（73B/history.dat）。均为公司机 WIN-0I0J7NAE7JB 2026-12-30 卸载后只读复扫实测；C/D 用户镜像走 dirs 通配，当前用户 $env 路径同时入 force_dirs。空厂商父目录/父键（C/D:\\Program Files (x86)\\Netease、HKLM\\SOFTWARE\\武汉网幂科技有限公司）因可能含同厂商其他产品，不写通用整删；Roaming\\迅捷PDF编辑器v2.0使用手册.pdf 为用户文档，不纳入残留规则。items 仍 141，groups/engine 不变。\n【第六十三批 2026-12-30】新增 10 条云端规则＝6 卸载残留＋3 缓存＋1 使用痕迹（公司机 WIN-0I0J7NAE7JB 当日安装后卸载复扫实测；卸载前/后快照留档 F:\\ctk_residue_test\\snapshot_pdf_before_uninstall_20261230.txt 与 snapshot_after_uninstall_20261230.txt）：【残留6条】①卸载残留-网易邮箱大师（5.8.1.1011，系统级 D:\\Program Files (x86)\\Netease\\MailMaster，卸载后留 DCE6.tmp/Shell DLL 与 HKLM\\SOFTWARE\\WOW6432Node\\Netease\\Mailmaster 键，Local 数据库目录卸载器已清，safe=谨慎）；②卸载残留-阿里邮箱（AliMail 2.17.17，用户级且装在 D:\\Users\\*\\AppData\\Local\\Programs\\AliMail，残留 Roaming\\alimail-standard 8.9MB、Local\\alimail-standard-updater 128.3MB 与用户级安装空壳，无厂商键，safe=谨慎）；③卸载残留-PDF转换编辑器（5.17.1.0 武汉网幂，Roaming\\PDFConvert 与 HKLM\\SOFTWARE\\武汉网幂科技有限公司\\PDF转换编辑器）；④卸载残留-PDF转换阅读器（6.0.0.2 pdfcvt，Program Files (x86)\\pdfcvt 改名 _del 残留、HKCU\\SOFTWARE\\pdfcvt、失效 CLSID {7403DF09-1EDA-46A4-966F-F7F4A5AADA4F} 指向已删 pcofplugin64.dll）；⑤卸载残留-迅捷PDF编辑器（联运版 2.2.1.211 上海互盾，程序与数据目录已删，仅 HKCU\\SOFTWARE\\XunjiePDFEditor 空键）；⑥卸载残留-迅捷PDF转换器（联运版 9.1.5.211 Electron，残留 Roaming\\xunjie-pdfconvert 34MB，ProgramData\\xunjie-pdfconvert 与 electron-pdfconvert 已被卸载器清除，规则作兜底，无注册表键）。6 条均无 services/tasks；exes/procs 作本体保护、在用自动跳过；force_dirs 仅显式路径，C/D Users 通配镜像走普通 dirs。【缓存3条】⑦网易邮箱大师缓存（卸载前目击 Local\\Netease\\MailMaster 下 logs/dumps，数据目录卸载后已被删，面向装回后运行期清理）；⑧阿里邮箱缓存（alimail-standard 实测 Cache 6.2MB 及 Code Cache/GPUCache/Dawn*/blob_storage/crashDumps/logs，保留 Network 登录态、Local Storage、Preferences 与词典）；⑨迅捷PDF转换器缓存（与内置 cleaner.py 同名，云端同名覆盖：完整保留旧版 XunjiePDF/iskysoft 的 Cache/logs/Service Worker 路径，新增联运版 xunjie-pdfconvert 实测 Cache 28MB/Code Cache 4.5MB/GPUCache/DawnCache/blob_storage；排除登录态与本地存储）。⑦⑧⑨名称与 groups「邮件客户端」「办公文档」原空挂名完全一致，自动挂载。【使用痕迹1条】⑩PDF转换编辑器使用痕迹（trace，files 通配清 RecentlyOpenedFile 最近清单与 CurrentTxtsLocation 位置记忆，不碰 PDF 文档与配置 ini）。其余 5 款无专属历史键/文件残留：系统 Recent/RecentDocs/Prefetch/跳转列表由通用痕迹条目覆盖，Electron 类历史随 residue 数据目录整清，不臆造专属 trace。【局限】软件均已卸载，cache 路径依据卸载前目录结构与卸载后残留子目录实测，未做运行期缓存清理验证。items 131→141，groups/engine 不变。\n【第六十一批 2026-12-29】新增云端同名覆盖「卸载残留-阿里旺旺」residue（内置 cleaner.py 同名块同步修正，1.0.7 第十九次同版包已含）：摘除阿里巴巴共用保护组件 AlibabaProtect 的全部删除目标（原 4 条 C/D 盘 Program Files* 下 AlibabaProtect 目录、HKLM\\SOFTWARE\\WOW6432Node\\AlibabaProtect 注册表键与 AlibabaProtect 进程），该组件可能被淘宝/支付宝/钉钉等其他阿里系软件共用，避免误删；仅保留 AliWorkbench（阿里旺旺/千牛）专属 Exes 11、Procs=AliWorkbench、安装目录与 AppData 目录、3 个 AliWorkbench 注册表键。云端按校验器口径转写：实名 C/D 盘 Program Files 与 Program Files (x86) 目录、$env:LOCALAPPDATA/APPDATA 与 C/D 盘 Users\\*\\AppData 镜像走 force_dirs，C/D 盘 Program Files* 通配安装目录走普通 dirs 兜底；AliUpdater 计划任务不在云端 tasks 白名单（仅 QQ浏览器/WPS），云端条不声明 tasks，交官方卸载器/系统任务计划程序，内置离线快照仍保留该任务名。本机未安装任何阿里系软件，该条本机 0 命中、属卸载后机会型规则。其余 130 条 items 与 groups/engine 不变（items 130→131）。\n【第六十批 2026-12-29】腾讯手游助手（GameAssist，含腾讯手游助手安卓模拟器）两条由内置规则转为云端唯一维护：①「腾讯手游助手缓存」cache（实测54条缓存/日志/更新包路径、6个进程，cat=游戏平台，登录态与配置不动）；②「卸载残留-腾讯手游助手」residue 按本机 2026-12-29 卸载后实测“三尾巴”兜底：空壳安装目录（四盘 Program Files*\\GameAssist、Program Files (x86)*\\GameAssist 与多账户 Users 镜像走 force_dirs，Program Files* 通配与 E/F 盘 Users 镜像走普通 dirs）、Roaming\\Tencent\\GameAssist 下 db 数据目录、孤儿服务 GameAssistService（新增 delete_services 字段：仅 residue 条目可用、白名单仅放行 GameAssistService，扫描时复核服务存在且其 exe 已不存在才判孤儿，管理员权限下 Stop 轮询后 sc.exe delete 并以注册表键+Get-Service 双核验；本条例 force_dirs=11/dirs=6/exes=6/procs=11/regs=3/delete_services=1）；exes/procs 作本体保护，note 注明与 Androws 安卓子系统、QQGame 排除。同步删除 cleaner.py 内置 PS_CLEANER 两个规则块、ALL_ITEMS 两名与 main.py 游戏平台分组挂载，并在 电脑工具箱.spec 的 _BUILTIN_EXCLUDE_NAMES 增加该两条，构建期从 exe 内置离线快照过滤（云端为唯一维护源，断网且无本地缓存时 exe 不内置）。另：「卸载残留-雷电模拟器」云端已有同名条，本次删内置 PS 块/ALL_ITEMS 并加入 spec 剔除，由云端下发；逍遥模拟器（缓存+残留）、Android Studio（缓存+残留，安卓开发 IDE，非游戏模拟器）云端本无条目，已随内置 PS 块彻底删除。其余 128 条 items 与 groups/engine 不变。\n【第五十九批 2026-12-28】补充「卸载残留-鲁大师AI办公」：force_dirs 增 C:\\Users\\*\\Documents\\LdsAIOffice、D:\\Users\\*\\Documents\\LdsAIOffice 双盘用户库镜像（兼容文档库被重定向到D盘，如 D:\\Users\\Administrator\\Documents\\LdsAIOffice 空壳），regs 增 HKLM:\\SOFTWARE\\WOW6432Node\\LdsAIOffice 兜底；仅扩充同一条目，其余127条与 groups/engine 不变。\n【第五十八批 2026-12-28】新增「卸载残留-鲁大师AI办公」residue（成都鲁易 LdsAIOffice 1.1026.1025.1223，Electron/GenOffice 办公套件，装 D:\\Program Files (x86)\\LdsAIOffice 约607.7MB）。本机官方卸载器删净程序/数据目录/ProgID/右键/快捷方式/服务任务自启，仅余 HKCU、HKLM\\SOFTWARE\\LdsAIOffice 两键（已手动删）；本条为注册表键+安装目录+Roaming\\LdsAIOfficeCache 整目录（含自动恢复/项目/打开记录，畅哥明确要求卸载后整删不保留）兜底，exes/procs 本体保护，无 services/tasks，safe=谨慎（办公数据整删）。与鲁大师主程序 Ludashi 规则隔离；HRContextMenu 为火绒右键包排除。其余条目不变。\n【第五十七批 2026-12-28】B站（哔哩哔哩 PC 客户端 1.21.2.5347）两条内置规则转为云端唯一维护：新增「B站缓存」cache/dir（仅清 CEF/Electron 缓存子目录、logs 与 bilibili-updater 更新包，登录态/配置/Cookies/词典/解码器不动，cat=视频类，groups「视频类」原有同名引用直接挂载）与「卸载残留-B站」residue（卸载后兜底删安装目录/Roaming/Local/updater，无 regs/services/tasks；1.21.2 官方 /S 卸载实测零残留）。同步从 exe 内置 PS_CLEANER 与 ALL_ITEMS 删除两条，并加入 电脑工具箱.spec 的 _BUILTIN_EXCLUDE_NAMES（内置离线快照过滤 items 与 groups 同名引用），云端为唯一维护源，断网且无本地缓存时 exe 不内置 B站规则。其余条目不变。\n【第五十六批 2026-12-26】①计划任务白名单修复：移除「卸载残留-百度输入法」tasks 的 BaiduPinyinUpdate、「卸载残留-PalmInput」tasks 的 PalmInputService（不在客户端任务白名单，原会致整条残留规则被 validate 丢弃、引擎不执行），计划任务交官方卸载器或系统任务计划程序处理；QQ浏览器两条白名单 tasks 保留。②光影看图误登记修复：删除 6 条 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\<ext>\\UserChoice（系统按扩展名自管的动态共享键，本机 .cr3 已被 WPS 接管、.heif 被商店应用接管，整键删会误伤在用默认关联），保留 7 条 HKLM\\SOFTWARE\\Classes\\NeoViewer.* 专属 ProgID。③淘宝桌面版共用目录收口：force_dirs/dirs 移除 C:\\ProgramData\\Alibaba（阿里巴巴集团共用 ProgramData 父目录，防将来装钉钉/支付宝等误删共用数据），仅保留 C:\\Program Files (x86)\\AlibabaProtect 组件目录与对应注册表键，该组件是否跨阿里软件共用待复核。④美图秀秀 C/D 通盘：本机文档/桌面/下载/音乐/图片/视频库已重定向到 D:\\Users\\Administrator（注册表 User Shell Folders 实测），原仅 $env:USERPROFILE\\Documents\\Meitu 指向 C 盘失效路径；force_dirs 新增 C:\\Users\\*\\Documents\\Meitu、D:\\Users\\*\\Documents\\Meitu 多账户镜像与 D:\\ProgramData\\Meitu 跨盘兜底；rules_sync 校验器同步放行“C/D:\\Users\\*\\<用户库>\\软件子目录”镜像（库根本身仍禁止整删）；同日 C/D 两盘 Program Files/ProgramData/Users/.appdata 限定深度全盘搜索及注册表顶层厂商键均无美图残留，本机零命中；安装目录 Sucai 素材库仍按原口径待实测点名再定。⑤配套引擎加固（随 1.0.7 新 exe，非规则字段）：注册表保护新增 Explorer\\FileExts 前缀；force_dirs 的 0 字节空壳目录也列入扫描并在删除成功后记明细；普通 dirs 清空后删壳前补 Test-ForceDirSafe；新增 Windows 用户库 Known Folders 硬保护（按注册表真实路径识别，兼容 D 盘重定向与 Public 公共库，库根及其直接父目录禁止整删，库内软件专属子目录放行），自动空目录递归删除通道删除前同样拦截。本批 validate 125 条 0 丢弃。\n【第五十五批 2026-12-26】醒图（RetouchPro，字节/脸萌；火绒商店名“醒图”、安装器登记名“醒图专业版”，同一软件）缓存条目归属由“图像设计”改挂“AI工具”（cat 与 groups 同步）；卸载残留口径改 A 保护用户作品：移除 Roaming\\RetouchPro、Roaming\\醒图专业版 共 6 条整目录删除（草稿 com.bytedance.draft、导出稿 export-draft、本地数据库 ies-db、预设 ies-preset 保留），仅清 Local\\RetouchProAgent 组件、retouch-pro-updater 更新器（force_dirs）与 retouchpro 协议注册表键，Roaming 纯缓存（ies-effects/parfait/TTNetCache）由缓存条目按子目录精准清理；其余条目不变。\n【第五十四批 2026-12-25】新增「向日葵缓存」cache（Oray/AweSun，远程控制组；清安装/运行日志、上报埋点库、图片缓存，账号配置/传文件目录/WebView2 登录态凭据不动，WebView2 缓存随残留条目卸载后整目录清）；新增「卸载残留-向日葵远程控制」residue（卸载后留安装目录空壳、Roaming/ProgramData 用户数据、WebView2 整棵数据与 Oray 专属注册表子键，父键 Oray 公共壳保留不误伤花生壳；残留服务 SunloginService 不写 services 字段，需另行手动注销；safe=谨慎）。\n【第五十三批 2026-12-25】新增「悟空浏览器缓存」cache（无限维度 0.0.13，Electron/Chromium 内核，用户数据 %APPDATA%\\wukong-browser；清 Cache/Code Cache/GPUCache/DawnGraphiteCache/DawnWebGPUCache/blob_storage/logs/parfait 日志与 Shared Dictionary\\cache，Local Storage/Cookies/Preferences/词典库等登录态配置不动）；新增「卸载残留-悟空浏览器」residue（官方卸载器已清用户数据/快捷方式/服务，仅留安装目录空壳与 HKCU/HKLM\\ByteDance\\wukong-browser 子键，父键 ByteDance 厂商公共空壳保留不整删，无 services，safe=安全）。\n【第五十二批 2026-12-24】新增「卸载残留-AIDA64 Extreme」residue（FinalWire v8.30 卸载后仅留 Program Files\\FinalWire 空安装目录与 aida64help.url 说明外链；注册表/AppData/服务/快捷方式卸载器已清，force_dirs 整目录强删，无 services，safe=安全）。\n【第五十一批 2026-12-23】新增「卸载残留-百度输入法」residue（百度 6.2.1.18 卸载后程序目录/LocalLow/Roaming/Temp/ProgramData/超会写 com.baidu.input/HKCU+HKLM 键，网盘精确隔离，无 services，safe=谨慎）；同名增强「卸载残留-PalmInput」（补 LocalLow\\PalmInput 数据根、PalmInputStartUp/PalmInputSnap 进程与 PalmInputService 计划任务，safe=谨慎）。\n【第五十批 2026-12-23】新增「百度输入法缓存」「手心输入法缓存」两条 cache/dir 安全条目：百度 6.2.1.18 清 CEF 缓存/日志/空临时目录/页面组件下载包（Face 表情、Account 词库收藏、Resource 皮肤、Scenes 配置不动）；手心 3.3.0.1030(360.cn) 清 Skin\\Cache 皮肤预览（Dict 用户/分类词库、Config/DB、Skin 清单不动）；均无 services、不做 trace。\n第四十九批：新增 1 条「QQ输入法缓存」（group=cache/kind=dir/safe=安全/cat=输入法，name 与输入法组 names 中空挂名「QQ输入法缓存」完全一致以挂载）。经 2026-12-23 本机实测 QQ拼音输入法 6.7.6500.400：仅清 ProgramData\\Tencent\\QQPinyin 下 log/cache/Repair(56.77MB 签名安装包)/Temp/update/SkinPrew/MiniWeb/event/Pop 及 users\\*\\dict\\Temp、users\\*\\dict\\imekernel.log 共 11 条精确路径；词库 sgim_ext.bin、输入统计、用户配置、皮肤、表情资源、程序本体与服务不动。网帖 dict\\Backup 堆积在 6.7 不存在，不写 Backup、不改引擎。items 116→117、groups 26 个不变、engine 未改。其余条目不变。\n第四十八批：扩充既有「搜狗输入法缓存」（group=cache/kind=dir/safe=安全，name 不变以挂输入法组），在原 ProgramData 两条 CEF/cache 精确路径基础上，新增 LocalLow\\SogouPY\\LOG 与 logs 共 6 条用户级运行日志路径（$env:USERPROFILE + C:\\Users\\* + D:\\Users\\*，精确到子目录、不整目录删）；词库/models/scd/皮肤/剪贴板/配置不动，占用中日志由引擎跳过。items 仍 116 条、groups 26 个、engine 未改。其余条目不变。\n第四十六批：新增 1 条「卸载残留-VLC media player」——VLC 3.0.24 卸载后残留 %APPDATA%\\vlc 用户配置目录（约99KB，含最近播放记录）与 C:\\Program Files\\VideoLAN 空壳父目录，走 force_dirs 整目录强删；exes 保留安装目录通配作本体保护红线，procs=vlc/vlc-cache-gen；官方卸载器已清注册表（HKLM Software VideoLAN 与 133 个 VLC.* ProgID），故不写 regs。经 1.0.6 引擎五红线/Test-ForceDirSafe 与 rules_sync.validate 全量校验（115 条、dropped=0）。其余条目不变。",
   "items": [
     {
       "name": "暴风影音缓存",
@@ -302,7 +302,7 @@
         "D:\\Program Files\\LeiGod_Acc",
         "D:\\Program Files (x86)\\LeiGod_Acc"
       ],
-      "note": "来源：2026-11-16 本机实测（雷神 11.99.1.7，装 C:\\Program Files (x86)\\LeiGod_Acc 573.8MB，启动后 846.7MB）。resources\\tools 363.1MB 与 leishenSdk 181.7MB 是同一批工具存两份。自启项在 Run 键下（electron.app.leigod），云端规则禁止碰 Run，需手动删或走内置条目"
+      "note": "来源：2026-11-16 本机实测（雷神 11.99.1.7，装 C:\\Program Files (x86)\\LeiGod_Acc 573.8MB，启动后 846.7MB）。resources\\tools 363.1MB 与 leishenSdk 181.7MB 是同一批工具存两份。自启项在 Run 键下（electron.app.leigod），云端规则禁止碰 Run，需手动删或走内置条目\n【第七十四批 2026-12-31 11.99.1.7 卸后复测】程序目录/Roaming\\leigod/acc_kernel/服务/卸载键/HKLM LeiGod_Acc 与 leigod_inst 均被官方卸载器清除；仅 C:\\ProgramData\\leigod_person_7002\\sslproxy 8.5MB 加速组件残留（dirs 已覆盖）。另 HKLM WOW6432Node Run\\electron.app.leigod 为指向已删 exe 的无效自启值，云端规则禁碰 Run，需手动删或走内置「失效启动项」；不新增 regs（新版键卸载后已清零，旧 leigod 键保留作旧版兜底）。运行期缓存见「雷神加速器缓存」。"
     },
     {
       "name": "百度网盘日志缓存",
@@ -1062,7 +1062,7 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理爱奇艺卸载后残留的用户数据目录（主程序或进程在跑时自动跳过）",
+      "desc": "清理爱奇艺卸载后残留的安装目录、用户数据、文件关联注册表与自定义缓存根 qycache（经授权卸载后连同离线下载、截图一并删除；主程序或进程在跑时自动跳过）",
       "exes": [
         "C:\\Program Files*\\IQIYI Video\\LStyle\\*\\QyClient.exe",
         "D:\\Program Files*\\IQIYI Video\\LStyle\\*\\QyClient.exe"
@@ -1073,10 +1073,23 @@
       "dirs": [
         "$env:APPDATA\\IQIYI Video",
         "C:\\Users\\*\\AppData\\Roaming\\IQIYI Video",
-        "D:\\Users\\*\\AppData\\Roaming\\IQIYI Video"
+        "D:\\Users\\*\\AppData\\Roaming\\IQIYI Video",
+        "C:\\qycache",
+        "D:\\qycache",
+        "E:\\qycache",
+        "F:\\qycache"
       ],
-      "note": "来源：2026-11-24 公司机实测，残留 4.23 MB / 6 文件。exes 只写主程序 QyClient.exe，绝不写残留目录自带的 QyUninst.exe（写了会一直判在用）；regs 暂无实测命中，先不写。",
-      "force_dirs": []
+      "note": "来源：2026-11-24 公司机实测，残留 4.23 MB / 6 文件。exes 只写主程序 QyClient.exe，绝不写残留目录自带的 QyUninst.exe（写了会一直判在用）；regs 暂无实测命中，先不写。\n【第七十四批 2026-12-31 卸后实测 14:43】畅哥本人卸载后复扫：卸载登记/进程/服务均清；残留 ①C:\\Program Files\\IQIYI Video\\install.log(1.0MB)，D盘版本目录排入 PendingFileRename 重启删除，补 C/D×PF/PF(x86) 四字面 force_dirs；②Roaming\\IQIYI Video 剩 QyUninst.exe+ini 共3.63MB（dirs 原已覆盖，$env 入 force）；③HKCU\\SOFTWARE\\QyClient 仅剩 filetypes\\.qsv 文件关联，补 regs；QyGameClient 已自清不写。自定义缓存盘 F:\\qycache 卸后仅 model_cache 一个 .tflite 6.27MB，本次无 download/截图；download/截图/专辑属用户内容不写删除，缓存子目录见「爱奇艺视频缓存」。QiyiService 已随卸载删除，无 services 字段。",
+      "force_dirs": [
+        "C:\\Program Files\\IQIYI Video",
+        "C:\\Program Files (x86)\\IQIYI Video",
+        "D:\\Program Files\\IQIYI Video",
+        "D:\\Program Files (x86)\\IQIYI Video",
+        "$env:APPDATA\\IQIYI Video"
+      ],
+      "regs": [
+        "HKCU:\\SOFTWARE\\QyClient"
+      ]
     },
     {
       "name": "卸载残留-芒果TV",
@@ -3158,8 +3171,8 @@
       "name": "卸载残留-八爪鱼采集器",
       "group": "residue",
       "kind": "residue",
-      "safe": "谨慎",
-      "desc": "清理八爪鱼采集器（Octopus）卸载后遗留的本地配置与缓存；可能含采集任务与登录信息，需保留请先备份，程序仍在时自动跳过",
+      "safe": "安全",
+      "desc": "清理八爪鱼采集器（Octopus）卸载后遗留的程序空壳、更新安装包、本地配置、缓存目录与默认下载成果目录（经授权卸载后连同「八爪鱼下载」内容一并删除；程序仍在时自动跳过）",
       "procs": [
         "Octopus"
       ],
@@ -3169,9 +3182,29 @@
         "D:\\Users\\*\\AppData\\Roaming\\Octopus8",
         "$env:LOCALAPPDATA\\OctopusSoftV8",
         "C:\\Users\\*\\AppData\\Local\\OctopusSoftV8",
-        "D:\\Users\\*\\AppData\\Local\\OctopusSoftV8"
+        "D:\\Users\\*\\AppData\\Local\\OctopusSoftV8",
+        "$env:LOCALAPPDATA\\\\octopus-updater",
+        "C:\\Users\\*\\AppData\\Local\\\\octopus-updater",
+        "D:\\Users\\*\\AppData\\Local\\\\octopus-updater",
+        "C:\\八爪鱼下载",
+        "D:\\八爪鱼下载",
+        "E:\\八爪鱼下载",
+        "F:\\八爪鱼下载"
       ],
-      "note": "来源：2026-12-17 本机实测。Roaming\\Octopus8 约7.8MB/63文件、Local\\OctopusSoftV8 2文件，均停留在 2024-03-25；无程序目录、卸载登记、进程、服务、快捷方式与 App Paths。safe=谨慎：可能含本地采集任务配置/登录态，重要任务请先在软件内导出备份；未发现独立任务数据目录，若自定义过数据保存路径需另行确认。"
+      "note": "来源：2026-12-17 本机实测。Roaming\\Octopus8 约7.8MB/63文件、Local\\OctopusSoftV8 2文件，均停留在 2024-03-25；无程序目录、卸载登记、进程、服务、快捷方式与 App Paths。safe=谨慎：可能含本地采集任务配置/登录态，重要任务请先在软件内导出备份；未发现独立任务数据目录，若自定义过数据保存路径需另行确认。\n【第七十四批 2026-12-31 10.2.1（深圳数阔；下载器包名 8.7.7/签名 Octopus Data Inc.）卸后实测】卸载登记/进程已清。残留：①D:\\Program Files\\Octopus 空目录壳，补 C/D×PF/PF(x86) force 与 PF* exe 探针；②Roaming\\Octopus8 22.34MB/107文件（Cache/Code Cache/Crashpad/logs/blob_storage 及 Partitions/Network 登录分区，按畅哥“卸载后相应文件夹都删、卸载残留不做谨慎级”口径，$env 入 force、C/D 镜像 dirs，safe 由谨慎改安全）；③Local\\octopus-updater\\installer.exe 206.58MB 更新安装包，补 dirs/force；④Local\\OctopusSoftV8 0.15MB 原已覆盖。注册表无残留不写。【成果目录按授权删除】D:\\八爪鱼下载 为默认采集导出目录（本轮空壳 0 文件），畅哥 2026-12-31 明确“卸载了肯定都删除，包括相应文件夹及内容”“都改好”，C-F 同名根目录写入 dirs，卸载残留清理时连同内容删除；若有需留存的采集成果须在卸载/清理前自行导出，自定义导出路径未实测不臆造。CLI 密钥目录 ~/.octopus 本机未产生。运行期缓存另见「八爪鱼采集器缓存」。",
+      "exes": [
+        "C:\\Program Files*\\Octopus\\*.exe",
+        "D:\\Program Files*\\Octopus\\*.exe"
+      ],
+      "force_dirs": [
+        "C:\\Program Files\\Octopus",
+        "C:\\Program Files (x86)\\Octopus",
+        "D:\\Program Files\\Octopus",
+        "D:\\Program Files (x86)\\Octopus",
+        "$env:APPDATA\\Octopus8",
+        "$env:LOCALAPPDATA\\OctopusSoftV8",
+        "$env:LOCALAPPDATA\\octopus-updater"
+      ]
     },
     {
       "name": "卸载残留-美图秀秀",
@@ -4280,12 +4313,17 @@
       "group": "residue",
       "kind": "residue",
       "safe": "安全",
-      "desc": "清理迅捷PDF编辑器(联运版)卸载后残留的 HKCU 配置键与用户数据目录（程序在跑时自动跳过）",
+      "desc": "清理迅捷PDF编辑器（联运版/联想版/官网hudun用户级）卸载后残留的程序与用户目录、最近文件、头像缓存及注册表键（程序在跑时自动跳过；不碰用户 PDF 文档与许可）",
       "exes": [
         "C:\\Program Files*\\XunjiePDFEditor\\*.exe",
-        "D:\\Program Files*\\XunjiePDFEditor\\*.exe"
+        "D:\\Program Files*\\XunjiePDFEditor\\*.exe",
+        "$env:APPDATA\\hudun\\XJPDFEditor\\*.exe",
+        "C:\\Users\\*\\AppData\\Roaming\\hudun\\XJPDFEditor\\*.exe",
+        "D:\\Users\\*\\AppData\\Roaming\\hudun\\XJPDFEditor\\*.exe"
       ],
-      "procs": [],
+      "procs": [
+        "XunjiePDFEditor"
+      ],
       "dirs": [
         "C:\\Program Files*\\XunjiePDFEditor",
         "D:\\Program Files*\\XunjiePDFEditor",
@@ -4294,19 +4332,28 @@
         "D:\\Users\\*\\AppData\\Roaming\\XunjiePDFEditor",
         "$env:LOCALAPPDATA\\迅捷PDF编辑器(联想版)",
         "C:\\Users\\*\\AppData\\Local\\迅捷PDF编辑器(联想版)",
-        "D:\\Users\\*\\AppData\\Local\\迅捷PDF编辑器(联想版)"
+        "D:\\Users\\*\\AppData\\Local\\迅捷PDF编辑器(联想版)",
+        "$env:APPDATA\\\\hudun\\XJPDFEditor",
+        "C:\\Users\\*\\AppData\\Roaming\\\\hudun\\XJPDFEditor",
+        "D:\\Users\\*\\AppData\\Roaming\\\\hudun\\XJPDFEditor",
+        "$env:LOCALAPPDATA\\\\迅捷PDF编辑器",
+        "C:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器",
+        "D:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器"
       ],
       "force_dirs": [
         "C:\\Program Files\\XunjiePDFEditor",
         "C:\\Program Files (x86)\\XunjiePDFEditor",
         "D:\\Program Files\\XunjiePDFEditor",
         "D:\\Program Files (x86)\\XunjiePDFEditor",
-        "$env:LOCALAPPDATA\\迅捷PDF编辑器(联想版)"
+        "$env:LOCALAPPDATA\\迅捷PDF编辑器(联想版)",
+        "$env:APPDATA\\hudun\\XJPDFEditor",
+        "$env:LOCALAPPDATA\\迅捷PDF编辑器"
       ],
       "regs": [
-        "HKCU:\\SOFTWARE\\XunjiePDFEditor"
+        "HKCU:\\SOFTWARE\\XunjiePDFEditor",
+        "HKCU:\\SOFTWARE\\HuDunSoft"
       ],
-      "note": "来源：2026-12-30 公司机实测（迅捷PDF编辑器(联运版) 2.2.1.211，上海互盾信息科技有限公司，装 D:\\Program Files (x86)\\XunjiePDFEditor 132.5MB，卸载键为中文 DisplayName）。官方卸载器已删：程序目录、%APPDATA%\\XunjiePDFEditor（History.dat/pdfconfig.ini/settings.dat）、开始菜单与公共桌面快捷方式；残留 HKCU\\SOFTWARE\\XunjiePDFEditor（Settings 子键已空，父键保留）。卸载时未抓到运行进程，procs 不臆造，仅以 exes 通配作本体保护。【第六十四批补登 2026-12-30】兜底复扫发现联想渠道版残留 %LOCALAPPDATA%\\迅捷PDF编辑器(联想版)（73B，仅 history.dat），与联运版同软件族，补入 dirs/force_dirs（C/D 用户镜像走通配）。原联运版 %APPDATA%\\XunjiePDFEditor 与 HKCU\\SOFTWARE\\XunjiePDFEditor 规则不变。"
+      "note": "来源：2026-12-30 公司机实测（迅捷PDF编辑器(联运版) 2.2.1.211，上海互盾信息科技有限公司，装 D:\\Program Files (x86)\\XunjiePDFEditor 132.5MB，卸载键为中文 DisplayName）。官方卸载器已删：程序目录、%APPDATA%\\XunjiePDFEditor（History.dat/pdfconfig.ini/settings.dat）、开始菜单与公共桌面快捷方式；残留 HKCU\\SOFTWARE\\XunjiePDFEditor（Settings 子键已空，父键保留）。卸载时未抓到运行进程，procs 不臆造，仅以 exes 通配作本体保护。【第六十四批补登 2026-12-30】兜底复扫发现联想渠道版残留 %LOCALAPPDATA%\\迅捷PDF编辑器(联想版)（73B，仅 history.dat），与联运版同软件族，补入 dirs/force_dirs（C/D 用户镜像走通配）。原联运版 %APPDATA%\\XunjiePDFEditor 与 HKCU\\SOFTWARE\\XunjiePDFEditor 规则不变。\n【第七十四批 2026-12-31 官网 hudun 渠道 2.2.0.0 实测】用户级安装于 D:\\Users\\Administrator\\AppData\\Roaming\\hudun\\XJPDFEditor（卸载器已删程序根，作 C/D Users 镜像兜底，$env 入 force）；数据落在真实配置 C:\\Users\\Administrator：Local\\迅捷PDF编辑器（6张头像jpg+history.dat 91B，卸载器未删，补 dirs/force）、Roaming\\HuDunData\\XJPDFEditorPDFEditor_HDSLog.txt（0KB 厂商日志，因 residue 无 files 字段且 HuDunData 为厂商共享父目录，不整删父目录，改由 cache files「迅捷PDF编辑器日志缓存」按 XJPDFEditor* 前缀精确清）；注册表 HKCU\\SOFTWARE\\HuDunSoft 卸后为空壳键（当前仅迅捷编辑器，补 regs），HKCU\\SOFTWARE\\XunjiePDFEditor 原已覆盖。history.dat 最近文件见独立 trace「迅捷PDF编辑器使用痕迹」。"
     },
     {
       "name": "卸载残留-迅捷PDF转换器",
@@ -5322,6 +5369,155 @@
         "D:\\Users\\*\\AppData\\Roaming\\Apowersoft\\ApowerREC\\data\\ScreenshotList.xml"
       ],
       "note": "来源：2026-12-31 公司机 ApowerREC V1.8.6.2 实测。data\\RecordList.xml 为空 <Record/>（录制未正常收尾），ScreenshotList.xml 含 1 条指向 D:\\ApowerRECData 的截图记录；按文件精确清空列表，不删 data 下 Behavior/Report 数据与 LastRecord.ini/config.ini，更不删 D:\\ApowerRECData 成品。trace 文件型写法对齐云端 PDF转换编辑器使用痕迹条目。"
+    },
+    {
+      "name": "爱奇艺视频缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "cat": "视频类",
+      "dprobe": "QyClient",
+      "procs": [
+        "QyClient",
+        "QyKernel",
+        "QyPlayer"
+      ],
+      "desc": "清理爱奇艺播放内核、H5/播放器日志、广告与AI模型等可再生缓存（不碰离线下载、截图、专辑、播放数据库、cookie与消息）",
+      "paths": [
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\cache",
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\log",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\log",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\log",
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\qtplog",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\qtplog",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\qtplog",
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\ppslog",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\ppslog",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\ppslog",
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\QyGeePlayer\\cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\QyGeePlayer\\cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\QyGeePlayer\\cache",
+        "$env:APPDATA\\\\IQIYI Video\\LStyle\\localwebapp\\cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\localwebapp\\cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\IQIYI Video\\LStyle\\localwebapp\\cache",
+        "C:\\qycache\\temp_cache",
+        "C:\\qycache\\ad_cache",
+        "C:\\qycache\\model_cache",
+        "D:\\qycache\\temp_cache",
+        "D:\\qycache\\ad_cache",
+        "D:\\qycache\\model_cache",
+        "E:\\qycache\\temp_cache",
+        "E:\\qycache\\ad_cache",
+        "E:\\qycache\\model_cache",
+        "F:\\qycache\\temp_cache",
+        "F:\\qycache\\ad_cache",
+        "F:\\qycache\\model_cache"
+      ],
+      "note": "来源：2026-12-31 公司机 14.12.5.10445 卸载前实测。Roaming\\IQIYI Video\\LStyle 下 cache/log/qtplog/ppslog/QyGeePlayer\\cache/localwebapp\\cache；自定义缓存根按文件夹名 qycache 自动选盘（本机 F），云端无动态盘根/子目录排除字段，先枚举 C-F 盘 qycache 下实测的 temp_cache/ad_cache/model_cache 纯缓存子目录，不写 qycache 根，故 download/截图/专辑天然不碰；引擎层按 qycache 名遍历全部固定盘并永久排除 download/截图的动态定位待回家合入。PPSDB.db/PPSDownLoad.db/cookie/im_msg.db 不纳入。"
+    },
+    {
+      "name": "八爪鱼采集器缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "cat": "开发工具",
+      "dprobe": "Octopus",
+      "procs": [
+        "Octopus"
+      ],
+      "desc": "清理八爪鱼采集器 Electron 内核缓存、崩溃转储与日志（登录态、站点分区、本地任务库与采集成果不动）",
+      "paths": [
+        "$env:APPDATA\\\\Octopus8\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Cache",
+        "$env:APPDATA\\\\Octopus8\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Code Cache",
+        "$env:APPDATA\\\\Octopus8\\Crashpad",
+        "C:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Crashpad",
+        "D:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\Crashpad",
+        "$env:APPDATA\\\\Octopus8\\logs",
+        "C:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\logs",
+        "D:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\logs",
+        "$env:APPDATA\\\\Octopus8\\blob_storage",
+        "C:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\blob_storage",
+        "D:\\Users\\*\\AppData\\Roaming\\\\Octopus8\\blob_storage"
+      ],
+      "note": "来源：2026-12-31 公司机 10.2.1 卸载前实测 Roaming\\Octopus8 22.42MB：Cache 5.25MB、Code Cache/Crashpad/logs/blob_storage 为可再生缓存；Network(cookie)、Local Storage、Session Storage、Partitions(16MB 登录/站点分区)、storage、Preferences 不纳入。采集导出成果在独立「八爪鱼下载」目录，不在本条目。"
+    },
+    {
+      "name": "雷神加速器缓存",
+      "group": "cache",
+      "kind": "dir",
+      "safe": "安全",
+      "cat": "游戏平台",
+      "dprobe": "leigod",
+      "procs": [
+        "leigod"
+      ],
+      "desc": "清理雷神加速器界面缓存、崩溃转储与程序运行日志（登录态、加速配置、IndexedDB 与代理驱动组件不动）",
+      "paths": [
+        "$env:APPDATA\\\\leigod\\Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\leigod\\Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\leigod\\Cache",
+        "$env:APPDATA\\\\leigod\\GPUCache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\leigod\\GPUCache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\leigod\\GPUCache",
+        "$env:APPDATA\\\\leigod\\Code Cache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\leigod\\Code Cache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\leigod\\Code Cache",
+        "$env:APPDATA\\\\leigod\\lcache",
+        "C:\\Users\\*\\AppData\\Roaming\\\\leigod\\lcache",
+        "D:\\Users\\*\\AppData\\Roaming\\\\leigod\\lcache",
+        "$env:APPDATA\\\\leigod\\Crashpad",
+        "C:\\Users\\*\\AppData\\Roaming\\\\leigod\\Crashpad",
+        "D:\\Users\\*\\AppData\\Roaming\\\\leigod\\Crashpad",
+        "C:\\Program Files*\\LeiGod_Acc\\resources\\llogs",
+        "C:\\Program Files*\\LeiGod_Acc\\resources\\leishenSdk\\log",
+        "D:\\Program Files*\\LeiGod_Acc\\resources\\llogs",
+        "D:\\Program Files*\\LeiGod_Acc\\resources\\leishenSdk\\log"
+      ],
+      "note": "来源：2026-12-31 公司机 11.99.1.7 卸载前实测 %APPDATA%\\leigod 34.39MB 中 Cache 9.44MB/GPUCache 0.53MB/Code Cache/lcache/Crashpad；安装目录 resources\\llogs、resources\\leishenSdk\\log 为日志（末段含 log 缓存词，仅日志子目录，不碰程序本体与 sslproxy 组件）。IndexedDB 23.81MB、Local/Network/Session/WebStorage/databases 保留；sslproxy 加速组件随卸载残留处理。"
+    },
+    {
+      "name": "迅捷PDF编辑器日志缓存",
+      "group": "cache",
+      "kind": "files",
+      "safe": "安全",
+      "cat": "办公文档",
+      "dprobe": "XunjiePDFEditor",
+      "procs": [
+        "XunjiePDFEditor"
+      ],
+      "desc": "按文件名前缀清理迅捷PDF编辑器写在厂商共享目录 HuDunData 下的日志文件（不删 HuDunData 目录本身，不碰其他迅捷产品）",
+      "paths": [
+        "$env:APPDATA\\\\HuDunData\\XJPDFEditor*.txt",
+        "C:\\Users\\*\\AppData\\Roaming\\\\HuDunData\\XJPDFEditor*.txt",
+        "D:\\Users\\*\\AppData\\Roaming\\\\HuDunData\\XJPDFEditor*.txt"
+      ],
+      "note": "来源：2026-12-31 官网 hudun 2.2.0.0 卸后实测 Roaming\\HuDunData\\XJPDFEditorPDFEditor_HDSLog.txt（0KB）。HuDunData 为互盾厂商级共享目录，residue 不支持单文件字段且不能整删父目录，故用 files 条目按 XJPDFEditor* 前缀精确匹配日志。"
+    },
+    {
+      "name": "迅捷PDF编辑器使用痕迹",
+      "group": "trace",
+      "kind": "trace",
+      "safe": "谨慎",
+      "cat": "办公文档",
+      "desc": "清理迅捷PDF编辑器最近打开文件列表 history.dat（只清最近记录，不碰 PDF 文档、设置与许可；清空后下次打开重新记录）",
+      "files": [
+        "$env:LOCALAPPDATA\\\\迅捷PDF编辑器\\history.dat",
+        "C:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器\\history.dat",
+        "D:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器\\history.dat",
+        "$env:LOCALAPPDATA\\\\迅捷PDF编辑器(联想版)\\history.dat",
+        "C:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器(联想版)\\history.dat",
+        "D:\\Users\\*\\AppData\\Local\\\\迅捷PDF编辑器(联想版)\\history.dat",
+        "$env:APPDATA\\\\XunjiePDFEditor\\History.dat",
+        "C:\\Users\\*\\AppData\\Roaming\\\\XunjiePDFEditor\\History.dat",
+        "D:\\Users\\*\\AppData\\Roaming\\\\XunjiePDFEditor\\History.dat"
+      ],
+      "note": "来源：2026-12-31 官网 hudun 2.2.0.0 卸后实测 %LOCALAPPDATA%\\迅捷PDF编辑器\\history.dat（91B，GBK 明文，内容为最近打开的安装目录内《迅捷PDF编辑器v2.0使用指南.pdf》路径与页码）；同名机制覆盖 2026-12-30 实测的联想版 %LOCALAPPDATA%\\迅捷PDF编辑器(联想版)\\history.dat(73B) 与联运版 %APPDATA%\\XunjiePDFEditor\\History.dat。仅最近文件列表，删除不影响 pdfconfig/set.ini/许可。"
     }
   ],
   "updated": "2026-12-31",
@@ -5401,7 +5597,9 @@
         "小鱼易连热更新资源缓存",
         "QQ怀旧版缓存",
         "金山文档缓存",
-        "WPS云盘缓存"
+        "WPS云盘缓存",
+        "迅捷PDF编辑器使用痕迹",
+        "迅捷PDF编辑器日志缓存"
       ]
     },
     {
@@ -5462,7 +5660,8 @@
         "PotPlayer播放历史使用痕迹",
         "360录屏日志与缓存",
         "傲软录屏日志缓存",
-        "傲软录屏录制截图使用痕迹"
+        "傲软录屏录制截图使用痕迹",
+        "爱奇艺视频缓存"
       ]
     },
     {
@@ -5512,7 +5711,8 @@
         "Ubisoft Connect缓存",
         "迅游加速器缓存",
         "QQ游戏缓存",
-        "赖子游戏中心缓存"
+        "赖子游戏中心缓存",
+        "雷神加速器缓存"
       ]
     },
     {
@@ -5626,7 +5826,8 @@
         "Cursor缓存",
         "Node.js缓存",
         "Pycharm缓存",
-        "Anaconda与Miniconda缓存"
+        "Anaconda与Miniconda缓存",
+        "八爪鱼采集器缓存"
       ]
     },
     {
