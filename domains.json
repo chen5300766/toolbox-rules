@@ -1,5 +1,5 @@
 {
-  "version": "1.0.7",
+  "version": "2027-01-02",
   "domains": [
     "github.com",
     "api.github.com",
@@ -16,6 +16,8 @@
     "github-cloud.githubusercontent.com",
     "github.githubassets.com",
     "github.map.fastly.net",
-    "github.global.ssl.fastly.net"
+    "github.global.ssl.fastly.net",
+    "release-assets.githubusercontent.com",
+    "cloud.githubusercontent.com"
   ]
 }
